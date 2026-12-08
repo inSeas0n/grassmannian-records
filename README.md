@@ -1,10 +1,11 @@
 # Real Grassmannian Line Packing Records (`n = 1`, 12 New Records)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24975415.svg)](https://doi.org/10.5281/zenodo.24975415)
 [![Verify Packings & Lean 4.36.0 Proofs](https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml/badge.svg)](https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), `jdendres93@gmail.com`)  
-**Release:** `v1.0.0` (December 8, 2026)
+**Release:** `v1.0.0` (December 8, 2026) · **Zenodo DOI:** [`10.5281/zenodo.24975415`](https://doi.org/10.5281/zenodo.24975415) (Concept DOI: [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413))
 
 ---
 

@@ -4,6 +4,14 @@ type: dataset
 title: "Twelve Improved Real Grassmannian Line Packings (n = 1; m = 8, 10, 11, 12) with Lean 4.36.0 Kernel Certificates"
 version: "1.0.0"
 date-released: "2026-12-08"
+doi: "10.5281/zenodo.24975415"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24975415"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.24975413"
+    description: "Zenodo concept DOI representing all versions"
 license: MIT
 repository-code: "https://github.com/inSeas0n/grassmannian-records"
 url: "https://github.com/inSeas0n/grassmannian-records"
