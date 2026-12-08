@@ -4,8 +4,11 @@ type: dataset
 title: "One Hundred Twenty-One Improved Real Grassmannian Line Packings (n = 1; m = 6..12, 15, 16) with 246 Lean 4.36.0 Kernel Certificates"
 version: "2.0.0"
 date-released: "2026-12-08"
-doi: "10.5281/zenodo.24975413"
+doi: "10.5281/zenodo.24986026"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24986026"
+    description: "Zenodo archival DOI for v2.0.0 (121 records across 9 dimensions m = 6..12, 15, 16)"
   - type: doi
     value: "10.5281/zenodo.24975413"
     description: "Zenodo concept DOI representing all versions (latest release)"
