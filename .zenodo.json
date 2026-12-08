@@ -1,6 +1,6 @@
 {
-  "title": "Eighty-One Improved Real Grassmannian Line Packings (n = 1; m = 8..12) with Lean 4.36.0 Kernel Certificates and Universal Delsarte-Levenshtein Upper Bounds",
-  "description": "Archival v1.1.0 dataset and machine-checked Lean 4.36.0 formal proofs for 81 improved real Grassmannian line packings across five dimensions (m = 8, 9, 10, 11, 12; n = 1) strictly surpassing the December 8, 2026 MIT Grassmannian packings table (cohn.mit.edu/grassmannian/), together with a zero-dependency exact rational verifier, strict per-dimension monotonicity, 1-ULP tight 10^9-scale Lean 4.36.0 kernel witnesses, and an Init-only Lean 4.36.0 proof of the universal arbitrary-dimension 2nd-level Delsarte-Levenshtein upper bound.",
+  "title": "One Hundred Twenty-One Improved Real Grassmannian Line Packings (n = 1; m = 6..12, 15, 16) with 246 Lean 4.36.0 Kernel Certificates and Universal Delsarte-Levenshtein Upper Bounds",
+  "description": "Archival v2.0.0 dataset and machine-checked Lean 4.36.0 formal proofs for 121 improved real Grassmannian line packings across nine dimensions (m = 6, 7, 8, 9, 10, 11, 12, 15, 16; n = 1) strictly surpassing the December 8, 2026 MIT Grassmannian packings table (cohn.mit.edu/grassmannian/), including 121/121 tightly KKT-optimal packings (108/121 full Maxwell rank), a zero-dependency exact rational and strict per-dimension monotonicity verifier, 1-ULP tight 10^9-scale Lean 4.36.0 kernel witnesses with companion negative soundness gates (246 standalone Init-only proofs total, zero sorryAx/native_decide/Classical.choice on all witness proofs), and an Init-only Lean 4.36.0 proof of the universal arbitrary-dimension 2nd-level Delsarte-Levenshtein upper bound.",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "MIT",
@@ -19,7 +19,8 @@
     "Lean 4",
     "formal verification",
     "augmented Lagrangian",
-    "sequential linear programming"
+    "sequential linear programming",
+    "KKT optimality"
   ],
   "related_identifiers": [
     {

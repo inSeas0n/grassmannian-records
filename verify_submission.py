@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-dependency verifier for Real Grassmannian Line Packing Records (v1.1.0, 81 records + 166 Lean 4.36.0 proofs).
+"""Zero-dependency verifier for Real Grassmannian Line Packing Records (v2.0.0, 121 records + 246 Lean 4.36.0 proofs).
 
 Standard library only (no NumPy/SciPy required). Verifies:
   1. Exact rational packing integrity & strict per-dimension monotonicity (default):
@@ -14,8 +14,8 @@ Standard library only (no NumPy/SciPy required). Verifies:
      - Verifies every integer entry in `lean/GrassmannCert_d{m}_N{N}.lean` equals
        `round(Fraction(coord) * certScale)` of `packings/{m}-1-{N}.txt`.
   4. Lean 4.36.0 kernel verification (`--check-lean`, optional `--shard K/M`):
-     - Compiles all 83 positive proofs (`rc == 0`, zero `sorryAx`, zero `Lean.ofReduceBool`,
-       zero `Classical.choice` on all 81 witness certificates) and all 83 companion negative
+     - Compiles all 123 positive proofs (`rc == 0`, zero `sorryAx`, zero `Lean.ofReduceBool`,
+       zero `Classical.choice` on all 121 witness certificates) and all 123 companion negative
        soundness gates (`rc != 0`, including 1-ULP $10^{-12}$ tightness!).
 """
 from __future__ import annotations
@@ -34,654 +34,127 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RECORDS = [
-    {
-        "file": "packings/8-1-55.txt",
-        "m": 8,
-        "n": 1,
-        "N": 55,
-        "cohn_2026_D": 0.778312999,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-56.txt",
-        "m": 8,
-        "n": 1,
-        "N": 56,
-        "cohn_2026_D": 0.7751086506,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-59.txt",
-        "m": 8,
-        "n": 1,
-        "N": 59,
-        "cohn_2026_D": 0.7666945079,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-60.txt",
-        "m": 8,
-        "n": 1,
-        "N": 60,
-        "cohn_2026_D": 0.7642196488,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-61.txt",
-        "m": 8,
-        "n": 1,
-        "N": 61,
-        "cohn_2026_D": 0.7618329865,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-62.txt",
-        "m": 8,
-        "n": 1,
-        "N": 62,
-        "cohn_2026_D": 0.7601081646,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-63.txt",
-        "m": 8,
-        "n": 1,
-        "N": 63,
-        "cohn_2026_D": 0.7574584432,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-64.txt",
-        "m": 8,
-        "n": 1,
-        "N": 64,
-        "cohn_2026_D": 0.7558588647,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-65.txt",
-        "m": 8,
-        "n": 1,
-        "N": 65,
-        "cohn_2026_D": 0.7553370675,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-66.txt",
-        "m": 8,
-        "n": 1,
-        "N": 66,
-        "cohn_2026_D": 0.7543770336,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-67.txt",
-        "m": 8,
-        "n": 1,
-        "N": 67,
-        "cohn_2026_D": 0.7519520329,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-68.txt",
-        "m": 8,
-        "n": 1,
-        "N": 68,
-        "cohn_2026_D": 0.7518166838,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-69.txt",
-        "m": 8,
-        "n": 1,
-        "N": 69,
-        "cohn_2026_D": 0.751067541,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-70.txt",
-        "m": 8,
-        "n": 1,
-        "N": 70,
-        "cohn_2026_D": 0.7509442206,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-71.txt",
-        "m": 8,
-        "n": 1,
-        "N": 71,
-        "cohn_2026_D": 0.7507099553,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-72.txt",
-        "m": 8,
-        "n": 1,
-        "N": 72,
-        "cohn_2026_D": 0.7504913975,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-73.txt",
-        "m": 8,
-        "n": 1,
-        "N": 73,
-        "cohn_2026_D": 0.7503640202,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-74.txt",
-        "m": 8,
-        "n": 1,
-        "N": 74,
-        "cohn_2026_D": 0.7502590063,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-75.txt",
-        "m": 8,
-        "n": 1,
-        "N": 75,
-        "cohn_2026_D": 0.7501971434,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/8-1-76.txt",
-        "m": 8,
-        "n": 1,
-        "N": 76,
-        "cohn_2026_D": 0.7500470209,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-55.txt",
-        "m": 9,
-        "n": 1,
-        "N": 55,
-        "cohn_2026_D": 0.8344393,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-56.txt",
-        "m": 9,
-        "n": 1,
-        "N": 56,
-        "cohn_2026_D": 0.8311409761,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-57.txt",
-        "m": 9,
-        "n": 1,
-        "N": 57,
-        "cohn_2026_D": 0.8280405226,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-58.txt",
-        "m": 9,
-        "n": 1,
-        "N": 58,
-        "cohn_2026_D": 0.8255945068,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-59.txt",
-        "m": 9,
-        "n": 1,
-        "N": 59,
-        "cohn_2026_D": 0.8248656902,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-61.txt",
-        "m": 9,
-        "n": 1,
-        "N": 61,
-        "cohn_2026_D": 0.8165796308,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-62.txt",
-        "m": 9,
-        "n": 1,
-        "N": 62,
-        "cohn_2026_D": 0.8132425072,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-63.txt",
-        "m": 9,
-        "n": 1,
-        "N": 63,
-        "cohn_2026_D": 0.8106562623,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-65.txt",
-        "m": 9,
-        "n": 1,
-        "N": 65,
-        "cohn_2026_D": 0.8050449625,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-66.txt",
-        "m": 9,
-        "n": 1,
-        "N": 66,
-        "cohn_2026_D": 0.8021970182,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-68.txt",
-        "m": 9,
-        "n": 1,
-        "N": 68,
-        "cohn_2026_D": 0.797366333,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-69.txt",
-        "m": 9,
-        "n": 1,
-        "N": 69,
-        "cohn_2026_D": 0.7949598723,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/9-1-71.txt",
-        "m": 9,
-        "n": 1,
-        "N": 71,
-        "cohn_2026_D": 0.7899430086,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/10-1-55.txt",
-        "m": 10,
-        "n": 1,
-        "N": 55,
-        "cohn_2026_D": 0.8830675766,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/10-1-58.txt",
-        "m": 10,
-        "n": 1,
-        "N": 58,
-        "cohn_2026_D": 0.8736221631,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/10-1-59.txt",
-        "m": 10,
-        "n": 1,
-        "N": 59,
-        "cohn_2026_D": 0.8674312007,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/10-1-60.txt",
-        "m": 10,
-        "n": 1,
-        "N": 60,
-        "cohn_2026_D": 0.8668968316,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/10-1-64.txt",
-        "m": 10,
-        "n": 1,
-        "N": 64,
-        "cohn_2026_D": 0.8625538365,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/10-1-66.txt",
-        "m": 10,
-        "n": 1,
-        "N": 66,
-        "cohn_2026_D": 0.8518403572,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/10-1-67.txt",
-        "m": 10,
-        "n": 1,
-        "N": 67,
-        "cohn_2026_D": 0.8481104585,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/10-1-69.txt",
-        "m": 10,
-        "n": 1,
-        "N": 69,
-        "cohn_2026_D": 0.8403154745,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-51.txt",
-        "m": 11,
-        "n": 1,
-        "N": 51,
-        "cohn_2026_D": 0.8953017062,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-52.txt",
-        "m": 11,
-        "n": 1,
-        "N": 52,
-        "cohn_2026_D": 0.8942584206,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-53.txt",
-        "m": 11,
-        "n": 1,
-        "N": 53,
-        "cohn_2026_D": 0.8941091957,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-54.txt",
-        "m": 11,
-        "n": 1,
-        "N": 54,
-        "cohn_2026_D": 0.8938733098,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-55.txt",
-        "m": 11,
-        "n": 1,
-        "N": 55,
-        "cohn_2026_D": 0.8930545162,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-56.txt",
-        "m": 11,
-        "n": 1,
-        "N": 56,
-        "cohn_2026_D": 0.8925841307,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-57.txt",
-        "m": 11,
-        "n": 1,
-        "N": 57,
-        "cohn_2026_D": 0.8912979882,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-58.txt",
-        "m": 11,
-        "n": 1,
-        "N": 58,
-        "cohn_2026_D": 0.891139647,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-59.txt",
-        "m": 11,
-        "n": 1,
-        "N": 59,
-        "cohn_2026_D": 0.8905909485,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-60.txt",
-        "m": 11,
-        "n": 1,
-        "N": 60,
-        "cohn_2026_D": 0.8903982313,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-61.txt",
-        "m": 11,
-        "n": 1,
-        "N": 61,
-        "cohn_2026_D": 0.8899915956,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-62.txt",
-        "m": 11,
-        "n": 1,
-        "N": 62,
-        "cohn_2026_D": 0.8891764382,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/11-1-63.txt",
-        "m": 11,
-        "n": 1,
-        "N": 63,
-        "cohn_2026_D": 0.8889018573,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-51.txt",
-        "m": 12,
-        "n": 1,
-        "N": 51,
-        "cohn_2026_D": 0.9067750085,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-52.txt",
-        "m": 12,
-        "n": 1,
-        "N": 52,
-        "cohn_2026_D": 0.9054522629,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-53.txt",
-        "m": 12,
-        "n": 1,
-        "N": 53,
-        "cohn_2026_D": 0.9045755559,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-54.txt",
-        "m": 12,
-        "n": 1,
-        "N": 54,
-        "cohn_2026_D": 0.9036396026,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-55.txt",
-        "m": 12,
-        "n": 1,
-        "N": 55,
-        "cohn_2026_D": 0.9027839997,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-56.txt",
-        "m": 12,
-        "n": 1,
-        "N": 56,
-        "cohn_2026_D": 0.9021987563,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-57.txt",
-        "m": 12,
-        "n": 1,
-        "N": 57,
-        "cohn_2026_D": 0.9012553864,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-58.txt",
-        "m": 12,
-        "n": 1,
-        "N": 58,
-        "cohn_2026_D": 0.9003622086,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-59.txt",
-        "m": 12,
-        "n": 1,
-        "N": 59,
-        "cohn_2026_D": 0.8996258053,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-60.txt",
-        "m": 12,
-        "n": 1,
-        "N": 60,
-        "cohn_2026_D": 0.898906232,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-61.txt",
-        "m": 12,
-        "n": 1,
-        "N": 61,
-        "cohn_2026_D": 0.8983623155,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-62.txt",
-        "m": 12,
-        "n": 1,
-        "N": 62,
-        "cohn_2026_D": 0.8975039913,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-63.txt",
-        "m": 12,
-        "n": 1,
-        "N": 63,
-        "cohn_2026_D": 0.896836423,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-64.txt",
-        "m": 12,
-        "n": 1,
-        "N": 64,
-        "cohn_2026_D": 0.8961411903,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-65.txt",
-        "m": 12,
-        "n": 1,
-        "N": 65,
-        "cohn_2026_D": 0.8958393028,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-66.txt",
-        "m": 12,
-        "n": 1,
-        "N": 66,
-        "cohn_2026_D": 0.8954195325,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-67.txt",
-        "m": 12,
-        "n": 1,
-        "N": 67,
-        "cohn_2026_D": 0.8951573057,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-68.txt",
-        "m": 12,
-        "n": 1,
-        "N": 68,
-        "cohn_2026_D": 0.8949413055,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-69.txt",
-        "m": 12,
-        "n": 1,
-        "N": 69,
-        "cohn_2026_D": 0.8935394675,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-70.txt",
-        "m": 12,
-        "n": 1,
-        "N": 70,
-        "cohn_2026_D": 0.893354355,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-71.txt",
-        "m": 12,
-        "n": 1,
-        "N": 71,
-        "cohn_2026_D": 0.892803339,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-72.txt",
-        "m": 12,
-        "n": 1,
-        "N": 72,
-        "cohn_2026_D": 0.891945173,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-73.txt",
-        "m": 12,
-        "n": 1,
-        "N": 73,
-        "cohn_2026_D": 0.8915573181,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-74.txt",
-        "m": 12,
-        "n": 1,
-        "N": 74,
-        "cohn_2026_D": 0.8913799454,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-75.txt",
-        "m": 12,
-        "n": 1,
-        "N": 75,
-        "cohn_2026_D": 0.8908197512,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-76.txt",
-        "m": 12,
-        "n": 1,
-        "N": 76,
-        "cohn_2026_D": 0.8894961678,
-        "cohn_note": "[33]"
-    },
-    {
-        "file": "packings/12-1-77.txt",
-        "m": 12,
-        "n": 1,
-        "N": 77,
-        "cohn_2026_D": 0.8894392205,
-        "cohn_note": "[33]"
-    }
+    {"file": "packings/6-1-58.txt", "m": 6, "n": 1, "N": 58, "cohn_2026_D": 0.6414242263, "cohn_note": "[33]"},
+    {"file": "packings/6-1-61.txt", "m": 6, "n": 1, "N": 61, "cohn_2026_D": 0.6289417166, "cohn_note": "[33]"},
+    {"file": "packings/6-1-64.txt", "m": 6, "n": 1, "N": 64, "cohn_2026_D": 0.6154352482, "cohn_note": "[33]"},
+    {"file": "packings/6-1-67.txt", "m": 6, "n": 1, "N": 67, "cohn_2026_D": 0.6043811657, "cohn_note": "[33]"},
+    {"file": "packings/6-1-68.txt", "m": 6, "n": 1, "N": 68, "cohn_2026_D": 0.6007348975, "cohn_note": "[33]"},
+    {"file": "packings/6-1-76.txt", "m": 6, "n": 1, "N": 76, "cohn_2026_D": 0.5747915502, "cohn_note": "[33]"},
+    {"file": "packings/7-1-46.txt", "m": 7, "n": 1, "N": 46, "cohn_2026_D": 0.7517017275, "cohn_note": "[33]"},
+    {"file": "packings/7-1-47.txt", "m": 7, "n": 1, "N": 47, "cohn_2026_D": 0.7506663685, "cohn_note": "[33]"},
+    {"file": "packings/7-1-48.txt", "m": 7, "n": 1, "N": 48, "cohn_2026_D": 0.7501936737, "cohn_note": "[33]"},
+    {"file": "packings/7-1-66.txt", "m": 7, "n": 1, "N": 66, "cohn_2026_D": 0.7105898150, "cohn_note": "[33]"},
+    {"file": "packings/7-1-68.txt", "m": 7, "n": 1, "N": 68, "cohn_2026_D": 0.7012104644, "cohn_note": "[33]"},
+    {"file": "packings/7-1-69.txt", "m": 7, "n": 1, "N": 69, "cohn_2026_D": 0.6999117561, "cohn_note": "[33]"},
+    {"file": "packings/7-1-70.txt", "m": 7, "n": 1, "N": 70, "cohn_2026_D": 0.6958109923, "cohn_note": "[33]"},
+    {"file": "packings/7-1-71.txt", "m": 7, "n": 1, "N": 71, "cohn_2026_D": 0.6938526939, "cohn_note": "[33]"},
+    {"file": "packings/7-1-82.txt", "m": 7, "n": 1, "N": 82, "cohn_2026_D": 0.6789355537, "cohn_note": "[33]"},
+    {"file": "packings/8-1-55.txt", "m": 8, "n": 1, "N": 55, "cohn_2026_D": 0.7783129990, "cohn_note": "[33]"},
+    {"file": "packings/8-1-56.txt", "m": 8, "n": 1, "N": 56, "cohn_2026_D": 0.7751086506, "cohn_note": "[33]"},
+    {"file": "packings/8-1-59.txt", "m": 8, "n": 1, "N": 59, "cohn_2026_D": 0.7666945079, "cohn_note": "[33]"},
+    {"file": "packings/8-1-60.txt", "m": 8, "n": 1, "N": 60, "cohn_2026_D": 0.7642196488, "cohn_note": "[33]"},
+    {"file": "packings/8-1-61.txt", "m": 8, "n": 1, "N": 61, "cohn_2026_D": 0.7618329865, "cohn_note": "[33]"},
+    {"file": "packings/8-1-62.txt", "m": 8, "n": 1, "N": 62, "cohn_2026_D": 0.7601081646, "cohn_note": "[33]"},
+    {"file": "packings/8-1-63.txt", "m": 8, "n": 1, "N": 63, "cohn_2026_D": 0.7574584432, "cohn_note": "[33]"},
+    {"file": "packings/8-1-64.txt", "m": 8, "n": 1, "N": 64, "cohn_2026_D": 0.7558588647, "cohn_note": "[33]"},
+    {"file": "packings/8-1-65.txt", "m": 8, "n": 1, "N": 65, "cohn_2026_D": 0.7553370675, "cohn_note": "[33]"},
+    {"file": "packings/8-1-66.txt", "m": 8, "n": 1, "N": 66, "cohn_2026_D": 0.7543770336, "cohn_note": "[33]"},
+    {"file": "packings/8-1-67.txt", "m": 8, "n": 1, "N": 67, "cohn_2026_D": 0.7519520329, "cohn_note": "[33]"},
+    {"file": "packings/8-1-68.txt", "m": 8, "n": 1, "N": 68, "cohn_2026_D": 0.7518166838, "cohn_note": "[33]"},
+    {"file": "packings/8-1-69.txt", "m": 8, "n": 1, "N": 69, "cohn_2026_D": 0.7510675410, "cohn_note": "[33]"},
+    {"file": "packings/8-1-70.txt", "m": 8, "n": 1, "N": 70, "cohn_2026_D": 0.7509442206, "cohn_note": "[33]"},
+    {"file": "packings/8-1-71.txt", "m": 8, "n": 1, "N": 71, "cohn_2026_D": 0.7507099553, "cohn_note": "[33]"},
+    {"file": "packings/8-1-72.txt", "m": 8, "n": 1, "N": 72, "cohn_2026_D": 0.7504913975, "cohn_note": "[33]"},
+    {"file": "packings/8-1-73.txt", "m": 8, "n": 1, "N": 73, "cohn_2026_D": 0.7503640202, "cohn_note": "[33]"},
+    {"file": "packings/8-1-74.txt", "m": 8, "n": 1, "N": 74, "cohn_2026_D": 0.7502590063, "cohn_note": "[33]"},
+    {"file": "packings/8-1-75.txt", "m": 8, "n": 1, "N": 75, "cohn_2026_D": 0.7501971434, "cohn_note": "[33]"},
+    {"file": "packings/8-1-76.txt", "m": 8, "n": 1, "N": 76, "cohn_2026_D": 0.7500470209, "cohn_note": "[33]"},
+    {"file": "packings/9-1-55.txt", "m": 9, "n": 1, "N": 55, "cohn_2026_D": 0.8344393000, "cohn_note": "[33]"},
+    {"file": "packings/9-1-56.txt", "m": 9, "n": 1, "N": 56, "cohn_2026_D": 0.8311409761, "cohn_note": "[33]"},
+    {"file": "packings/9-1-57.txt", "m": 9, "n": 1, "N": 57, "cohn_2026_D": 0.8280405226, "cohn_note": "[33]"},
+    {"file": "packings/9-1-58.txt", "m": 9, "n": 1, "N": 58, "cohn_2026_D": 0.8255945068, "cohn_note": "[33]"},
+    {"file": "packings/9-1-59.txt", "m": 9, "n": 1, "N": 59, "cohn_2026_D": 0.8248656902, "cohn_note": "[33]"},
+    {"file": "packings/9-1-61.txt", "m": 9, "n": 1, "N": 61, "cohn_2026_D": 0.8165796308, "cohn_note": "[33]"},
+    {"file": "packings/9-1-62.txt", "m": 9, "n": 1, "N": 62, "cohn_2026_D": 0.8132425072, "cohn_note": "[33]"},
+    {"file": "packings/9-1-63.txt", "m": 9, "n": 1, "N": 63, "cohn_2026_D": 0.8106562623, "cohn_note": "[33]"},
+    {"file": "packings/9-1-65.txt", "m": 9, "n": 1, "N": 65, "cohn_2026_D": 0.8050449625, "cohn_note": "[33]"},
+    {"file": "packings/9-1-66.txt", "m": 9, "n": 1, "N": 66, "cohn_2026_D": 0.8021970182, "cohn_note": "[33]"},
+    {"file": "packings/9-1-67.txt", "m": 9, "n": 1, "N": 67, "cohn_2026_D": 0.7999888713, "cohn_note": "[33]"},
+    {"file": "packings/9-1-68.txt", "m": 9, "n": 1, "N": 68, "cohn_2026_D": 0.7973663330, "cohn_note": "[33]"},
+    {"file": "packings/9-1-69.txt", "m": 9, "n": 1, "N": 69, "cohn_2026_D": 0.7949598723, "cohn_note": "[33]"},
+    {"file": "packings/9-1-71.txt", "m": 9, "n": 1, "N": 71, "cohn_2026_D": 0.7899430086, "cohn_note": "[33]"},
+    {"file": "packings/9-1-73.txt", "m": 9, "n": 1, "N": 73, "cohn_2026_D": 0.7853708140, "cohn_note": "[33]"},
+    {"file": "packings/9-1-74.txt", "m": 9, "n": 1, "N": 74, "cohn_2026_D": 0.7832999531, "cohn_note": "[33]"},
+    {"file": "packings/9-1-75.txt", "m": 9, "n": 1, "N": 75, "cohn_2026_D": 0.7814853171, "cohn_note": "[33]"},
+    {"file": "packings/9-1-76.txt", "m": 9, "n": 1, "N": 76, "cohn_2026_D": 0.7796183342, "cohn_note": "[33]"},
+    {"file": "packings/10-1-55.txt", "m": 10, "n": 1, "N": 55, "cohn_2026_D": 0.8830675766, "cohn_note": "[33]"},
+    {"file": "packings/10-1-56.txt", "m": 10, "n": 1, "N": 56, "cohn_2026_D": 0.8792861849, "cohn_note": "[33]"},
+    {"file": "packings/10-1-58.txt", "m": 10, "n": 1, "N": 58, "cohn_2026_D": 0.8736221631, "cohn_note": "[33]"},
+    {"file": "packings/10-1-59.txt", "m": 10, "n": 1, "N": 59, "cohn_2026_D": 0.8674312007, "cohn_note": "[33]"},
+    {"file": "packings/10-1-60.txt", "m": 10, "n": 1, "N": 60, "cohn_2026_D": 0.8668968316, "cohn_note": "[33]"},
+    {"file": "packings/10-1-64.txt", "m": 10, "n": 1, "N": 64, "cohn_2026_D": 0.8625538365, "cohn_note": "[33]"},
+    {"file": "packings/10-1-65.txt", "m": 10, "n": 1, "N": 65, "cohn_2026_D": 0.8615179785, "cohn_note": "[17]"},
+    {"file": "packings/10-1-66.txt", "m": 10, "n": 1, "N": 66, "cohn_2026_D": 0.8518403572, "cohn_note": "[33]"},
+    {"file": "packings/10-1-67.txt", "m": 10, "n": 1, "N": 67, "cohn_2026_D": 0.8481104585, "cohn_note": "[33]"},
+    {"file": "packings/10-1-68.txt", "m": 10, "n": 1, "N": 68, "cohn_2026_D": 0.8445559353, "cohn_note": "[33]"},
+    {"file": "packings/10-1-69.txt", "m": 10, "n": 1, "N": 69, "cohn_2026_D": 0.8403154745, "cohn_note": "[33]"},
+    {"file": "packings/10-1-70.txt", "m": 10, "n": 1, "N": 70, "cohn_2026_D": 0.8382816606, "cohn_note": "[33]"},
+    {"file": "packings/10-1-71.txt", "m": 10, "n": 1, "N": 71, "cohn_2026_D": 0.8359003263, "cohn_note": "[33]"},
+    {"file": "packings/10-1-72.txt", "m": 10, "n": 1, "N": 72, "cohn_2026_D": 0.8337951973, "cohn_note": "[33]"},
+    {"file": "packings/10-1-73.txt", "m": 10, "n": 1, "N": 73, "cohn_2026_D": 0.8313140970, "cohn_note": "[33]"},
+    {"file": "packings/10-1-74.txt", "m": 10, "n": 1, "N": 74, "cohn_2026_D": 0.8292301590, "cohn_note": "[33]"},
+    {"file": "packings/10-1-75.txt", "m": 10, "n": 1, "N": 75, "cohn_2026_D": 0.8272908048, "cohn_note": "[33]"},
+    {"file": "packings/10-1-76.txt", "m": 10, "n": 1, "N": 76, "cohn_2026_D": 0.8254390323, "cohn_note": "[33]"},
+    {"file": "packings/10-1-77.txt", "m": 10, "n": 1, "N": 77, "cohn_2026_D": 0.8233654912, "cohn_note": "[33]"},
+    {"file": "packings/10-1-78.txt", "m": 10, "n": 1, "N": 78, "cohn_2026_D": 0.8214031668, "cohn_note": "[33]"},
+    {"file": "packings/10-1-79.txt", "m": 10, "n": 1, "N": 79, "cohn_2026_D": 0.8198090173, "cohn_note": "[33]"},
+    {"file": "packings/10-1-80.txt", "m": 10, "n": 1, "N": 80, "cohn_2026_D": 0.8176469087, "cohn_note": "[33]"},
+    {"file": "packings/10-1-81.txt", "m": 10, "n": 1, "N": 81, "cohn_2026_D": 0.8157351329, "cohn_note": "[33]"},
+    {"file": "packings/10-1-82.txt", "m": 10, "n": 1, "N": 82, "cohn_2026_D": 0.8141742748, "cohn_note": "[33]"},
+    {"file": "packings/10-1-83.txt", "m": 10, "n": 1, "N": 83, "cohn_2026_D": 0.8119975835, "cohn_note": "[33]"},
+    {"file": "packings/11-1-51.txt", "m": 11, "n": 1, "N": 51, "cohn_2026_D": 0.8953017062, "cohn_note": "[33]"},
+    {"file": "packings/11-1-52.txt", "m": 11, "n": 1, "N": 52, "cohn_2026_D": 0.8942584206, "cohn_note": "[33]"},
+    {"file": "packings/11-1-53.txt", "m": 11, "n": 1, "N": 53, "cohn_2026_D": 0.8941091957, "cohn_note": "[33]"},
+    {"file": "packings/11-1-54.txt", "m": 11, "n": 1, "N": 54, "cohn_2026_D": 0.8938733098, "cohn_note": "[33]"},
+    {"file": "packings/11-1-55.txt", "m": 11, "n": 1, "N": 55, "cohn_2026_D": 0.8930545162, "cohn_note": "[33]"},
+    {"file": "packings/11-1-56.txt", "m": 11, "n": 1, "N": 56, "cohn_2026_D": 0.8925841307, "cohn_note": "[33]"},
+    {"file": "packings/11-1-57.txt", "m": 11, "n": 1, "N": 57, "cohn_2026_D": 0.8912979882, "cohn_note": "[33]"},
+    {"file": "packings/11-1-58.txt", "m": 11, "n": 1, "N": 58, "cohn_2026_D": 0.8911396470, "cohn_note": "[33]"},
+    {"file": "packings/11-1-59.txt", "m": 11, "n": 1, "N": 59, "cohn_2026_D": 0.8905909485, "cohn_note": "[33]"},
+    {"file": "packings/11-1-60.txt", "m": 11, "n": 1, "N": 60, "cohn_2026_D": 0.8903982313, "cohn_note": "[33]"},
+    {"file": "packings/11-1-61.txt", "m": 11, "n": 1, "N": 61, "cohn_2026_D": 0.8899915956, "cohn_note": "[33]"},
+    {"file": "packings/11-1-62.txt", "m": 11, "n": 1, "N": 62, "cohn_2026_D": 0.8891764382, "cohn_note": "[33]"},
+    {"file": "packings/11-1-63.txt", "m": 11, "n": 1, "N": 63, "cohn_2026_D": 0.8889018573, "cohn_note": "[33]"},
+    {"file": "packings/11-1-79.txt", "m": 11, "n": 1, "N": 79, "cohn_2026_D": 0.8651178554, "cohn_note": "[33]"},
+    {"file": "packings/12-1-51.txt", "m": 12, "n": 1, "N": 51, "cohn_2026_D": 0.9067750085, "cohn_note": "[33]"},
+    {"file": "packings/12-1-52.txt", "m": 12, "n": 1, "N": 52, "cohn_2026_D": 0.9054522629, "cohn_note": "[33]"},
+    {"file": "packings/12-1-53.txt", "m": 12, "n": 1, "N": 53, "cohn_2026_D": 0.9045755559, "cohn_note": "[33]"},
+    {"file": "packings/12-1-54.txt", "m": 12, "n": 1, "N": 54, "cohn_2026_D": 0.9036396026, "cohn_note": "[33]"},
+    {"file": "packings/12-1-55.txt", "m": 12, "n": 1, "N": 55, "cohn_2026_D": 0.9027839997, "cohn_note": "[33]"},
+    {"file": "packings/12-1-56.txt", "m": 12, "n": 1, "N": 56, "cohn_2026_D": 0.9021987563, "cohn_note": "[33]"},
+    {"file": "packings/12-1-57.txt", "m": 12, "n": 1, "N": 57, "cohn_2026_D": 0.9012553864, "cohn_note": "[33]"},
+    {"file": "packings/12-1-58.txt", "m": 12, "n": 1, "N": 58, "cohn_2026_D": 0.9003622086, "cohn_note": "[33]"},
+    {"file": "packings/12-1-59.txt", "m": 12, "n": 1, "N": 59, "cohn_2026_D": 0.8996258053, "cohn_note": "[33]"},
+    {"file": "packings/12-1-60.txt", "m": 12, "n": 1, "N": 60, "cohn_2026_D": 0.8989062320, "cohn_note": "[33]"},
+    {"file": "packings/12-1-61.txt", "m": 12, "n": 1, "N": 61, "cohn_2026_D": 0.8983623155, "cohn_note": "[33]"},
+    {"file": "packings/12-1-62.txt", "m": 12, "n": 1, "N": 62, "cohn_2026_D": 0.8975039913, "cohn_note": "[33]"},
+    {"file": "packings/12-1-63.txt", "m": 12, "n": 1, "N": 63, "cohn_2026_D": 0.8968364230, "cohn_note": "[33]"},
+    {"file": "packings/12-1-64.txt", "m": 12, "n": 1, "N": 64, "cohn_2026_D": 0.8961411903, "cohn_note": "[33]"},
+    {"file": "packings/12-1-65.txt", "m": 12, "n": 1, "N": 65, "cohn_2026_D": 0.8958393028, "cohn_note": "[33]"},
+    {"file": "packings/12-1-66.txt", "m": 12, "n": 1, "N": 66, "cohn_2026_D": 0.8954195325, "cohn_note": "[33]"},
+    {"file": "packings/12-1-67.txt", "m": 12, "n": 1, "N": 67, "cohn_2026_D": 0.8951573057, "cohn_note": "[33]"},
+    {"file": "packings/12-1-68.txt", "m": 12, "n": 1, "N": 68, "cohn_2026_D": 0.8949413055, "cohn_note": "[33]"},
+    {"file": "packings/12-1-69.txt", "m": 12, "n": 1, "N": 69, "cohn_2026_D": 0.8935394675, "cohn_note": "[33]"},
+    {"file": "packings/12-1-70.txt", "m": 12, "n": 1, "N": 70, "cohn_2026_D": 0.8933543550, "cohn_note": "[33]"},
+    {"file": "packings/12-1-71.txt", "m": 12, "n": 1, "N": 71, "cohn_2026_D": 0.8928033390, "cohn_note": "[33]"},
+    {"file": "packings/12-1-72.txt", "m": 12, "n": 1, "N": 72, "cohn_2026_D": 0.8919451730, "cohn_note": "[33]"},
+    {"file": "packings/12-1-73.txt", "m": 12, "n": 1, "N": 73, "cohn_2026_D": 0.8915573181, "cohn_note": "[33]"},
+    {"file": "packings/12-1-74.txt", "m": 12, "n": 1, "N": 74, "cohn_2026_D": 0.8913799454, "cohn_note": "[33]"},
+    {"file": "packings/12-1-75.txt", "m": 12, "n": 1, "N": 75, "cohn_2026_D": 0.8908197512, "cohn_note": "[33]"},
+    {"file": "packings/12-1-76.txt", "m": 12, "n": 1, "N": 76, "cohn_2026_D": 0.8894961678, "cohn_note": "[33]"},
+    {"file": "packings/12-1-77.txt", "m": 12, "n": 1, "N": 77, "cohn_2026_D": 0.8894392205, "cohn_note": "[33]"},
+    {"file": "packings/15-1-48.txt", "m": 15, "n": 1, "N": 48, "cohn_2026_D": 0.9397109210, "cohn_note": "Henry Cohn, 2025"},
+    {"file": "packings/16-1-48.txt", "m": 16, "n": 1, "N": 48, "cohn_2026_D": 0.9461888662, "cohn_note": "[33]"},
 ]
 
 
@@ -863,7 +336,7 @@ def verify_lean_proofs(jobs: int, shard: str | None) -> bool:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Verify Real Grassmannian Line Packing Records (v1.1.0).")
+    ap = argparse.ArgumentParser(description="Verify Real Grassmannian Line Packing Records (v2.0.0).")
     ap.add_argument("--check-sha256", action="store_true", help="Verify SHA256SUMS.txt.")
     ap.add_argument("--check-consistency", action="store_true", help="Verify Lean witnessLines match packings/*.txt.")
     ap.add_argument("--check-lean", action="store_true", help="Compile positive + negative Lean 4 proofs.")
