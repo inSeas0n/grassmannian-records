@@ -1,0 +1,35 @@
+{
+  "title": "Twelve Improved Real Grassmannian Line Packings (n = 1; m = 8, 10, 11, 12) with Lean 4.36.0 Kernel Certificates and Universal Delsarte-Levenshtein Upper Bounds",
+  "description": "Archival dataset and machine-checked Lean 4.36.0 formal proofs for 12 improved real Grassmannian line packings (n = 1 subspaces in R^m) strictly surpassing the December 8, 2026 MIT Grassmannian packings table (cohn.mit.edu/grassmannian/), together with a zero-dependency exact rational verifier and an Init-only Lean 4.36.0 proof of the universal arbitrary-dimension 2nd-level Delsarte-Levenshtein upper bound.",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D."
+    }
+  ],
+  "keywords": [
+    "Grassmannian packings",
+    "real projective space",
+    "spherical codes",
+    "equiangular lines",
+    "Delsarte linear programming bound",
+    "Levenshtein bound",
+    "Lean 4",
+    "formal verification",
+    "sequential linear programming"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://cohn.mit.edu/grassmannian/",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://hdl.handle.net/1721.1/147005",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
