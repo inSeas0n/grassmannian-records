@@ -1,12 +1,34 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="Real Grassmannian Line & Subspace Packing Records (v3.0.0: 144 records, 272 Lean 4.36.0 proofs)" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/inSeas0n/grassmannian-records/releases/tag/v3.0.0"><img src="https://img.shields.io/github/v/release/inSeas0n/grassmannian-records?style=flat-square&color=01ad57&label=Release" alt="Release v3.0.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25024246"><img src="https://img.shields.io/badge/v3.0.0_DOI-10.5281%2Fzenodo.25024246-01ad57?style=flat-square" alt="v3.0.0 DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.24975413"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24975413-5c6370?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/grassmannian-records/verify.yml?branch=main&style=flat-square&label=CI" alt="Verify Packings & Lean 4.36.0 Proofs"></a>
+  <a href="LICENSE-DATA-CC0"><img src="https://img.shields.io/badge/Data_%26_Proofs-CC0--1.0-30b89b?style=flat-square" alt="Data License: CC0-1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-3085ff?style=flat-square" alt="Code License: MIT"></a>
+  <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
+  <a href="https://jordanendres.com/grassmannian-records"><img src="https://img.shields.io/badge/Interactive_Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
+</p>
+
 # Real Grassmannian Line & Subspace Packing Records (`v3.0.0`: 121 `Gr(1, m)` + 13 `Gr(n ≥ 2, m)` + 10 P64 Records)
 
-[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24975413.svg)](https://doi.org/10.5281/zenodo.24975413)
-[![Verify Packings & Lean 4.36.0 Proofs](https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml/badge.svg)](https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml)
-[![Data License: CC0-1.0](https://img.shields.io/badge/Data%20%26%20Proofs-CC0--1.0-lightgrey.svg)](LICENSE-DATA-CC0)
-[![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
-
-**Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), `jdendres93@gmail.com`)  
+**Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), [ORCID `0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X), `jdendres93@gmail.com`)<br>
 **Release:** `v3.0.0` (December 9, 2026) · **`v3.0.0` DOI:** [`10.5281/zenodo.25024246`](https://doi.org/10.5281/zenodo.25024246) · **Concept DOI:** [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · **`v2.0.0` DOI:** [`10.5281/zenodo.24986026`](https://doi.org/10.5281/zenodo.24986026) · **`v1.1.0` DOI:** [`10.5281/zenodo.24981574`](https://doi.org/10.5281/zenodo.24981574) · **`v1.0.0` DOI:** [`10.5281/zenodo.24975415`](https://doi.org/10.5281/zenodo.24975415)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/records-chart-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/records-chart-light.svg">
+    <img alt="Grassmannian Records v3.0.0 distribution across 9 Gr(1,m) dimensions, 13 Gr(n>=2,m) subspaces, and 10 MinMax Arena P64 records" src="assets/records-chart-light.svg" width="100%">
+  </picture>
+</p>
 
 ---
 
@@ -113,6 +135,9 @@ Exact 9-decimal integer 2-plane bases archived in `p64_minmaxarena/{instanceId}.
 ---
 
 ## Complete Catalog of All 121 Line Packing Records (`Gr(1, m)`)
+
+<details>
+<summary><strong>Expand Complete 121-Record <code>Gr(1, m)</code> Catalog (All 9 Dimensions, Exact Rational &amp; 1-ULP Lean 4 Bounds)</strong></summary>
 
 *KKT column legend: `✓` = tightly KKT-optimal (`comp_slack < 1e-12`, `kkt_res < 1e-7`) at full Maxwell rank (`rank == dof`, 108/121 records); `✓*` = tightly KKT-optimal on a rigid self-stressed backbone with `rank < dof` (13/121 records).*
 
@@ -281,7 +306,8 @@ Exact 9-decimal integer 2-plane bases archived in `p64_minmaxarena/{instanceId}.
 | `(m, n, N)` | File | Prior MIT Table `d²` | **New `d²` (Exact Rational)** | Gain `Δd²` | Lean 4 Bound (1-ULP tight) | Contacts / DOF (KKT) | Upper Bound |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | `(16, 1, 48)` | [`16-1-48.txt`](packings/16-1-48.txt) | `0.9461888662` ([33]) | `0.946207805301` | `+0.0000189391` | `> 0.946207804710` | `601/600` (✓) | Welch: `0.9574468086` |
----
+
+</details>
 
 ---
 
