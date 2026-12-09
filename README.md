@@ -6,7 +6,7 @@
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
 **Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), `jdendres93@gmail.com`)  
-**Release:** `v3.0.0` (December 9, 2026) · **Concept DOI (All Versions):** [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · **`v2.0.0` DOI:** [`10.5281/zenodo.24986026`](https://doi.org/10.5281/zenodo.24986026) · **`v1.1.0` DOI:** [`10.5281/zenodo.24981574`](https://doi.org/10.5281/zenodo.24981574) · **`v1.0.0` DOI:** [`10.5281/zenodo.24975415`](https://doi.org/10.5281/zenodo.24975415)
+**Release:** `v3.0.0` (December 9, 2026) · **`v3.0.0` DOI:** [`10.5281/zenodo.25024246`](https://doi.org/10.5281/zenodo.25024246) · **Concept DOI:** [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · **`v2.0.0` DOI:** [`10.5281/zenodo.24986026`](https://doi.org/10.5281/zenodo.24986026) · **`v1.1.0` DOI:** [`10.5281/zenodo.24981574`](https://doi.org/10.5281/zenodo.24981574) · **`v1.0.0` DOI:** [`10.5281/zenodo.24975415`](https://doi.org/10.5281/zenodo.24975415)
 
 ---
 

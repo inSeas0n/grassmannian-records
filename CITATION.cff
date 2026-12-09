@@ -4,8 +4,11 @@ title: "Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Lea
 type: dataset
 version: "3.0.0"
 date-released: "2026-12-09"
-doi: "10.5281/zenodo.24975413"
+doi: "10.5281/zenodo.25024246"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25024246"
+    description: "Zenodo archival DOI for v3.0.0 (121 Gr(1,m) + 13 Lean-certified Gr(n>=2,m) + 10 P64 records, 272 Lean 4.36.0 proofs, CC0-1.0)"
   - type: doi
     value: "10.5281/zenodo.24975413"
     description: "Zenodo concept DOI representing all versions (latest release)"
