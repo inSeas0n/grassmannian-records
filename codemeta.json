@@ -1,8 +1,8 @@
 {
-  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
   "name": "grassmannian-records",
-  "description": "134 improved real Grassmannian line & subspace packings (121 Gr(1, m) + 13 Gr(n >= 2, m)) plus 10 MinMax Arena P64 Gr(2, d) records, zero-dependency exact rational/integer-LCM Python verifier, and 272 standalone Init-only Lean 4.36.0 kernel certificates with 1-ULP tight negative soundness gates.",
+  "description": "Archival v3.0.0 dataset: 121 KKT-optimal real Grassmannian line packings Gr(1, m) (already merged into Henry Cohn's MIT table as ref [21]), 13 KKT-optimal Lean-certified higher-rank subspace packings Gr(n >= 2, m) (3 strictly beating live Dec 9, 2026 MIT table, 1 tied at exact 31/15, 9 superseded since the Dec 8 snapshot), and 10 MinMax Arena P64 Gr(2, d) records, backed by 272 standalone Init-only Lean 4.36.0 kernel certificates.",
   "version": "3.0.0",
   "datePublished": "2026-12-09",
   "license": [

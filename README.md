@@ -12,7 +12,9 @@
 
 ## Overview
 
-This archival repository provides **134 improved real Grassmannian packings** strictly surpassing Henry Cohn's MIT Grassmannian packings table ([cohn.mit.edu/grassmannian/](https://cohn.mit.edu/grassmannian/)), plus **10 verified MinMax Arena P64 `Gr(2, d)` records**, backed by **272 standalone `Init`-only Lean 4.36.0 kernel proofs**:
+This archival repository provides **134 KKT-optimal, Lean-4-certified real Grassmannian packings** strictly surpassing the December 8, 2026 baseline snapshot of Henry Cohn's MIT Grassmannian packings table ([cohn.mit.edu/grassmannian/](https://cohn.mit.edu/grassmannian/)), plus **10 verified MinMax Arena P64 `Gr(2, d)` records**, backed by **272 standalone `Init`-only Lean 4.36.0 kernel proofs**:
+
+> **Live MIT Table Reconciliation (audited December 9, 2026):** All **121** `Gr(1, m)` line packings from `v2.0.0` are already merged into `cohn.mit.edu/grassmannian/` as reference **`[21]`** (`J. D. Endres, 2026, doi:10.5281/zenodo.24975413`). Of the **13** `Gr(n ≥ 2, m)` KKT-optimal subspace packings added in `v3.0.0`, **3** (`8-4-34.txt`, `8-4-73.txt`, `11-4-56.txt`) strictly beat the live December 9, 2026 MIT table, **1** (`8-4-31.txt`) ties `[32]` at exact `31/15 = 2.0666666666`, and **9** were surpassed on the live table by concurrent `[32]` / `[38]` submissions after our Dec 8 snapshot (retained here as KKT-optimal, pure-`Nat` Lean-certified archival witnesses).
 
 1. **121 Real Grassmannian Line Packings (`Gr(1, m)`, $n = 1$)** across nine dimensions ($m = 6, 7, 8, 9, 10, 11, 12, 15, 16$), 100% KKT-optimal (108/121 full Maxwell rank), zero monotonicity inversions, with 121 positive + 121 companion 1-ULP tight negative Lean 4.36.0 kernel proofs.
 2. **13 Higher-Dimensional Subspace Packings (`Gr(n ≥ 2, m)`)** — **NEW in `v3.0.0`**: 100% KKT-optimal (`kkt_res` $1.2 \times 10^{-14}$ to $5.6 \times 10^{-12}$), strictly beating Cohn's 10-digit floor across `Gr(2, 16)`, `Gr(3, 6)`, `Gr(4, 8)`, `Gr(4, 10)`, and `Gr(4, 11)`, verified by **13 pure-`Nat` shifted-projector Lean 4.36.0 positive certificates + 13 companion 1-ULP tight negative soundness gates** (26 new Lean proofs).
@@ -56,21 +58,21 @@ lean lean/DelsarteLPProof.lean
 
 Every file in `packings/{m}-{n}-{N}.txt` uses exact DSpace@MIT subspace format (`N * n` lines × `m` comma-separated IEEE-754 float64 coordinates, zero headers) and strictly beats Henry Cohn's 10-digit floor (`exact_D > cohn_D + 1e-10`). Each companion `lean/SubspaceCert_Gr{n}_{m}_N{N}.lean` certifies the exact integer-adjugate projector $P_i = \det(W_i W_i^T)^{-1} W_i^T \operatorname{adj}(W_i W_i^T) W_i$ using shifted pure-`Nat` GMP arithmetic with zero `sorryAx`, zero `native_decide`, and zero `Classical.choice`.
 
-| Space & `N` | File | Prior MIT Table `d²` | **New `d²` (Exact Rational)** | **Gain `Δd²`** | Lean 4 Bound (1-ULP tight) | KKT Residual |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `Gr(2, 16)` `N = 49` | [`16-2-49.txt`](packings/16-2-49.txt) | `1.7864578813` ([33]) | **`1.786457976706`** | **`+0.0000000954`** | `> 1.786457975685` (`10^9`) | ✓ (`3.71e-12`) |
-| `Gr(3, 6)` `N = 17` | [`6-3-17.txt`](packings/6-3-17.txt) | `1.5937499980` (unclear whether bound is tight; [33]) | **`1.593749999714`** | **`+0.0000000017`** | `> 1.593749999580` (`10^10`) | ✓ (`1.16e-14`) |
-| `Gr(4, 8)` `N = 31` | [`8-4-31.txt`](packings/8-4-31.txt) | `2.0666662978` ([33]) | **`2.066666666614`** | **`+0.0000003688`** | `> 2.066666664432` (`10^9`) | ✓ (`1.11e-13`) |
-| `Gr(4, 8)` `N = 32` | [`8-4-32.txt`](packings/8-4-32.txt) | `2.0640165509` ([33]) | **`2.064231870365`** | **`+0.0002153195`** | `> 2.064231868768` (`10^9`) | ✓ (`2.77e-13`) |
-| `Gr(4, 8)` `N = 33` | [`8-4-33.txt`](packings/8-4-33.txt) | `2.0612666210` ([33]) | **`2.061324665878`** | **`+0.0000580449`** | `> 2.061324664083` (`10^9`) | ✓ (`1.32e-13`) |
-| `Gr(4, 8)` `N = 34` | [`8-4-34.txt`](packings/8-4-34.txt) | `2.0585559601` ([33]) | **`2.058627431206`** | **`+0.0000714711`** | `> 2.058627429064` (`10^9`) | ✓ (`7.83e-14`) |
-| `Gr(4, 8)` `N = 35` | [`8-4-35.txt`](packings/8-4-35.txt) | `2.0555987956` ([33]) | **`2.055969721846`** | **`+0.0003709262`** | `> 2.055969719711` (`10^9`) | ✓ (`7.74e-13`) |
-| `Gr(4, 8)` `N = 73` | [`8-4-73.txt`](packings/8-4-73.txt) | `1.9171480354` ([33]) | **`1.917282010036`** | **`+0.0001339746`** | `> 1.917282008282` (`10^9`) | ✓ (`5.63e-12`) |
-| `Gr(4, 10)` `N = 51` | [`10-4-51.txt`](packings/10-4-51.txt) | `2.4455791360` ([33]) | **`2.445623174216`** | **`+0.0000440382`** | `> 2.445623172188` (`10^9`) | ✓ (`1.36e-12`) |
-| `Gr(4, 11)` `N = 55` | [`11-4-55.txt`](packings/11-4-55.txt) | `2.5925557084` ([33]) | **`2.592564076469`** | **`+0.0000083681`** | `> 2.592564074332` (`10^9`) | ✓ (`7.54e-13`) |
-| `Gr(4, 11)` `N = 56` | [`11-4-56.txt`](packings/11-4-56.txt) | `2.5914457245` ([33]) | **`2.591463849745`** | **`+0.0000181252`** | `> 2.591463847253` (`10^9`) | ✓ (`3.65e-13`) |
-| `Gr(4, 11)` `N = 57` | [`11-4-57.txt`](packings/11-4-57.txt) | `2.5901900548` ([33]) | **`2.590213384588`** | **`+0.0000233298`** | `> 2.590213382755` (`10^9`) | ✓ (`6.78e-13`) |
-| `Gr(4, 11)` `N = 58` | [`11-4-58.txt`](packings/11-4-58.txt) | `2.5888208377` ([33]) | **`2.588821962909`** | **`+0.0000011252`** | `> 2.588821960902` (`10^9`) | ✓ (`6.25e-13`) |
+| Space & `N` | File | Prior MIT Table `d²` | **New `d²` (Exact Rational)** | **Gain `Δd²`** | Lean 4 Bound (1-ULP tight) | KKT Residual | Live Dec 9 MIT Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `Gr(2, 16)` `N = 49` | [`16-2-49.txt`](packings/16-2-49.txt) | `1.7864578813` ([33]) | **`1.786457976706`** | **`+0.0000000954`** | `> 1.786457975685` (`10^9`) | ✓ (`3.71e-12`) | Superseded live (`[32]` `1.7864583333`) |
+| `Gr(3, 6)` `N = 17` | [`6-3-17.txt`](packings/6-3-17.txt) | `1.5937499980` (unclear whether bound is tight; [33]) | **`1.593749999714`** | **`+0.0000000017`** | `> 1.593749999580` (`10^10`) | ✓ (`1.16e-14`) | Superseded live (`[32]` `1.5937499999`) |
+| `Gr(4, 8)` `N = 31` | [`8-4-31.txt`](packings/8-4-31.txt) | `2.0666662978` ([33]) | **`2.066666666614`** | **`+0.0000003688`** | `> 2.066666664432` (`10^9`) | ✓ (`1.11e-13`) | Tied live (`[32]` exact `31/15`) |
+| `Gr(4, 8)` `N = 32` | [`8-4-32.txt`](packings/8-4-32.txt) | `2.0640165509` ([33]) | **`2.064231870365`** | **`+0.0002153195`** | `> 2.064231868768` (`10^9`) | ✓ (`2.77e-13`) | Superseded live (`[38]` `2.0642500985`) |
+| `Gr(4, 8)` `N = 33` | [`8-4-33.txt`](packings/8-4-33.txt) | `2.0612666210` ([33]) | **`2.061324665878`** | **`+0.0000580449`** | `> 2.061324664083` (`10^9`) | ✓ (`1.32e-13`) | Superseded live (`[38]` `2.0614523109`) |
+| `Gr(4, 8)` `N = 34` | [`8-4-34.txt`](packings/8-4-34.txt) | `2.0585559601` ([33]) | **`2.058627431206`** | **`+0.0000714711`** | `> 2.058627429064` (`10^9`) | ✓ (`7.83e-14`) | **LIVE RECORD (+7.15e-5 vs `[35]`)** |
+| `Gr(4, 8)` `N = 35` | [`8-4-35.txt`](packings/8-4-35.txt) | `2.0555987956` ([33]) | **`2.055969721846`** | **`+0.0003709262`** | `> 2.055969719711` (`10^9`) | ✓ (`7.74e-13`) | Superseded live (`[38]` `2.0561636649`) |
+| `Gr(4, 8)` `N = 73` | [`8-4-73.txt`](packings/8-4-73.txt) | `1.9171480354` ([33]) | **`1.917282010036`** | **`+0.0001339746`** | `> 1.917282008282` (`10^9`) | ✓ (`5.63e-12`) | **LIVE RECORD (+1.34e-4 vs `[35]`)** |
+| `Gr(4, 10)` `N = 51` | [`10-4-51.txt`](packings/10-4-51.txt) | `2.4455791360` ([33]) | **`2.445623174216`** | **`+0.0000440382`** | `> 2.445623172188` (`10^9`) | ✓ (`1.36e-12`) | Superseded live (`[38]` `2.4457122670`) |
+| `Gr(4, 11)` `N = 55` | [`11-4-55.txt`](packings/11-4-55.txt) | `2.5925557084` ([33]) | **`2.592564076469`** | **`+0.0000083681`** | `> 2.592564074332` (`10^9`) | ✓ (`7.54e-13`) | Superseded live (`[32]` `2.5925718385`) |
+| `Gr(4, 11)` `N = 56` | [`11-4-56.txt`](packings/11-4-56.txt) | `2.5914457245` ([33]) | **`2.591463849745`** | **`+0.0000181252`** | `> 2.591463847253` (`10^9`) | ✓ (`3.65e-13`) | **LIVE RECORD (+4.61e-6 vs `[32]`)** |
+| `Gr(4, 11)` `N = 57` | [`11-4-57.txt`](packings/11-4-57.txt) | `2.5901900548` ([33]) | **`2.590213384588`** | **`+0.0000233298`** | `> 2.590213382755` (`10^9`) | ✓ (`6.78e-13`) | Superseded live (`[38]` `2.5902549115`) |
+| `Gr(4, 11)` `N = 58` | [`11-4-58.txt`](packings/11-4-58.txt) | `2.5888208377` ([33]) | **`2.588821962909`** | **`+0.0000011252`** | `> 2.588821960902` (`10^9`) | ✓ (`6.25e-13`) | Superseded live (`[38]` `2.5888835535`) |
 
 ---
 

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use these Grassmannian packings or Lean 4 certificates, please cite this dataset. Coordinate tables and Lean 4 certificates are CC0-1.0; verifier scripts are MIT."
-title: "Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
+title: "Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
 type: dataset
 version: "3.0.0"
 date-released: "2026-12-09"
