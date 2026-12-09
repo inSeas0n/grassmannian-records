@@ -1,26 +1,26 @@
 cff-version: 1.2.0
-message: "If you use these Grassmannian line packings or Lean 4 certificates, please cite this dataset."
+message: "If you use these Grassmannian packings or Lean 4 certificates, please cite this dataset. Coordinate tables and Lean 4 certificates are CC0-1.0; verifier scripts are MIT."
+title: "Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
 type: dataset
-title: "One Hundred Twenty-One Improved Real Grassmannian Line Packings (n = 1; m = 6..12, 15, 16) with 246 Lean 4.36.0 Kernel Certificates"
-version: "2.0.0"
-date-released: "2026-12-08"
-doi: "10.5281/zenodo.24986026"
+version: "3.0.0"
+date-released: "2026-12-09"
+doi: "10.5281/zenodo.24975413"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24986026"
-    description: "Zenodo archival DOI for v2.0.0 (121 records across 9 dimensions m = 6..12, 15, 16)"
   - type: doi
     value: "10.5281/zenodo.24975413"
     description: "Zenodo concept DOI representing all versions (latest release)"
   - type: doi
+    value: "10.5281/zenodo.24986026"
+    description: "Zenodo archival DOI for v2.0.0 (121 n=1 records across 9 dimensions m = 6..12, 15, 16)"
+  - type: doi
     value: "10.5281/zenodo.24981574"
-    description: "Zenodo archival DOI for v1.1.0 (81 records across m = 8..12)"
+    description: "Zenodo archival DOI for v1.1.0 (81 n=1 records across m = 8..12)"
   - type: doi
     value: "10.5281/zenodo.24975415"
-    description: "Zenodo archival DOI for v1.0.0 (initial 12 records)"
-license: MIT
+    description: "Zenodo archival DOI for v1.0.0 (initial 12 n=1 records)"
+license: "CC0-1.0"
 repository-code: "https://github.com/inSeas0n/grassmannian-records"
-url: "https://github.com/inSeas0n/grassmannian-records"
+url: "https://jordanendres.com/grassmannian-records"
 authors:
   - family-names: "Endres"
     given-names: "Jordan D."
@@ -28,6 +28,7 @@ authors:
     website: "https://jordanendres.com"
 keywords:
   - grassmannian-packings
+  - subspace-packings
   - spherical-codes
   - real-projective-space
   - delsarte-bound

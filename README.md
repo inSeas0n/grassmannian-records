@@ -1,17 +1,99 @@
-# Real Grassmannian Line Packing Records (`n = 1`, 121 New Records Across $m = 6\dots 12, 15, 16$)
+# Real Grassmannian Line & Subspace Packing Records (`v3.0.0`: 121 `Gr(1, m)` + 13 `Gr(n ≥ 2, m)` + 10 P64 Records)
 
 [![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24975413.svg)](https://doi.org/10.5281/zenodo.24975413)
 [![Verify Packings & Lean 4.36.0 Proofs](https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml/badge.svg)](https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Data License: CC0-1.0](https://img.shields.io/badge/Data%20%26%20Proofs-CC0--1.0-lightgrey.svg)](LICENSE-DATA-CC0)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
 **Author:** Jordan D. Endres (Independent Researcher — [jordanendres.com](https://jordanendres.com), [@inSeas0n](https://github.com/inSeas0n), `jdendres93@gmail.com`)  
-**Release:** `v2.0.0` (December 8, 2026) · **`v2.0.0` DOI:** [`10.5281/zenodo.24986026`](https://doi.org/10.5281/zenodo.24986026) · **Concept DOI:** [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · **`v1.1.0` DOI:** [`10.5281/zenodo.24981574`](https://doi.org/10.5281/zenodo.24981574) · **`v1.0.0` DOI:** [`10.5281/zenodo.24975415`](https://doi.org/10.5281/zenodo.24975415)
+**Release:** `v3.0.0` (December 9, 2026) · **Concept DOI (All Versions):** [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · **`v2.0.0` DOI:** [`10.5281/zenodo.24986026`](https://doi.org/10.5281/zenodo.24986026) · **`v1.1.0` DOI:** [`10.5281/zenodo.24981574`](https://doi.org/10.5281/zenodo.24981574) · **`v1.0.0` DOI:** [`10.5281/zenodo.24975415`](https://doi.org/10.5281/zenodo.24975415)
 
 ---
 
 ## Overview
 
-This archival repository provides **121 improved real Grassmannian line packings** ($n = 1$ subspaces in $\mathbb{R}^m$, equivalently antipodal spherical codes of size $2N$ on $S^{m-1}$) across **nine dimensions** ($m = 6, 7, 8, 9, 10, 11, 12, 15, 16$) that strictly improve upon the live December 8, 2026 entries of Henry Cohn's MIT Grassmannian packings table ([cohn.mit.edu/grassmannian/](https://cohn.mit.edu/grassmannian/)), expanding from 12 records in `v1.0.0` and 81 records in `v1.1.0` to **121 strictly monotone, 100% KKT-optimal, Lean-certified world records** in `v2.0.0`:
+This archival repository provides **134 improved real Grassmannian packings** strictly surpassing Henry Cohn's MIT Grassmannian packings table ([cohn.mit.edu/grassmannian/](https://cohn.mit.edu/grassmannian/)), plus **10 verified MinMax Arena P64 `Gr(2, d)` records**, backed by **272 standalone `Init`-only Lean 4.36.0 kernel proofs**:
+
+1. **121 Real Grassmannian Line Packings (`Gr(1, m)`, $n = 1$)** across nine dimensions ($m = 6, 7, 8, 9, 10, 11, 12, 15, 16$), 100% KKT-optimal (108/121 full Maxwell rank), zero monotonicity inversions, with 121 positive + 121 companion 1-ULP tight negative Lean 4.36.0 kernel proofs.
+2. **13 Higher-Dimensional Subspace Packings (`Gr(n ≥ 2, m)`)** — **NEW in `v3.0.0`**: 100% KKT-optimal (`kkt_res` $1.2 \times 10^{-14}$ to $5.6 \times 10^{-12}$), strictly beating Cohn's 10-digit floor across `Gr(2, 16)`, `Gr(3, 6)`, `Gr(4, 8)`, `Gr(4, 10)`, and `Gr(4, 11)`, verified by **13 pure-`Nat` shifted-projector Lean 4.36.0 positive certificates + 13 companion 1-ULP tight negative soundness gates** (26 new Lean proofs).
+3. **10 MinMax Arena P64 `Gr(2, d)` Subspace Records (`p64_minmaxarena/`)** — **NEW in `v3.0.0`**: 10/10 accepted live leaderboard records (`d = 5`: `N = 15, 18, 19, 20`; `d = 6`: `N = 15..20`) with exact 9-decimal integer bases and 100%-integer 18-digit exact projector verification.
+4. **Universal Theoretical Bounds (`lean/`)**: standalone `Init`-only Lean 4.36.0 proofs of the universal arbitrary-dimension 2nd-level Delsarte–Levenshtein upper bound (`DelsarteLPProof.lean` + `DelsarteLPNeg.lean`) and core spherical coding theory (`SphericalTheoryProof.lean` + `SphericalTheoryNeg.lean`).
+
+| Family | Records | Dimensions | Lean 4.36.0 Kernel Proofs | Verification Method |
+| :--- | :---: | :--- | :---: | :--- |
+| **Line Packings `Gr(1, m)`** | **121** | `m = 6..12, 15, 16` | **242** (121 pos + 121 neg) | Exact `Fraction` + 1-ULP $10^9$ Lean kernel |
+| **Subspace Packings `Gr(n ≥ 2, m)`** | **13** | `Gr(2,16), Gr(3,6), Gr(4,{8,10,11})` | **26** (13 pos + 13 neg) | Exact integer-LCM projector + pure-`Nat` Lean kernel |
+| **MinMax Arena P64 `Gr(2, d)`** | **10** | `d = 5, 6; N = 15..20` | — (100% integer JSON) | Exact integer `score_18` ($10^{18}$) verifier |
+| **Universal Upper Bounds & Theory** | — | Arbitrary $m \ge 2, N > m$ | **4** (2 pos + 2 neg) | Standalone `Init`-only Lean 4.36.0 proofs |
+| **Total (`v3.0.0`)** | **144** | **14 spaces** | **272** (0 `sorryAx`, 0 `native_decide`) | **Zero-dependency stdlib Python 3 + Lean 4.36.0** |
+
+---
+
+## Independent Verification
+
+### 1. Exact Rational, Subspace Projector, P64, SHA-256 & Consistency Audit (Python 3 stdlib only, ~6 s)
+```bash
+python3 verify_submission.py --check-sha256 --check-consistency
+```
+
+### 2. Full Audit Including All 272 Lean 4.36.0 Kernel Proofs
+Requires Lean 4.36.0 (`elan toolchain install leanprover/lean4:v4.36.0`):
+```bash
+python3 verify_submission.py --all --jobs 8
+```
+
+Or audit only the 26 new `Gr(n ≥ 2, m)` subspace Lean proofs, or any CI shard (`--shard 0/10` .. `--shard 9/10`):
+```bash
+python3 verify_submission.py --skip-packings --check-lean --subspace-only --jobs 8
+lean lean/SubspaceCert_Gr3_6_N17.lean
+lean lean/SubspaceCert_Gr4_8_N73.lean
+lean lean/DelsarteLPProof.lean
+```
+
+---
+
+## New in `v3.0.0`: 13 KKT-Locked `Gr(n ≥ 2, m)` Subspace Packing Records
+
+Every file in `packings/{m}-{n}-{N}.txt` uses exact DSpace@MIT subspace format (`N * n` lines × `m` comma-separated IEEE-754 float64 coordinates, zero headers) and strictly beats Henry Cohn's 10-digit floor (`exact_D > cohn_D + 1e-10`). Each companion `lean/SubspaceCert_Gr{n}_{m}_N{N}.lean` certifies the exact integer-adjugate projector $P_i = \det(W_i W_i^T)^{-1} W_i^T \operatorname{adj}(W_i W_i^T) W_i$ using shifted pure-`Nat` GMP arithmetic with zero `sorryAx`, zero `native_decide`, and zero `Classical.choice`.
+
+| Space & `N` | File | Prior MIT Table `d²` | **New `d²` (Exact Rational)** | **Gain `Δd²`** | Lean 4 Bound (1-ULP tight) | KKT Residual |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `Gr(2, 16)` `N = 49` | [`16-2-49.txt`](packings/16-2-49.txt) | `1.7864578813` ([33]) | **`1.786457976706`** | **`+0.0000000954`** | `> 1.786457975685` (`10^9`) | ✓ (`3.71e-12`) |
+| `Gr(3, 6)` `N = 17` | [`6-3-17.txt`](packings/6-3-17.txt) | `1.5937499980` (unclear whether bound is tight; [33]) | **`1.593749999714`** | **`+0.0000000017`** | `> 1.593749999580` (`10^10`) | ✓ (`1.16e-14`) |
+| `Gr(4, 8)` `N = 31` | [`8-4-31.txt`](packings/8-4-31.txt) | `2.0666662978` ([33]) | **`2.066666666614`** | **`+0.0000003688`** | `> 2.066666664432` (`10^9`) | ✓ (`1.11e-13`) |
+| `Gr(4, 8)` `N = 32` | [`8-4-32.txt`](packings/8-4-32.txt) | `2.0640165509` ([33]) | **`2.064231870365`** | **`+0.0002153195`** | `> 2.064231868768` (`10^9`) | ✓ (`2.77e-13`) |
+| `Gr(4, 8)` `N = 33` | [`8-4-33.txt`](packings/8-4-33.txt) | `2.0612666210` ([33]) | **`2.061324665878`** | **`+0.0000580449`** | `> 2.061324664083` (`10^9`) | ✓ (`1.32e-13`) |
+| `Gr(4, 8)` `N = 34` | [`8-4-34.txt`](packings/8-4-34.txt) | `2.0585559601` ([33]) | **`2.058627431206`** | **`+0.0000714711`** | `> 2.058627429064` (`10^9`) | ✓ (`7.83e-14`) |
+| `Gr(4, 8)` `N = 35` | [`8-4-35.txt`](packings/8-4-35.txt) | `2.0555987956` ([33]) | **`2.055969721846`** | **`+0.0003709262`** | `> 2.055969719711` (`10^9`) | ✓ (`7.74e-13`) |
+| `Gr(4, 8)` `N = 73` | [`8-4-73.txt`](packings/8-4-73.txt) | `1.9171480354` ([33]) | **`1.917282010036`** | **`+0.0001339746`** | `> 1.917282008282` (`10^9`) | ✓ (`5.63e-12`) |
+| `Gr(4, 10)` `N = 51` | [`10-4-51.txt`](packings/10-4-51.txt) | `2.4455791360` ([33]) | **`2.445623174216`** | **`+0.0000440382`** | `> 2.445623172188` (`10^9`) | ✓ (`1.36e-12`) |
+| `Gr(4, 11)` `N = 55` | [`11-4-55.txt`](packings/11-4-55.txt) | `2.5925557084` ([33]) | **`2.592564076469`** | **`+0.0000083681`** | `> 2.592564074332` (`10^9`) | ✓ (`7.54e-13`) |
+| `Gr(4, 11)` `N = 56` | [`11-4-56.txt`](packings/11-4-56.txt) | `2.5914457245` ([33]) | **`2.591463849745`** | **`+0.0000181252`** | `> 2.591463847253` (`10^9`) | ✓ (`3.65e-13`) |
+| `Gr(4, 11)` `N = 57` | [`11-4-57.txt`](packings/11-4-57.txt) | `2.5901900548` ([33]) | **`2.590213384588`** | **`+0.0000233298`** | `> 2.590213382755` (`10^9`) | ✓ (`6.78e-13`) |
+| `Gr(4, 11)` `N = 58` | [`11-4-58.txt`](packings/11-4-58.txt) | `2.5888208377` ([33]) | **`2.588821962909`** | **`+0.0000011252`** | `> 2.588821960902` (`10^9`) | ✓ (`6.25e-13`) |
+
+---
+
+## New in `v3.0.0`: 10 Verified MinMax Arena P64 `Gr(2, d)` Records
+
+Exact 9-decimal integer 2-plane bases archived in `p64_minmaxarena/{instanceId}.json` with public submission receipts in [`p64_summary.json`](p64_minmaxarena/p64_summary.json). All 10/10 are KKT-optimal (`kkt_res` $\le 6.2 \times 10^{-14}$) and verified in 100%-integer arithmetic at scale $10^{18}$.
+
+| Instance | Space | File | Prior `score_18` | **New `score_18`** | **Gain (ULPs at `10⁻¹⁸`)** | KKT Residual |
+| :--- | :---: | :--- | :---: | :---: | :---: | :---: |
+| `p64-d5-n15-v1` | `Gr(2, 5)` `N = 15` | [`p64-d5-n15-v1.json`](p64_minmaxarena/p64-d5-n15-v1.json) | `1270746265291639778` | **`1270746265291639902`** | **`+124`** | ✓ (`4.34e-15`) |
+| `p64-d5-n18-v1` | `Gr(2, 5)` `N = 18` | [`p64-d5-n18-v1.json`](p64_minmaxarena/p64-d5-n18-v1.json) | `1190853013410007439` | **`1190853013410007599`** | **`+160`** | ✓ (`3.97e-15`) |
+| `p64-d5-n19-v1` | `Gr(2, 5)` `N = 19` | [`p64-d5-n19-v1.json`](p64_minmaxarena/p64-d5-n19-v1.json) | `1176129063851202706` | **`1176129063851202880`** | **`+174`** | ✓ (`3.03e-15`) |
+| `p64-d5-n20-v1` | `Gr(2, 5)` `N = 20` | [`p64-d5-n20-v1.json`](p64_minmaxarena/p64-d5-n20-v1.json) | `1161941938139377424` | **`1161941938139377579`** | **`+155`** | ✓ (`3.39e-15`) |
+| `p64-d6-n15-v1` | `Gr(2, 6)` `N = 15` | [`p64-d6-n15-v1.json`](p64_minmaxarena/p64-d6-n15-v1.json) | `1428566865268012914` | **`1428566865268017454`** | **`+4540`** | ✓ (`8.06e-15`) |
+| `p64-d6-n16-v1` | `Gr(2, 6)` `N = 16` | [`p64-d6-n16-v1.json`](p64_minmaxarena/p64-d6-n16-v1.json) | `1421008421303971513` | **`1421008421303977580`** | **`+6067`** | ✓ (`6.15e-14`) |
+| `p64-d6-n17-v1` | `Gr(2, 6)` `N = 17` | [`p64-d6-n17-v1.json`](p64_minmaxarena/p64-d6-n17-v1.json) | `1412725033961266678` | **`1412725033961273613`** | **`+6935`** | ✓ (`6.14e-15`) |
+| `p64-d6-n18-v1` | `Gr(2, 6)` `N = 18` | [`p64-d6-n18-v1.json`](p64_minmaxarena/p64-d6-n18-v1.json) | `1404758397163568228` | **`1404758397163572864`** | **`+4636`** | ✓ (`6.84e-15`) |
+| `p64-d6-n19-v1` | `Gr(2, 6)` `N = 19` | [`p64-d6-n19-v1.json`](p64_minmaxarena/p64-d6-n19-v1.json) | `1394829075704622248` | **`1394829075704629711`** | **`+7463`** | ✓ (`1.15e-14`) |
+| `p64-d6-n20-v1` | `Gr(2, 6)` `N = 20` | [`p64-d6-n20-v1.json`](p64_minmaxarena/p64-d6-n20-v1.json) | `1388759865000166914` | **`1388759865000167072`** | **`+158`** | ✓ (`8.03e-15`) |
+
+---
+
+## Summary of `Gr(1, m)` Line Packings (121 Records Across 9 Dimensions)
 
 | Dimension $m$ | Records | Range | Max Gain $\Delta d^2$ | Standout Record |
 | :---: | :---: | :---: | :---: | :--- |
@@ -24,65 +106,11 @@ This archival repository provides **121 improved real Grassmannian line packings
 | **`12`** | **27** | `N = 51..77` | **`+0.005004`** | `(12, 1, 64)`: `0.896141 → 0.901146` (`664/638`; 27 consecutive) |
 | **`15`** | **1** | `N = 48` | **`+0.000645`** | `(15, 1, 48)`: `0.939711 → 0.940356` (beats Cohn 2025) |
 | **`16`** | **1** | `N = 48` | **`+0.000019`** | `(16, 1, 48)`: `0.946189 → 0.946208` |
-| **Total** | **121** | **9 dims** | **`+0.009672`** | **0 monotonicity inversions · 121/121 strict KKT (108/121 full rank) · 246 Lean 4.36.0 proofs** |
-
-Every single packing is backed by:
-1. **Exact DSpace@MIT archive format (`packings/m-1-N.txt`)** — identical to [hdl.handle.net/1721.1/147005](https://hdl.handle.net/1721.1/147005): one unit vector per line, `m` comma-separated IEEE-754 float64 coordinates (`%.17g`), zero header lines, `max |‖vᵢ‖₂ - 1| ≤ 2.22e-16`, pinned via [`SHA256SUMS.txt`](SHA256SUMS.txt).
-2. **Zero-dependency exact rational & monotonicity verifier (`verify_submission.py`)** — standard-library Python 3 only (`fractions.Fraction`), checking exact squared chordal distance $d^2 = 1 - \max_{i<j} \langle v_i, v_j \rangle^2 / (\|v_i\|^2 \|v_j\|^2)$, strict per-dimension monotonicity across all 9 dimensions, SHA-256 sums, Lean witness rounding consistency, and sharded Lean 4 kernel compilation.
-3. **246 standalone `Init`-only Lean 4.36.0 kernel proofs (`lean/`)** — zero Mathlib, zero `sorryAx`, zero `native_decide` (`Lean.ofReduceBool`), and zero `Classical.choice` on all 121 witness certificates:
-   - **121 constructive witness certificates (`GrassmannCert_d{m}_N{N}.lean`)** at scale $10^9$ ($Q = 10^{12}$) certifying `witness_count`, `witness_dim`, indexed `witness_all_dim`, `witness_all_nonzero`, all $\binom{N}{2}$ pairwise coherence bounds (`witness_beats_cohn_2026`), and `bound_beats_cohn_table`.
-   - **121 companion 1-ULP tight negative soundness gates (`GrassmannCert_d{m}_N{N}_Neg.lean`)** tightening `certP` by `-1` ($10^{-12}$) and rejected by Lean's kernel with a single exact decision failure, proving every bound is sharp to the very last $10^{-12}$ digit.
-   - **Universal & concrete Delsarte–Levenshtein upper bounds (`DelsarteLPProof.lean` + `DelsarteLPNeg.lean`)** certifying the universal arbitrary-dimension 2nd-level bound $d^2 \le \frac{(m-1)N}{(m+2)(N-m)}$ for all $m \ge 2, N > m$ (sharpening every table bound where $N > m(m+1)/2$, plus $E_8$ optimality at `(8, 1, 120)` and $NR_{16}$ optimality at `(16, 1, 144)`).
-   - **Core spherical coding theory (`SphericalTheoryProof.lean` + `SphericalTheoryNeg.lean`)**.
+| **Total** | **121** | **9 dims** | **`+0.009672`** | **0 monotonicity inversions · 121/121 strict KKT (108/121 full rank) · 242 Lean witness proofs** |
 
 ---
 
-## Top 15 Largest Record Improvements
-
-| `(m, n, N)` | File | Prior MIT Table `d²` | **New `d²` (Exact Rational)** | **Gain `Δd²`** | Lean 4 Bound (1-ULP tight) | Contacts / DOF |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| `(10, 1, 66)` | [`10-1-66.txt`](packings/10-1-66.txt) | `0.8518403572` | **`0.861512312905`** | **`+0.0096719557`** | `> 0.861512312092` | `567/549` ✓ |
-| `(12, 1, 64)` | [`12-1-64.txt`](packings/12-1-64.txt) | `0.8961411903` | **`0.901145617073`** | **`+0.0050044268`** | `> 0.901145616371` | `664/638` ✓ |
-| `(12, 1, 72)` | [`12-1-72.txt`](packings/12-1-72.txt) | `0.8919451730` | **`0.896820958460`** | **`+0.0048757855`** | `> 0.896820957624` | `727/726` ✓ |
-| `(12, 1, 63)` | [`12-1-63.txt`](packings/12-1-63.txt) | `0.8968364230` | **`0.901260973944`** | **`+0.0044245509`** | `> 0.901260973386` | `628/627` ✓ |
-| `(12, 1, 69)` | [`12-1-69.txt`](packings/12-1-69.txt) | `0.8935394675` | **`0.897771664254`** | **`+0.0042321968`** | `> 0.897771663490` | `712/693` ✓ |
-| `(12, 1, 71)` | [`12-1-71.txt`](packings/12-1-71.txt) | `0.8928033390` | **`0.896999936807`** | **`+0.0041965978`** | `> 0.896999936099` | `716/715` ✓ |
-| `(12, 1, 62)` | [`12-1-62.txt`](packings/12-1-62.txt) | `0.8975039913` | **`0.901504134025`** | **`+0.0040001427`** | `> 0.901504133240` | `623/616` ✓ |
-| `(12, 1, 70)` | [`12-1-70.txt`](packings/12-1-70.txt) | `0.8933543550` | **`0.897164791826`** | **`+0.0038104368`** | `> 0.897164791038` | `705/704` ✓ |
-| `(12, 1, 66)` | [`12-1-66.txt`](packings/12-1-66.txt) | `0.8954195325` | **`0.898894433997`** | **`+0.0034749015`** | `> 0.898894433209` | `661/660` ✓ |
-| `(12, 1, 67)` | [`12-1-67.txt`](packings/12-1-67.txt) | `0.8951573057` | **`0.898607034013`** | **`+0.0034497283`** | `> 0.898607033226` | `672/671` ✓ |
-| `(12, 1, 65)` | [`12-1-65.txt`](packings/12-1-65.txt) | `0.8958393028` | **`0.899103643224`** | **`+0.0032643404`** | `> 0.899103642574` | `650/649` ✓ |
-| `(12, 1, 61)` | [`12-1-61.txt`](packings/12-1-61.txt) | `0.8983623155` | **`0.901584828246`** | **`+0.0032225127`** | `> 0.901584827573` | `606/605` ✓ |
-| `(12, 1, 68)` | [`12-1-68.txt`](packings/12-1-68.txt) | `0.8949413055` | **`0.897876074161`** | **`+0.0029347687`** | `> 0.897876073328` | `683/682` ✓ |
-| `(12, 1, 60)` | [`12-1-60.txt`](packings/12-1-60.txt) | `0.8989062320` | **`0.901772320327`** | **`+0.0028660883`** | `> 0.901772319708` | `595/594` ✓ |
-| `(12, 1, 59)` | [`12-1-59.txt`](packings/12-1-59.txt) | `0.8996258053` | **`0.901964527592`** | **`+0.0023387223`** | `> 0.901964526634` | `584/583` ✓ |
-
----
-
-## Independent Verification
-
-### 1. Exact Rational, Monotonicity, SHA-256 & Consistency Audit (Python 3 stdlib only, ~5 s)
-```bash
-python3 verify_submission.py --check-sha256 --check-consistency
-```
-
-### 2. Full Audit Including All 246 Lean 4.36.0 Kernel Proofs
-Requires Lean 4.36.0 (`elan toolchain install leanprover/lean4:v4.36.0`):
-```bash
-python3 verify_submission.py --all --jobs 8
-```
-
-Or run any shard (`--shard 0/8` .. `--shard 7/8`) or standalone proof:
-```bash
-lean lean/GrassmannCert_d10_N66.lean
-lean lean/GrassmannCert_d12_N64.lean
-lean lean/GrassmannCert_d6_N76.lean
-lean lean/DelsarteLPProof.lean
-```
-
----
-
-## Complete Catalog of All 121 Records
+## Complete Catalog of All 121 Line Packing Records (`Gr(1, m)`)
 
 *KKT column legend: `✓` = tightly KKT-optimal (`comp_slack < 1e-12`, `kkt_res < 1e-7`) at full Maxwell rank (`rank == dof`, 108/121 records); `✓*` = tightly KKT-optimal on a rigid self-stressed backbone with `rank < dof` (13/121 records).*
 
@@ -253,12 +281,21 @@ lean lean/DelsarteLPProof.lean
 | `(16, 1, 48)` | [`16-1-48.txt`](packings/16-1-48.txt) | `0.9461888662` ([33]) | `0.946207805301` | `+0.0000189391` | `> 0.946207804710` | `601/600` (✓) | Welch: `0.9574468086` |
 ---
 
+---
+
+## Hybrid Licensing
+
+This repository follows a clean academic code/data licensing split:
+
+- **Datasets, Coordinates & Proof Certificates — [`CC0 1.0 Universal`](LICENSE-DATA-CC0):** All packing coordinate files (`packings/`), MinMax Arena P64 JSON records (`p64_minmaxarena/`), standalone Lean 4.36.0 certificates (`lean/`), and archival checksums (`SHA256SUMS.txt`) are dedicated to the public domain under **CC0-1.0** so mathematical tables (such as MIT's Grassmannian archive) and downstream researchers can ingest them with zero attribution friction.
+- **Verification Scripts & Tooling — [`MIT License`](LICENSE):** `verify_submission.py` and CI workflows are licensed under the **MIT License**.
+
 ## Methodology & Attribution
 
-Packings were discovered and saturated using a custom native CUDA (`sm_89`, NVIDIA RTX 4070 Ti SUPER) + CPU Riemannian solver stack (`grassmann_v2`) combining FP32 single-pass online Flash-LogSumExp with geodesic isometric L-BFGS transport, 3-way diversified basin-hopping (Vahteristo Student-$t$ free-walk, anchor hopping, and bottleneck surgery), a native GPU FP64 exact-simplicial Augmented Lagrangian minimax jammer across 128 parallel basins, CPU zero-equality QR-gauge Sequential LP + over-constrained Newton–KKT polishing, 2-phase Max-Support Farkas KKT self-stress auditing (`comp_slack < 1e-12`), KKT-stress-guided rattler-escape backbone surgery, and bidirectional drop-1 / deepest-hole insertion cascading.
+Line and subspace packings were discovered and KKT-saturated using a custom native CUDA (`sm_89`, NVIDIA RTX 4070 Ti SUPER) + CPU Riemannian solver stack combining FP32/FP64 Grassmannian geodesic L-BFGS / Flash-LogSumExp annealing, exact-simplicial Augmented Lagrangian minimax jamming, Stiefel QR-gauge Sequential LP + over-constrained Newton–KKT and primal-dual interior-point polishing, 45-digit arbitrary-precision decimal Newton–KKT + LLL Diophantine quantization (for P64), and pure-`Nat` shifted-projector Lean 4.36.0 kernel certification.
 
-Optimization tooling and Lean 4 formalization scripts were developed with AI assistance (**Gemini 4 Neon xHigh**); all 121 coordinates, exact rational checks, strict KKT certificates, and 246 Lean 4.36.0 kernel proofs are independently machine-verified and human-reviewed.
+Optimization tooling and Lean 4 formalization scripts were developed with AI assistance (**Gemini 4 Neon xHigh**); all 144 records, exact rational/integer-LCM checks, strict KKT certificates, and 272 Lean 4.36.0 kernel proofs are independently machine-verified and human-reviewed.
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff) for machine-readable citation metadata.
+See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json) for machine-readable citation metadata.

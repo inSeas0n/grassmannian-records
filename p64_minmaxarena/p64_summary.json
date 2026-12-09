@@ -1,0 +1,372 @@
+[
+  {
+    "instanceId": "p64-d5-n15-v1",
+    "d": 5,
+    "n": 15,
+    "score_18": 1270746265291639902,
+    "cont_d2": "1.2707462652916402005631",
+    "kkt_optimal": true,
+    "kkt_res": 4.344379470424577e-15,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "13ef3070-015f-4e7c-9b3b-34e297d876be",
+        "verification": {
+          "valid": true,
+          "score": "1270746265291639902",
+          "displayScore": "1.270746265",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 3 \u4e0e 10\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 3 and 10."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.270746265",
+        "previousScoreValue": "1270746265291639778",
+        "recordedAt": "2026-12-09T17:44:40.838Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/13ef3070-015f-4e7c-9b3b-34e297d876be/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d5-n18-v1",
+    "d": 5,
+    "n": 18,
+    "score_18": 1190853013410007599,
+    "cont_d2": "1.1908530134100078973443",
+    "kkt_optimal": true,
+    "kkt_res": 3.972005152086747e-15,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "ea493053-d9c0-48a1-b2dc-6f5831e4e187",
+        "verification": {
+          "valid": true,
+          "score": "1190853013410007599",
+          "displayScore": "1.190853013",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 4 \u4e0e 17\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 4 and 17."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.190853013",
+        "previousScoreValue": "1190853013410007439",
+        "recordedAt": "2026-12-09T17:44:50.780Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/ea493053-d9c0-48a1-b2dc-6f5831e4e187/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d5-n19-v1",
+    "d": 5,
+    "n": 19,
+    "score_18": 1176129063851202880,
+    "cont_d2": "1.1761290638512031753975",
+    "kkt_optimal": true,
+    "kkt_res": 3.0280750237983434e-15,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "dc35067a-b474-4134-ad53-87e4b351d861",
+        "verification": {
+          "valid": true,
+          "score": "1176129063851202880",
+          "displayScore": "1.176129063",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 11 \u4e0e 19\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 11 and 19."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.176129063",
+        "previousScoreValue": "1176129063851202706",
+        "recordedAt": "2026-12-09T17:45:02.098Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/dc35067a-b474-4134-ad53-87e4b351d861/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d5-n20-v1",
+    "d": 5,
+    "n": 20,
+    "score_18": 1161941938139377579,
+    "cont_d2": "1.1619419381393778889271",
+    "kkt_optimal": true,
+    "kkt_res": 3.3889313881194094e-15,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "154ecd22-4b8e-49ae-bd7c-39097265446b",
+        "verification": {
+          "valid": true,
+          "score": "1161941938139377579",
+          "displayScore": "1.161941938",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 6 \u4e0e 17\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 6 and 17."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.161941938",
+        "previousScoreValue": "1161941938139377424",
+        "recordedAt": "2026-12-09T17:45:12.678Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/154ecd22-4b8e-49ae-bd7c-39097265446b/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d6-n15-v1",
+    "d": 6,
+    "n": 15,
+    "score_18": 1428566865268017454,
+    "cont_d2": "1.4285668652680270753075",
+    "kkt_optimal": true,
+    "kkt_res": 8.06304913820706e-15,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "29605a76-3f69-408c-9a01-43d15e4bae0c",
+        "verification": {
+          "valid": true,
+          "score": "1428566865268017454",
+          "displayScore": "1.428566865",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 4 \u4e0e 11\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 4 and 11."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.428566865",
+        "previousScoreValue": "1428566865268012914",
+        "recordedAt": "2026-12-09T17:45:26.911Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/29605a76-3f69-408c-9a01-43d15e4bae0c/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d6-n16-v1",
+    "d": 6,
+    "n": 16,
+    "score_18": 1421008421303977580,
+    "cont_d2": "1.4210084213039870757434",
+    "kkt_optimal": true,
+    "kkt_res": 6.151482589370622e-14,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "e057a74b-dc7d-442c-91bc-98f8c16b3848",
+        "verification": {
+          "valid": true,
+          "score": "1421008421303977580",
+          "displayScore": "1.421008421",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 9 \u4e0e 16\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 9 and 16."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.421008421",
+        "previousScoreValue": "1421008421303971513",
+        "recordedAt": "2026-12-09T17:45:39.023Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/e057a74b-dc7d-442c-91bc-98f8c16b3848/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d6-n17-v1",
+    "d": 6,
+    "n": 17,
+    "score_18": 1412725033961273613,
+    "cont_d2": "1.4127250339612829047214",
+    "kkt_optimal": true,
+    "kkt_res": 6.136274705725734e-15,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "dbdce405-705f-46c7-8b33-96fbd735b7d6",
+        "verification": {
+          "valid": true,
+          "score": "1412725033961273613",
+          "displayScore": "1.412725033",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 8 \u4e0e 14\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 8 and 14."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.412725033",
+        "previousScoreValue": "1412725033961266678",
+        "recordedAt": "2026-12-09T17:45:50.291Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/dbdce405-705f-46c7-8b33-96fbd735b7d6/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d6-n18-v1",
+    "d": 6,
+    "n": 18,
+    "score_18": 1404758397163572864,
+    "cont_d2": "1.4047583971635825527616",
+    "kkt_optimal": true,
+    "kkt_res": 6.8444353307282706e-15,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "14e0d90c-e9ed-4869-b2f5-cf59f54b15ed",
+        "verification": {
+          "valid": true,
+          "score": "1404758397163572864",
+          "displayScore": "1.404758397",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 5 \u4e0e 8\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 5 and 8."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.404758397",
+        "previousScoreValue": "1404758397163568228",
+        "recordedAt": "2026-12-09T17:46:01.513Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/14e0d90c-e9ed-4869-b2f5-cf59f54b15ed/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d6-n19-v1",
+    "d": 6,
+    "n": 19,
+    "score_18": 1394829075704629711,
+    "cont_d2": "1.3948290757046391228847",
+    "kkt_optimal": true,
+    "kkt_res": 1.1537497078560382e-14,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "d499d37c-098c-4aee-aae1-0f7763083e24",
+        "verification": {
+          "valid": true,
+          "score": "1394829075704629711",
+          "displayScore": "1.394829075",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 9 \u4e0e 15\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 9 and 15."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.394829075",
+        "previousScoreValue": "1394829075704622248",
+        "recordedAt": "2026-12-09T17:46:12.858Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/d499d37c-098c-4aee-aae1-0f7763083e24/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  },
+  {
+    "instanceId": "p64-d6-n20-v1",
+    "d": 6,
+    "n": 20,
+    "score_18": 1388759865000167072,
+    "cont_d2": "1.3887598650001766038045",
+    "kkt_optimal": true,
+    "kkt_res": 8.033698387793515e-15,
+    "submission": {
+      "http_status": 201,
+      "response": {
+        "submissionId": "44373c74-c06d-4446-b61a-670da7946282",
+        "verification": {
+          "valid": true,
+          "score": "1388759865000167072",
+          "displayScore": "1.388759865",
+          "message": "\u7b54\u6848\u6709\u6548\uff0c\u9a8c\u8bc1\u5668\u5df2\u63a5\u53d7\u8fd9\u4efd\u7b54\u6848\u3002 \u6700\u63a5\u8fd1\u7684\u4e00\u5bf9\u5e73\u9762\u662f 2 \u4e0e 6\u3002",
+          "messageEn": "The answer is valid; the verifier accepted it. The closest pair of planes is 2 and 6."
+        },
+        "newRecord": true,
+        "previousScoreDisplay": "1.388759865",
+        "previousScoreValue": "1388759865000166914",
+        "recordedAt": "2026-12-09T17:46:24.199Z",
+        "nextAction": {
+          "type": "publishRecordNote",
+          "required": false,
+          "method": "POST",
+          "url": "/api/submissions/44373c74-c06d-4446-b61a-670da7946282/note",
+          "body": {
+            "note": "Briefly describe the reproducible method, key observation, useful failed approaches, and how another solver can continue. Do not include hidden chain-of-thought."
+          },
+          "prompt": "You set a new record. Publish a concise research note so other solvers can build on the work."
+        }
+      },
+      "note_status": 201
+    }
+  }
+]

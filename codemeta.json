@@ -1,0 +1,36 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "grassmannian-records",
+  "description": "134 improved real Grassmannian line & subspace packings (121 Gr(1, m) + 13 Gr(n >= 2, m)) plus 10 MinMax Arena P64 Gr(2, d) records, zero-dependency exact rational/integer-LCM Python verifier, and 272 standalone Init-only Lean 4.36.0 kernel certificates with 1-ULP tight negative soundness gates.",
+  "version": "3.0.0",
+  "datePublished": "2026-12-09",
+  "license": [
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/MIT"
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.24975413",
+  "codeRepository": "https://github.com/inSeas0n/grassmannian-records",
+  "url": "https://jordanendres.com/grassmannian-records",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "keywords": [
+    "grassmannian-packings",
+    "subspace-packings",
+    "spherical-codes",
+    "delsarte-bound",
+    "lean4",
+    "formal-verification"
+  ]
+}

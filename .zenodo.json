@@ -1,9 +1,9 @@
 {
-  "title": "One Hundred Twenty-One Improved Real Grassmannian Line Packings (n = 1; m = 6..12, 15, 16) with 246 Lean 4.36.0 Kernel Certificates and Universal Delsarte-Levenshtein Upper Bounds",
-  "description": "Archival v2.0.0 dataset and machine-checked Lean 4.36.0 formal proofs for 121 improved real Grassmannian line packings across nine dimensions (m = 6, 7, 8, 9, 10, 11, 12, 15, 16; n = 1) strictly surpassing the December 8, 2026 MIT Grassmannian packings table (cohn.mit.edu/grassmannian/), including 121/121 tightly KKT-optimal packings (108/121 full Maxwell rank), a zero-dependency exact rational and strict per-dimension monotonicity verifier, 1-ULP tight 10^9-scale Lean 4.36.0 kernel witnesses with companion negative soundness gates (246 standalone Init-only proofs total, zero sorryAx/native_decide/Classical.choice on all witness proofs), and an Init-only Lean 4.36.0 proof of the universal arbitrary-dimension 2nd-level Delsarte-Levenshtein upper bound.",
+  "title": "Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates",
+  "description": "Archival v3.0.0 public-domain (CC0-1.0) dataset and machine-checked Lean 4.36.0 formal proofs for 134 improved real Grassmannian packings strictly surpassing Henry Cohn's MIT Grassmannian packings table (cohn.mit.edu/grassmannian/): 121 real line packings (n = 1; m = 6..12, 15, 16) plus 13 higher-dimensional KKT-locked subspace packings (Gr(2,16) N=49, Gr(3,6) N=17, Gr(4,8) N=31..35,73, Gr(4,10) N=51, Gr(4,11) N=55..58), together with 10 verified MinMax Arena P64 Gr(2, d) records (d = 5, 6; n = 15..20). Backed by a zero-dependency exact integer-LCM / rational Python verifier, strict per-(m,n) monotonicity checks, SHA256SUMS.txt, and 272 standalone Init-only Lean 4.36.0 kernel proofs (121 line + 13 pure-Nat shifted-projector subspace witness certificates, 134 companion 1-ULP tight negative soundness gates, universal arbitrary-dimension Delsarte-Levenshtein upper bounds, and core spherical coding theory; zero sorryAx, zero native_decide, and zero Classical.choice on all 134 witness proofs). Data and certificates are dedicated to the public domain under CC0-1.0; verification scripts are MIT-licensed.",
   "upload_type": "dataset",
   "access_right": "open",
-  "license": "MIT",
+  "license": "CC0-1.0",
   "creators": [
     {
       "name": "Endres, Jordan D."
@@ -11,9 +11,11 @@
   ],
   "keywords": [
     "Grassmannian packings",
+    "subspace packings",
     "real projective space",
     "spherical codes",
     "equiangular lines",
+    "chordal distance",
     "Delsarte linear programming bound",
     "Levenshtein bound",
     "Lean 4",
@@ -31,6 +33,11 @@
     {
       "identifier": "https://hdl.handle.net/1721.1/147005",
       "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com/grassmannian-records",
+      "relation": "isDocumentedBy",
       "scheme": "url"
     }
   ]

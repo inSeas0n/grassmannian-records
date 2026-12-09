@@ -10,7 +10,7 @@ on:
 
 jobs:
   exact-rational-and-consistency:
-    name: Exact Fractions, Monotonicity, SHA-256 & Consistency
+    name: Exact Fractions, Subspace Projectors, P64, SHA-256 & Consistency
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,16 +21,16 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run exact rational, monotonicity, SHA-256, and Lean consistency audit
+      - name: Run exact rational, subspace projector, P64, monotonicity, SHA-256, and Lean consistency audit
         run: python3 verify_submission.py --check-sha256 --check-consistency
 
   lean4-kernel-audit:
-    name: Lean 4.36.0 Kernel Audit (Shard ${{ matrix.shard }}/8)
+    name: Lean 4.36.0 Kernel Audit (Shard ${{ matrix.shard }}/10)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,4 +47,4 @@ jobs:
           "$HOME/.elan/bin/lean" --version
 
       - name: Verify Lean 4.36.0 positive + 1-ULP negative kernel gates
-        run: python3 verify_submission.py --skip-packings --check-lean --shard ${{ matrix.shard }}/8 --jobs 4
+        run: python3 verify_submission.py --skip-packings --check-lean --shard ${{ matrix.shard }}/10 --jobs 4
