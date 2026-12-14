@@ -324,6 +324,8 @@ Line and subspace packings were discovered and KKT-saturated using a custom nati
 
 Optimization tooling and Lean 4 formalization scripts were developed with AI assistance (**Gemini 4 Neon xHigh**); all 144 records, exact rational/integer-LCM checks, strict KKT certificates, and 272 Lean 4.36.0 kernel proofs are independently machine-verified and human-reviewed.
 
+**Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
+
 ## Citation
 
 See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json) for machine-readable citation metadata.
