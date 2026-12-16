@@ -1,0 +1,28 @@
+# grassmannian-records (v3.0.0) — Machine Discovery Card (llms.txt)
+# Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
+# Repo: https://github.com/inSeas0n/grassmannian-records | Showcase: https://jordanendres.com/grassmannian-records
+# Version DOI: https://doi.org/10.5281/zenodo.25024246 | Concept DOI: https://doi.org/10.5281/zenodo.24975413
+# Pillar: Pillar I (Discrete Geometry & Algebraic Frontiers) | Licenses: MIT, CC0-1.0
+# Epistemic Tiers: LEAN_KERNEL, EXACT_RATIONAL
+# Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.
+
+## Summary
+- Pitch: KKT-optimal real Grassmannian line & subspace packings merged into MIT Table [22]
+- Verified Headline: 124 MIT [22] + 10 P64 · 272 Lean proofs
+- External Status: 124 merged live in MIT Table [22] (121 Gr(1,m) + 3 Gr(n≥2,m)) + 10 P64
+
+## Commands
+- Primary Verify: `python3 verify_submission.py --check-sha256 --check-consistency`
+- Lean Kernel Check (leanprover/lean4:v4.36.0): `python3 verify_submission.py --all --jobs 8`
+
+## Key Paths
+- `verify_submission.py`
+- `packings/`
+- `p64_minmaxarena/`
+- `lean/`
+- `SHA256SUMS.txt`
+
+## Constellation Links
+- Fleet Router: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/llms.txt
+- Fleet Graph JSON: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/catalog.json
+- Related Repos: https://github.com/inSeas0n/spherical-codes-records, https://github.com/inSeas0n/complex-projective-frontier, https://github.com/inSeas0n/erasure-frames-frontier
