@@ -48,3 +48,21 @@ jobs:
 
       - name: Verify Lean 4.36.0 positive + 1-ULP negative kernel gates
         run: python3 verify_submission.py --skip-packings --check-lean --shard ${{ matrix.shard }}/10 --jobs 4
+
+  palomar-challenge-gate:
+    name: Palomar Challenge.lean Gate (Lean 4.36.0)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lean 4.36.0 via elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Build and verify lean/Challenge.lean (0 warnings, 0 sorry)
+        run: |
+          lake -d lean build Challenge
+          lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/Challenge.lean

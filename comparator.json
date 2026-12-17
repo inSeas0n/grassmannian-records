@@ -1,0 +1,75 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "GrassmannianRecords",
+  "theorem_names": [
+    "GrassmannianRecords.Constructive.G2_gen_norm",
+    "GrassmannianRecords.Constructive.G4_gen_norm",
+    "GrassmannianRecords.Constructive.delsarte_lev2_gen_decomp",
+    "GrassmannianRecords.Constructive.delsarte_lev2_gen_coeffs_pos",
+    "GrassmannianRecords.Constructive.delsarte_lev2_gen_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_lev2_gen_ratio",
+    "GrassmannianRecords.Constructive.delsarte_d8_allN_decomp",
+    "GrassmannianRecords.Constructive.delsarte_d8_allN_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_allN_ratio",
+    "GrassmannianRecords.Constructive.delsarte_d8_N56_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_N60_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_N64_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_N67_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_N68_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_N72_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_N76_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_N80_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_E8_N120_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d8_E8_N120_ratio",
+    "GrassmannianRecords.Constructive.delsarte_d10_allN_decomp",
+    "GrassmannianRecords.Constructive.delsarte_d10_allN_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d10_allN_ratio",
+    "GrassmannianRecords.Constructive.delsarte_d10_N64_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d10_N64_ratio",
+    "GrassmannianRecords.Constructive.delsarte_d16_NR16_N144_nonpos",
+    "GrassmannianRecords.Constructive.delsarte_d16_NR16_N144_ratio",
+    "dotOffInt_shift",
+    "nat_shift_proj_sound",
+    "checkAllValid_sound",
+    "checkFrameProjValid_meta",
+    "checkOneNatPair_sound",
+    "checkAllNatPairs_sound",
+    "witness_count",
+    "witness_all_valid_projectors",
+    "witness_chordal_bound",
+    "bound_beats_cohn_table"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "7e6348184e54ea8671606e4b9a42c1063610d0c67ba60e2fa09c5eb2e0ffa0c1",
+  "file_sha256": {
+    "lean/Challenge.lean": "1d035757c473bb6203590d0c6ac961715b7d303147d41cc136996b758f509a8f",
+    "lean/GrassmannianRecords.lean": "13b38473f90591b5375dd690a53713ac2d1b00f885ee5ab8daca95a072bbb078",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean/lakefile.toml": "2ed13e965698e0245a9d498fbec878541c238cf7675a7edd548b038bdf1fd61e",
+    "lean/lake-manifest.json": "1a6493f0d707e048b79df097f72b872b218169b287cda9ddb65e93ce45d1b4d3"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.36.0"
+    ],
+    "paranoid_theorems_checked": 36,
+    "note": "100% Pure-Init Lean 4.36.0 (0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide); full NDJSON export of all 36 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo grassmannian-records --paranoid --palomar-ready --pretty"
+  }
+}

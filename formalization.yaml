@@ -1,0 +1,397 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
+  description: >-
+    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib) formalization and archival v3.0.0 dataset for
+    real Grassmannian line and subspace packings. The Palomar Lake suite
+    (lean/GrassmannianRecords.lean and minimal-import lean/Challenge.lean) restates and
+    axiom-pins 36 constructive headline theorems strictly within {propext, Quot.sound}
+    (0 Classical.choice, 0 sorryAx, 0 native_decide), combining 26 constructive
+    Delsarte-Levenshtein LP upper-bound certificates (universal arbitrary-dimension (d, N)
+    2nd-level bound, universal reduced d = 8 and d = 10 families, concrete d = 8 N = 56..80
+    and d = 10 N = 64 sharpenings of Cohn's MIT table, degree-6 E_8 N = 120 optimality, and
+    NR_16 d = 16 N = 144 optimality) with 10 exact-rational shifted-Nat projector soundness
+    and witness theorems certifying the live MIT-merged Gr(4, 8) N = 34 packing
+    (d_c^2 > 2058627429064 / 10^12), replayed across 5 independent kernels (Lean 4.36.0,
+    leanchecker-paranoid, nanoda_bin, con-leche, con-ron). Accompanied by 134 companion
+    standalone exact-rational Lean 4.36.0 witness certificates (121 GrassmannCert_* line
+    packings + 13 SubspaceCert_* subspace packings, all zero Classical.choice),
+    DelsarteLPProof.lean, SphericalTheoryProof.lean, and 136 paired failing negative controls
+    (272 standalone Lean files total).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+    - "math.OC"
+    - "cs.IT"
+    - "cs.LO"
+  msc2020:
+    - "52C17"
+    - "51M20"
+    - "94B05"
+    - "68V15"
+
+sources:
+  - title: "Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25024246"
+    type: "article"
+    location: "v3.0.0 Dataset, Delsarte-Levenshtein LP Upper Bounds & MIT-Merged Gr(4, 8) N = 34 Certificate (paper/main.tex)"
+    relationship: "formalizes"
+    license: "CC0-1.0"
+    author_endorsement: "participated"
+    note: "Version v3.0.0 DOI: https://doi.org/10.5281/zenodo.25024246 (2026-12-09); Concept DOI: https://doi.org/10.5281/zenodo.24975413; author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent real Grassmannian packing and Delsarte-Levenshtein LP
+      formalization using Pure-Init Lean 4.36.0 with zero Mathlib and zero Classical.choice.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.36.0 Lake build, #guard_msgs constructive axiom pinning, standalone positive/negative kernel gates, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.36.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, packing discovery, and verification gates were
+    directed and reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance
+    from Gemini 4 Neon xHigh; all Lean 4.36.0 theorems, standalone negative controls, exact
+    rational Python checks, and independent external kernel replays (leanchecker-paranoid,
+    nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by,
+    or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature /
+    Nature Portfolio.
+
+status:
+  scope: >-
+    Dual verification surface in Pure-Init Lean 4.36.0 (0 Mathlib, 0 sorryAx, 0 native_decide):
+    (1) 5-kernel Palomar Lake suite (lean/GrassmannianRecords.lean + lean/Challenge.lean,
+    importing untouched lean/DelsarteLPProof.lean and lean/SubspaceCert_Gr4_8_N34.lean)
+    auditing 36 headline theorems strictly <= {propext, Quot.sound} (0 Classical.choice;
+    2/36 zero-axiom, 5/36 [propext], 29/36 [propext, Quot.sound]). Frozen archival
+    lean/DelsarteLPProof.lean remains untouched (its original grind proofs pull in
+    Classical.choice in Lean 4.36.0), while lean/GrassmannianRecords.lean supplies purely
+    constructive (0 Classical.choice) proofs of the exact same 26 Delsarte-Levenshtein LP
+    statements over DelsarteLPProof's definitions. (2) 134 companion standalone exact-rational
+    witness certificates (121 GrassmannCert_* Gr(1, m) + 13 SubspaceCert_* Gr(n >= 2, m),
+    all zero Classical.choice) plus DelsarteLPProof.lean, SphericalTheoryProof.lean, and 136
+    paired failing negative controls (272 standalone Lean files total, audited via
+    verify_submission.py --check-lean).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && agy-verify publish-audit --repo grassmannian-records --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "GrassmannianRecords.Constructive.G2_gen_norm"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.G4_gen_norm"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_lev2_gen_decomp"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_lev2_gen_coeffs_pos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_lev2_gen_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_lev2_gen_ratio"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_allN_decomp"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_allN_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_allN_ratio"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_N56_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_N60_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_N64_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_N67_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_N68_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_N72_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_N76_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_N80_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_E8_N120_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d8_E8_N120_ratio"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d10_allN_decomp"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d10_allN_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d10_allN_ratio"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d10_N64_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d10_N64_ratio"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d16_NR16_N144_nonpos"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "GrassmannianRecords.Constructive.delsarte_d16_NR16_N144_ratio"
+      file: "lean/GrassmannianRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "dotOffInt_shift"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "nat_shift_proj_sound"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "checkAllValid_sound"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "checkFrameProjValid_meta"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "checkOneNatPair_sound"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "checkAllNatPairs_sound"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "witness_count"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "witness_all_valid_projectors"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "witness_chordal_bound"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "bound_beats_cohn_table"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 36 audited theorems in lean/Challenge.lean are 100% Pure-Init constructive Lean 4.36.0
+    (<= {propext, Quot.sound}, 0 Classical.choice, 0 Mathlib, 0 sorryAx, 0 native_decide),
+    formalized over homogenized integer polynomials (Delsarte-Levenshtein LP upper bounds) and
+    exact integer-adjugate shifted-Nat orthogonal projectors (Gr(4, 8) N = 34 witness). Frozen
+    lean/DelsarteLPProof.lean retains its original grind-based proofs untouched while
+    lean/GrassmannianRecords.lean supplies constructive zero-Classical.choice proofs of the
+    identical Delsarte-Levenshtein LP statements over DelsarteLPProof's definitions. The 133
+    additional standalone witness certificates (121 GrassmannCert_* + 12 other SubspaceCert_*),
+    SphericalTheoryProof.lean, and 136 negative controls are verified via standalone Lean 4.36.0
+    sharded CI (verify_submission.py --check-lean) rather than imported into the single-build
+    Palomar umbrella; the 10 MinMax Arena P64 Gr(2, d) records and archival packings/*.txt
+    coordinate tables (145 SHA256SUMS.txt entries) are checked by exact integer/Fraction
+    arithmetic in verify_submission.py.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.36.0 Lake build (0 sorry, 0 warnings), strict
+    Challenge.lean #guard_msgs constructive axiom pinning (36/36 theorems <= {propext,
+    Quot.sound}, 0 Classical.choice), isolated temp-copy T2-HN1 axiom-pollution rejection
+    (both sorry and Classical.choice fail #guard_msgs), failing standalone negative controls
+    (DelsarteLPNeg.lean, SubspaceCert_Gr4_8_N34_Neg.lean, and verify_submission.py --check-lean
+    shard 0/10), exact rational & SHA-256 dataset audit (verify_submission.py --check-sha256
+    --check-consistency), and agy-verify publish-audit --repo grassmannian-records --paranoid
+    --palomar-ready --check-ux passing all 5 kernels (lean-kernel-challenge,
+    leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "GrassmannianRecords"
+  statements:
+    - source: "Universal Arbitrary-Dimension (d, N) 2nd-Level Delsarte-Levenshtein LP Bound"
+      lean: "GrassmannianRecords.Constructive.{G2_gen_norm,G4_gen_norm,delsarte_lev2_gen_decomp,delsarte_lev2_gen_coeffs_pos,delsarte_lev2_gen_nonpos,delsarte_lev2_gen_ratio}"
+      file: "lean/GrassmannianRecords.lean"
+      status: "Proved"
+    - source: "Concrete d = 8, d = 10, and d = 16 Delsarte-Levenshtein LP Specializations (N = 56..80, E_8 N = 120, d = 10 N = 64, NR_16 N = 144)"
+      lean: "GrassmannianRecords.Constructive.{delsarte_d8_allN_decomp,delsarte_d8_allN_nonpos,delsarte_d8_allN_ratio,delsarte_d8_N56_nonpos,delsarte_d8_N60_nonpos,delsarte_d8_N64_nonpos,delsarte_d8_N67_nonpos,delsarte_d8_N68_nonpos,delsarte_d8_N72_nonpos,delsarte_d8_N76_nonpos,delsarte_d8_N80_nonpos,delsarte_d8_E8_N120_nonpos,delsarte_d8_E8_N120_ratio,delsarte_d10_allN_decomp,delsarte_d10_allN_nonpos,delsarte_d10_allN_ratio,delsarte_d10_N64_nonpos,delsarte_d10_N64_ratio,delsarte_d16_NR16_N144_nonpos,delsarte_d16_NR16_N144_ratio}"
+      file: "lean/GrassmannianRecords.lean"
+      status: "Proved"
+    - source: "Live MIT-Merged Gr(4, 8), N = 34 Exact-Rational Shifted-Nat Projector Certificate (d_c^2 > 2058627429064 / 10^12)"
+      lean: "{dotOffInt_shift,nat_shift_proj_sound,checkAllValid_sound,checkFrameProjValid_meta,checkOneNatPair_sound,checkAllNatPairs_sound,witness_count,witness_all_valid_projectors,witness_chordal_bound,bound_beats_cohn_table}"
+      file: "lean/SubspaceCert_Gr4_8_N34.lean"
+      status: "Proved"
+    - source: "Companion Archival Standalone Delsarte LP & Spherical-Code Theory Proofs (plus 134 Witness Certs)"
+      lean: "{DelsarteLPProof,SphericalTheoryProof}"
+      file: "lean/DelsarteLPProof.lean"
+      status: "Proved"
