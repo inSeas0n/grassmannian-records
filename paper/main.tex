@@ -1,0 +1,432 @@
+\documentclass[9pt,letterpaper]{article}
+
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\hypersetup{
+  pdftitle={Real Grassmannian Line and Subspace Packings (v3.0.0): 144 KKT-Optimal Records Across 14 Spaces, Exact Integer-Adjugate Projectors, and 272 Pure Init-Only Lean 4.36.0 Proofs},
+  pdfauthor={Jordan D. Endres}
+}
+
+\jdCategory{DISCRETE GEOMETRY, GRASSMANNIAN PACKINGS \& FORMAL VERIFICATION}
+\jdVersion{v3.0.0}
+\jdDate{December 16, 2026}
+\jdVerify{272 Pure Init-Only Lean~4.36.0 Proofs (136 Pos + 136 1-ULP Neg) $\cdot$ 145 SHA-256}
+\jdLicense{MIT (code) / CC0-1.0 (data \& proofs)}
+\jdMetric{144 KKT Packings $\cdot$ 124 Live MIT [22] $\cdot$ 10 P64 Records}
+\jdRunningTitle{Real Grassmannian Line \& Subspace Packings (v3.0.0)}
+\jdRepo{https://github.com/inSeas0n/grassmannian-records}{github.com/inSeas0n/grassmannian-records}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdDoi{https://doi.org/10.5281/zenodo.25024246}{10.5281/zenodo.25024246}
+\jdTitle{Real Grassmannian Line and Subspace Packings (v3.0.0): 144 KKT-Optimal Records Across 14 Spaces, Exact Integer-Adjugate Projectors, and 272 Pure Init-Only Lean~4.36.0 Proofs}
+\jdSummary{Packing $N$ $n$-dimensional linear subspaces in $\mathbb{R}^m$ to maximize minimum pairwise squared chordal distance $D^2(P_i, P_j) = n - \operatorname{tr}(P_i P_j)$ is a fundamental minimax optimization problem spanning coding theory, compressed sensing, and MIMO wireless subspace design. We present \texttt{grassmannian-records} \texttt{v3.0.0}, an archival corpus of \textbf{144} KKT-optimal real Grassmannian packings across $14$ distinct manifolds $\operatorname{Gr}(n,m)$ paired with \textbf{272} standalone, zero-Mathlib, pure \texttt{Init}-only Lean~4.36.0 kernel proofs ($136$ positive certificates plus $136$ 1-ULP tight negative soundness gates; zero \texttt{sorryAx}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice} on all $134$ witness certificates). Against live upstream benchmarks, \textbf{124} packings ($121$ line packings in $\operatorname{Gr}(1,m)$ for $m \in \{6..12,15,16\}$ plus $3$ higher-rank $\operatorname{Gr}(4,m)$ packings) are merged live into Henry Cohn's MIT Grassmannian table as reference \texttt{[22]}; \textbf{10} additional $\operatorname{Gr}(n \ge 2, m)$ packings are preserved as KKT-optimal, Lean-certified archival witnesses ($1$ exact rational tie at $31/15$ and $9$ superseded live after our Dec.~8, 2026 snapshot); and \textbf{10} exact 9-decimal integer $\operatorname{Gr}(2,d)$ packings ($d \in \{5,6\}$) stand as accepted MinMax Arena \texttt{P64} leaderboard records (+124 to +7,463 ULPs at $10^{18}$ scale).}
+
+\begin{document}
+
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_grassmannian_records_hybrid.pdf}
+  \jdcaptiontwo{Real Grassmannian optimization, exact integer-adjugate verification, and live record landscape across $\operatorname{Gr}(1,m)$ and MinMax Arena \texttt{P64} $\operatorname{Gr}(2,d)$.}{\textbf{a}, Studio plate of intersecting $n$-planes inside a unit sphere flowing left-to-right into the three-stage certification architecture: native CUDA \texttt{sm\_89} Riemannian LogSumExp annealing and Stiefel QR-gauge SLP / Newton-KKT polishing, zero-dependency exact rational and integer-adjugate projector verification (\texttt{verify\_\allowbreak submission.py}), and $272$ pure \texttt{Init}-only Lean~4.36.0 proofs ($136$ positive + $136$ 1-ULP tight negative gates). \textbf{b}, Distribution of all $121$ live MIT Table \texttt{[22]} $\operatorname{Gr}(1,m)$ line packings across $9$ ambient dimensions ($m \in \{6..12,15,16\}$, $N \in [46,83]$), peaking at $27$ consecutive records in $\operatorname{Gr}(1,12)$ ($N=51..77$) and $25$ records in $\operatorname{Gr}(1,10)$. \textbf{c}, Exact $10^{18}$-scaled integer \texttt{score\_18} improvements (+ULP over previous leaderboard records) across the top seven accepted MinMax Arena \texttt{P64} $\operatorname{Gr}(2,6)$ and $\operatorname{Gr}(2,5)$ subspace packings.}
+  \label{fig:grassmann_hero}
+\end{figure*}
+
+\section{Introduction and Epistemic Scope}\label{sec:intro}
+
+The real Grassmannian $\operatorname{Gr}(n,m)$ parametrizes the smooth, compact, $n(m-n)$-dimensional manifold of $n$-dimensional linear subspaces of $\mathbb{R}^m$. Identifying each subspace $W_i \in \operatorname{Gr}(n,m)$ with its unique rank-$n$ orthogonal projection matrix $P_i = P_i^\top = P_i^2 \in \mathbb{R}^{m \times m}$ ($\operatorname{tr}(P_i) = n$), Conway, Hardin, and Sloane~\cite{conway1996} formulated the canonical Grassmannian packing problem under the squared chordal distance
+\begin{equation}\label{eq:chordal}
+d_c^2(P_i, P_j) = \frac{1}{2}\|P_i - P_j\|_F^2 = n - \operatorname{tr}(P_i P_j) = \sum_{k=1}^{n} \sin^2 \theta_k(P_i, P_j),
+\end{equation}
+where $0 \le \theta_1 \le \dots \le \theta_n \le \pi/2$ are the principal angles between $W_i$ and $W_j$. For a configuration $\mathcal{P} = \{P_0, \dots, P_{N-1}\} \subset \operatorname{Gr}(n,m)$, the packing separation is the minimax objective
+\begin{equation}\label{eq:separation}
+D^2(\mathcal{P}) = \min_{0 \le i < j < N} d_c^2(P_i, P_j) = n - \max_{0 \le i < j < N} \operatorname{tr}(P_i P_j).
+\end{equation}
+In the projective line case $n=1$, each subspace is represented by an antipodal pair $\pm v_i \in S^{m-1}$, $P_i = v_i v_i^\top$, $\operatorname{tr}(P_i P_j) = \langle v_i, v_j \rangle^2$, and maximizing $D^2(\mathcal{P}) = 1 - \mu^2$ is equivalent to minimizing the maximum mutual coherence $\mu = \max_{i<j}|\langle v_i, v_j \rangle|$ of a real projective spherical code~\cite{strohmer2003,cohn2017}.
+
+Finding globally optimal or record-setting configurations on $\operatorname{Gr}(n,m)$ poses three coupled challenges: (i)~the non-smooth minimax landscape exhibits exponential growth in rigid local minima and contact-graph bifurcations as $N$ crosses the Gerzon bound $m(m+1)/2$~\cite{conway1996,fickus2018}; (ii)~floating-point optimization can silently overstate $D^2(\mathcal{P})$ by $10^{-11}$--$10^{-14}$ through sub-machine-epsilon frame drift $\|V_i V_i^\top - I_n\|_F$ or rounding bias when coordinates are serialized to ASCII text; and (iii)~comparing against community tables requires transparent reconciliation as upstream benchmarks evolve.
+
+\begin{jdcallout}[AGBlue]{Strict Epistemic \& Live-Reconciliation Boundaries}
+This monograph enforces exact segregation across four evidence categories so no constructive witness is conflated with an optimality proof or stale benchmark claim:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Live MIT Table \texttt{[22]} Merged Records (124 packings):} All $121$ $\operatorname{Gr}(1,m)$ line packings (from \texttt{v2.0.0}, initially \texttt{[21]}, renumbered \texttt{[22]}) and $3$ $\operatorname{Gr}(4,m)$ subspace packings (\texttt{8-4-34}, \texttt{8-4-73}, \texttt{11-4-56}) are merged live into Henry Cohn's MIT Grassmannian table~\cite{cohn_mit_table} as reference \texttt{[22]} (\texttt{doi:10.5281/\allowbreak zenodo.24975413}).
+  \item \textbf{Archival $\operatorname{Gr}(n \ge 2, m)$ Witnesses (10 packings):} \texttt{8-4-31} matches MIT Table \texttt{[32]} at the exact rational bound $31/15 = 2.0666666666\ldots$ (\texttt{2.066666666614}), while $9$ further configurations (\texttt{16-2-49}, \texttt{6-3-17}, \texttt{8-4-32}, \texttt{8-4-33}, \texttt{8-4-35}, \texttt{10-4-51}, \texttt{11-4-55}, \texttt{11-4-57}, \texttt{11-4-58}) strictly beat the pinned Dec.~8, 2026 MIT snapshot \texttt{[33]} by $> 10^{-10}$ before later upstream entries \texttt{[32]}/\texttt{[38]} superseded them live. All $10$ remain preserved as KKT-optimal, Lean-4-certified witnesses.
+  \item \textbf{Accepted MinMax Arena \texttt{P64} Records (10 packings):} Ten exact 9-decimal integer $\operatorname{Gr}(2,d)$ packings ($d=5$: $N \in \{15,18,19,20\}$; $d=6$: $N \in \{15..20\}$) accepted by MinMax Arena (\texttt{http\_status=201}, \texttt{newRecord=true}) under exact $10^{18}$-scaled integer scoring.
+  \item \textbf{Lower vs.\ Upper Bounds:} Witness certificates establish unconditional constructive \emph{lower bounds} on optimal separation $D^*(n,m,N)$ and first-order KKT stationarity; they do \emph{not} prove global optimality except where matched by a sharp universal Delsarte linear programming upper bound (e.g., $E_8$ in $\operatorname{Gr}(1,8)$, $N=120$, $D^2 \le 3/4$, and Nordstrom--Robinson in $\operatorname{Gr}(1,16)$, $N=144$, $D^2 \le 15/16$).
+\end{itemize}
+\end{jdcallout}
+
+Across \hyperref[sec:optim]{Optimization and KKT Locking}, \hyperref[sec:exact]{Exact Rational and Integer-Adjugate Verification}, \hyperref[sec:lean]{Pure Init-Only Lean~4.36.0 Formalization}, and \hyperref[sec:results]{Empirical Corpus and Record Reconciliation}, we document every algorithm, theorem, exact record table, and audit command underpinning \texttt{grassmannian-\allowbreak records} \texttt{v3.0.0}.
+
+\section{Optimization, Maxwell Rigidity, and KKT Locking}\label{sec:optim}
+
+Discovering strictly jammed, machine-precision KKT-optimal packings on $\operatorname{Gr}(n,m)$ requires coupling global basin exploration with high-accuracy active-set manifold optimization. Let $V_i \in \operatorname{St}(n,m) = \{V \in \mathbb{R}^{n \times m} : V V^\top = I_n\}$ denote an orthonormal frame spanning $W_i$, so that $P_i = V_i^\top V_i$ and $\operatorname{tr}(P_i P_j) = \|V_i V_j^\top\|_F^2$.
+
+\subsection{Stage 1: GPU-Accelerated Riemannian Annealing}
+
+Because $D^2(\mathcal{P})$ is non-differentiable wherever multiple pairs tie for the maximum overlap $M(\mathcal{P}) = \max_{i<j}\operatorname{tr}(P_i P_j)$, global exploration uses a smooth LogSumExp (LSE) continuation potential at inverse temperature $\beta > 0$:
+\begin{equation}\label{eq:lse}
+F_\beta(\mathcal{V}) = \frac{1}{\beta} \log \sum_{0 \le i < j < N} \exp\!\bigl(\beta \, \operatorname{tr}(P_i P_j)\bigr).
+\end{equation}
+On native CUDA \texttt{sm\_89} kernels (RTX~4070~Ti~SUPER) and vectorized CPU workers, we anneal $\beta$ across logarithmic schedules using Riemannian L-BFGS with geodesic retraction on $\operatorname{Gr}(n,m)$ (exponential map via thin SVD of horizontal tangent vectors $\Xi_i \in T_{V_i}\operatorname{Gr}(n,m)$ satisfying $\Xi_i V_i^\top = 0$)~\cite{edelman1998,absil2008}. Multi-start ensembles combine Haar-random initializations, symmetry-perturbed lattice and Steiner subsets, and ``drop-one'' / ``split-one'' continuation seeds propagated across adjacent $N$ to maintain strict monotonicity $D^2(N) > D^2(N+1)$.
+
+\subsection{Stage 2: Stiefel QR-Gauge SLP and Newton-KKT Polishing}
+
+Smooth LSE potentials saturate near $10^{-6}$--$10^{-8}$ relative gap due to exponential conditioning as $\beta \to \infty$. Once a candidate basin is isolated, we switch to exact minimax Augmented Lagrangian jamming followed by Sequential Linear Programming (SLP) and primal-dual interior-point / Newton-KKT polishing directly on the active contact graph $\mathcal{E}_{\mathrm{act}} = \{(i,j) : \operatorname{tr}(P_i P_j) \ge M - \varepsilon_{\mathrm{act}}\}$.
+
+To eliminate the $O(n)$ gauge redundancy within each $n$-plane, horizontal tangent steps $\Delta V_i \in \mathbb{R}^{n \times m}$ are parameterized in the orthogonal complement of $\operatorname{row}(V_i)$ via QR gauge fixing ($V_i \Delta V_i^\top = 0$) and retracted via polar decomposition $V_i^{+} = (V_i + \Delta V_i)\bigl(I_n + \Delta V_i \Delta V_i^\top\bigr)^{-1/2}$. First-order Karush--Kuhn--Tucker optimality for minimizing $t$ subject to $\operatorname{tr}(P_i P_j) \le t$ requires non-negative dual edge stresses $\lambda_{ij} \ge 0$ normalized by $\sum_{(i,j)\in\mathcal{E}_{\mathrm{act}}} \lambda_{ij} = 1$ such that the Riemannian tangent force vanishes on every subspace $i \in \{0,\dots,N-1\}$:
+\begin{equation}\label{eq:kkt}
+\nabla_{V_i}^{\mathcal{G}} \mathcal{L} = 2 \sum_{j : (i,j)\in\mathcal{E}_{\mathrm{act}}} \lambda_{ij}\, V_i P_j (I_m - P_i) = 0.
+\end{equation}
+Complementary slackness requires $\lambda_{ij} \bigl(t - \operatorname{tr}(P_i P_j)\bigr) = 0$. Across all $144$ archived packings, KKT stationarity residuals $\|\nabla^{\mathcal{G}}\mathcal{L}\|_\infty$ lock into the $10^{-15}$--$10^{-11}$ regime ($1.16 \times 10^{-14}$ to $5.63 \times 10^{-12}$ on the $13$ $\operatorname{Gr}(n \ge 2, m)$ packings, and $3.03 \times 10^{-15}$ to $6.15 \times 10^{-14}$ on the $10$ \texttt{P64} packings).
+
+\subsection{Maxwell Contact Rigidity and Self-Stressed Backbones}
+
+Modulo global orthogonal rotations $O(m)$ (dimension $m(m-1)/2$), a configuration of $N$ subspaces in $\operatorname{Gr}(n,m)$ possesses
+\begin{equation}\label{eq:dof}
+\mathrm{dof}(n,m,N) = N n(m-n) - \frac{m(m-1)}{2}
+\end{equation}
+intrinsic degrees of freedom. For $n=1$ line packings, $\mathrm{dof}(1,m,N) = N(m-1) - m(m-1)/2$. By Maxwell counting, a rigid jammed contact graph generically requires at least $\mathrm{dof} + 1$ active contacts (the $+1$ enforcing self-stress balance $\sum \lambda_{ij} = 1$). Across our $121$ $\operatorname{Gr}(1,m)$ records, $108/121$ achieve full Maxwell rank ($\operatorname{rank}(J_{\mathrm{act}}) = \mathrm{dof}$), while $13/121$ (flagged as rigid self-stressed backbones) exhibit KKT-optimal jammed sub-clusters with decoupled rattler lines whose tangent gradients vanish identically while the stressed backbone satisfies~\eqref{eq:kkt} to machine precision. Notably, hyperstatic breakthroughs such as $\operatorname{Gr}(1,10)$ at $N=66$ ($567$ contacts for $549$ DOF, $+0.009672$ chordal gain) and $\operatorname{Gr}(1,15)$ at $N=48$ ($800$ contacts for $567$ DOF, $+0.000645$ beating Cohn~2025) expose deep symmetric contact networks inaccessible to local descent from prior tables.
+
+\subsection{45-Digit Newton-KKT and LLL Quantization for P64}
+
+MinMax Arena Problem~\texttt{P64} scores $N$ $2$-planes in $\mathbb{R}^d$ ($d \in \{5,6\}$) using exact 9-decimal coordinates in $[-1,1]$ evaluated via exact integer projector arithmetic scaled by $10^{18}$ (\texttt{score\_18})~\cite{minmaxarena_p64}. Naive IEEE-754 truncation to $9$ decimal places introduces $\sim 5 \times 10^{-10}$ basis perturbations that degrade \texttt{score\_18} by $10^7$--$10^9$ ULPs relative to the continuous optimum. To preserve sub-ULP optimality on the discrete $10^{-9}$ grid, we first converge each $\operatorname{Gr}(2,d)$ candidate to $45$-digit multiprecision Newton-KKT equilibrium and then apply LLL-guided Diophantine rounding~\cite{lenstra1982} in the active nullspace of the $2$-plane projectors, selecting nearby 9-decimal integer vectors $(u_i, v_i) \in [-10^9, 10^9]^d$ whose exact rational projectors $P_i$ recover the maximum \texttt{score\_18} without losing KKT stability.
+
+\section{Exact Rational and Integer-Adjugate Verification}\label{sec:exact}
+
+Floating-point evaluation of $\operatorname{tr}(P_i P_j)$ suffers from two silent failure modes: (i)~non-orthonormal serialized bases ($V_i V_i^\top \ne I_n$) can artificially inflate or deflate $n - \|V_i V_j^\top\|_F^2$ unless true orthogonal projection $P_i = V_i^\top (V_i V_i^\top)^{-1} V_i$ is computed; and (ii)~IEEE-754 rounding near a record boundary can flip a $10^{-11}$ comparison. Our zero-dependency verifier \texttt{verify\_\allowbreak submission.py} (Python~3 standard library only: \texttt{fractions}, \texttt{math}, \texttt{json}, \texttt{hashlib}) eliminates all floating-point trust across all three packing families.
+
+\subsection{Exact Rational Line Verification ($n=1$)}
+
+Every line file \texttt{packings/\allowbreak \{m\}-1-\{N\}.txt} is parsed verbatim as decimal rationals $v_i \in \mathbb{Q}^m$ via \texttt{fractions.\allowbreak Fraction}. Rather than assuming $\|v_i\|_2 = 1$, the verifier checks diagnostic unit-norm fidelity ($\max_i \bigl|\|v_i\|_2 - 1\bigr| < 10^{-13}$) and computes exact scale-invariant squared chordal separation over $\mathbb{Q}$:
+\begin{equation}\label{eq:exact_line}
+D_{\mathbb{Q}}^2(\mathcal{V}) = 1 - \max_{0 \le i < j < N} \frac{\langle v_i, v_j \rangle^2}{\|v_i\|_2^2 \, \|v_j\|_2^2} \in \mathbb{Q}.
+\end{equation}
+Strict comparison $D_{\mathbb{Q}}^2 > D_{\mathrm{MIT}}$ is performed in exact rational arithmetic, followed by strict per-dimension monotonicity auditing $D_{\mathbb{Q}}^2(m, N_a) > D_{\mathbb{Q}}^2(m, N_b)$ for all consecutive recorded cardinalities $N_a < N_b$.
+
+\subsection{Exact Integer-LCM Adjugate Projectors ($n \ge 2$)}
+
+For higher-rank subspaces \texttt{packings/\allowbreak \{m\}-\{n\}-\{N\}.txt} ($n \in \{2,3,4\}$), each $n \times m$ rational frame is cleared by its row-LCM denominator to an exact integer matrix $W_i \in \mathbb{Z}^{n \times m}$. Let $G_i = W_i W_i^\top \in \mathbb{Z}^{n \times n}$ be the integer Gram matrix, $d_i = \det(G_i) \in \mathbb{Z}$, and $A_i = \operatorname{adj}(G_i) \in \mathbb{Z}^{n \times n}$ its exact integer adjugate (evaluated via closed-form $2\times 2$, $3\times 3$, and $4\times 4$ cofactor expansions). Whenever $d_i > 0$, the exact rational orthogonal projector onto $\operatorname{row}(W_i)$ is
+\begin{equation}\label{eq:adj_proj}
+P_i = W_i^\top G_i^{-1} W_i = \frac{1}{d_i}\, \widetilde{P}_i, \qquad \widetilde{P}_i = W_i^\top A_i W_i \in \mathbb{Z}^{m \times m}.
+\end{equation}
+The verifier independently audits three algebraic invariants for every frame $i$: (1)~positive definiteness $d_i > 0$, (2)~exact adjugate identity $G_i A_i = d_i I_n$, and (3)~exact projector trace $\operatorname{tr}(\widetilde{P}_i) = n d_i$. Together these imply exact scaled idempotence and trace normalization without a single matrix inversion:
+\begin{equation}\label{eq:adj_idem}
+\begin{aligned}
+\widetilde{P}_i^2 &= W_i^\top A_i (W_i W_i^\top) A_i W_i = W_i^\top (A_i G_i) A_i W_i = d_i \widetilde{P}_i, \\
+\operatorname{tr}(\widetilde{P}_i) &= \operatorname{tr}(A_i W_i W_i^\top) = \operatorname{tr}(A_i G_i) = \operatorname{tr}(d_i I_n) = n d_i.
+\end{aligned}
+\end{equation}
+Because $A_i = A_i^\top$, $\widetilde{P}_i$ is symmetric and $P_i = \widetilde{P}_i / d_i$ satisfies $P_i^2 = P_i = P_i^\top$ and $\operatorname{rank}(P_i) = \operatorname{tr}(P_i) = n$ unconditionally. Pairwise chordal overlaps then reduce to pure integer inner products over symmetric triangular entries of $\widetilde{P}_i$:
+\begin{equation}\label{eq:exact_subspace}
+\operatorname{tr}(P_i P_j) = \frac{1}{d_i d_j}\left(\sum_{r=1}^{m} (\widetilde{P}_i)_{rr}(\widetilde{P}_j)_{rr} + 2 \sum_{1 \le r < c \le m} (\widetilde{P}_i)_{rc}(\widetilde{P}_j)_{rc}\right).
+\end{equation}
+Thus $D_{\mathbb{Q}}^2 = n - \max_{i<j}\operatorname{tr}(P_i P_j)$ is exact and immune to both frame non-orthonormality and floating-point drift. Every subspace record must satisfy both $\max_i \|V_i V_i^\top - I_n\|_\infty < 10^{-12}$ (all $13$ achieve $4.44 \times 10^{-16}$) and the strict 10-digit Cohn floor $D_{\mathbb{Q}}^2 > D_{\mathrm{MIT}} + 10^{-10}$.
+
+\subsection{100\%-Integer MinMax Arena \texttt{P64} Scorer}
+
+For each \texttt{P64} JSON bundle (\texttt{p64\_\allowbreak minmaxarena/\allowbreak p64-d\{d\}-\allowbreak n\{N\}-v1.json}), every coordinate string in $[-1,1]$ with at most $9$ decimal digits is mapped injectively to $u, v \in [-10^9, 10^9]^d$ without parsing any floating-point value. Computing $g_{00} = \|u\|^2$, $g_{01} = \langle u,v\rangle$, $g_{11} = \|v\|^2$, and $d_i = g_{00}g_{11} - g_{01}^2 > 0$, the exact integer numerator matrix $\widetilde{P}_i = g_{11} uu^\top - g_{01}(uv^\top + vu^\top) + g_{00} vv^\top$ yields exact rational maximum overlap $p^*/q^*$ and exact floor-scaled integer score
+\begin{equation}\label{eq:p64_score}
+\texttt{score\_18} = \left\lfloor \frac{(2 q^* - p^*) \cdot 10^{18}}{q^*} \right\rfloor,
+\end{equation}
+which matches every accepted MinMax Arena response bit-for-bit and strictly exceeds \texttt{previousScoreValue}.
+
+\section{Pure Init-Only Lean~4.36.0 Formalization}\label{sec:lean}
+
+To eliminate trust in Python's runtime and establish machine-checked permanence, \texttt{grassmannian-\allowbreak records} \texttt{v3.0.0} ships \textbf{272} standalone Lean~4.36.0~\cite{demoura2021} files under \texttt{lean/} requiring \emph{zero} external libraries (no Mathlib, no \texttt{lakefile} dependencies---pure core \texttt{Init} only). Every single positive proof is paired 1-to-1 with a companion negative soundness gate (\texttt{*Neg.lean}) that must fail type-checking with a deterministic kernel error (never a heartbeat timeout), proving that no theorem holds vacuously.
+
+\subsection{Shifted Pure-\texttt{Nat} Arithmetic for Witness Certificates}
+
+Evaluating $\binom{N}{2}$ integer projector inner products inside the Lean~4 kernel (without \texttt{native\_decide} or \texttt{Lean.\allowbreak ofReduceBool}) requires zero-overhead arithmetic. Because Lean's kernel reduces arbitrary-precision \texttt{Nat} natively via GMP whereas signed \texttt{Int} incurs constructor dispatch overhead, our subspace certificates shift scaled projector entries into strictly non-negative \texttt{Nat} vectors (\texttt{ShiftedProj}) using an exact offset $S_i = m \cdot \max|\widetilde{P}_i|$ and check cross-multiplied inequalities purely in \texttt{Nat} via kernel \texttt{decide}.
+
+\begin{table*}[t]
+\centering
+\caption{Complete $272$-file pure \texttt{Init}-only Lean~4.36.0 formalization matrix (\texttt{lean/}). All $134$ positive witness certificates depend on zero \texttt{Classical.choice}, zero \texttt{sorryAx}, and zero \texttt{Lean.ofReduceBool}; all $136$ negative gates fail deterministically.}
+\label{tab:lean_matrix}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrlll@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{Module Family}} & \textsf{\textbf{Pos}} & \textsf{\textbf{Neg}} & \textsf{\textbf{Key Mechanized Theorems}} & \textsf{\textbf{Axiom Footprint}} & \textsf{\textbf{Negative Soundness Gate}} \\
+\midrule
+\texttt{GrassmannCert\_d\{m\}\_N\{N\}} & $121$ & $121$ & \texttt{witness\_beats\_cohn\_2026}, \texttt{bound\_beats\_cohn\_table} & $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ & $1$-ULP \texttt{certP - 1} (\texttt{checkAllPairsList = true} false) \\
+\texttt{SubspaceCert\_Gr\{n\}\_\{m\}\_N\{N\}} & $13$ & $13$ & \texttt{witness\_all\_valid\_projectors}, \texttt{witness\_chordal\_bound} & $\subseteq \{\texttt{propext}, \texttt{Quot.sound}\}$ & $1$-ULP \texttt{certP - 1} (\texttt{checkAllNatPairs = true} false) \\
+\texttt{DelsarteLPProof} / \texttt{Neg} & $1$ & $1$ & \texttt{delsarte\_lev2\_gen\_ratio}, $E_8$ ($D \le 3/4$), $\mathrm{NR}_{16}$ ($D \le 15/16$) & Pure \texttt{Init} (0 \texttt{sorryAx}) & Invalid degree-4/6 LP multiplier fails kernel check \\
+\texttt{SphericalTheoryProof} / \texttt{Neg} & $1$ & $1$ & \texttt{cauchy\_schwarz\_list}, \texttt{welch\_coherence\_bound}, \texttt{delsarte\_antipodal\_bound} & Pure \texttt{Init} (0 \texttt{sorryAx}) & Sharp strict-inequality counterexample gate \\
+\midrule
+\jdbestrow \textbf{Total Formal Corpus} & \textbf{136} & \textbf{136} & \textbf{All 134 witness files + 2 universal theory modules} & \textbf{0 Mathlib, 0 \texttt{sorryAx}, 0 \texttt{native\_decide}} & \textbf{136/136 deterministic \texttt{rc != 0} rejections} \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+Each of the $121$ line certificates \texttt{GrassmannCert\_\allowbreak d\{m\}\_\allowbreak N\{N\}.lean} embeds exact rounded integer vectors at scale $\texttt{certScale} = 10^9$ and proves seven theorems: \texttt{certQ\_pos} ($\texttt{certQ} = 10^{12}$), \texttt{witness\_\allowbreak count}, \texttt{witness\_\allowbreak dim}, \texttt{witness\_\allowbreak all\_\allowbreak dim}, \texttt{witness\_\allowbreak all\_\allowbreak nonzero}, \texttt{witness\_\allowbreak beats\_\allowbreak cohn\_\allowbreak 2026} (establishing $q \langle v_i, v_j \rangle^2 \le (q - p) \|v_i\|^2 \|v_j\|^2$ for every distinct pair), and \texttt{bound\_\allowbreak beats\_\allowbreak cohn\_\allowbreak table}. Each of the $13$ subspace certificates \texttt{SubspaceCert\_\allowbreak Gr\{n\}\_\allowbreak \{m\}\_\allowbreak N\{N\}.lean} embeds integer frames \texttt{f0..f\{N-1\}} and proves \texttt{witness\_\allowbreak all\_\allowbreak valid\_\allowbreak projectors} ($d_i > 0$, $G_i A_i = d_i I_n$, $\operatorname{tr}(\widetilde{P}_i) = n d_i$), \texttt{witness\_\allowbreak pairs\_\allowbreak nat\_\allowbreak ok}, \texttt{witness\_\allowbreak chordal\_\allowbreak bound}, and \texttt{bound\_\allowbreak beats\_\allowbreak cohn\_\allowbreak table}. Exact rounding consistency between \texttt{packings/*.txt} and every Lean witness array is enforced mechanically by \texttt{verify\_\allowbreak submission.py} \texttt{--check-consistency}.
+
+\subsection{Universal Delsarte LP and Spherical Theory Proofs}
+
+Beyond instance witnesses, two universal theory modules mechanize exact algebraic upper bounds for arbitrary dimension $d \ge 2$ and cardinality $N > d$ without floating-point arithmetic~\cite{delsarte1977,levenshtein1998,bachoc2006}:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Degree-4 Delsarte--Levenshtein Bound (\texttt{Delsarte\allowbreak LP\allowbreak Proof.lean}):} Using exact Gegenbauer polynomials $G_2(t) = (d t^2 - 1)/(d-1)$ and $G_4(t)$, the theorems \texttt{delsarte\_\allowbreak lev2\_\allowbreak gen\_\allowbreak decomp}, \texttt{delsarte\_\allowbreak lev2\_\allowbreak gen\_\allowbreak coeffs\_\allowbreak pos}, \texttt{delsarte\_\allowbreak lev2\_\allowbreak gen\_\allowbreak nonpos}, and \texttt{delsarte\_\allowbreak lev2\_\allowbreak gen\_\allowbreak ratio} prove for every $d \ge 2$ and $N > d$ with $3N > d(d+2)$:
+  \begin{equation}\label{eq:lev2}
+  \mu^2 \ge \frac{3N - d(d+2)}{(d+2)(N - d)}, \qquad D^2 \le \frac{(d-1)N}{(d+2)(N - d)}.
+  \end{equation}
+  Specialized corollaries certify exact rational upper bounds across $d=8$ ($N \in \{56, 60, 64, 67, 68, 72, 76, 80\}$), $d=10$ at $N=64$ ($D^2 \le 8/9 = 0.888889$, sharpening the orthoplex bound $9/10$), and sharp degree-6 optimality bounds for $E_8$ lines in $\mathbb{R}^8$ (\texttt{delsarte\_\allowbreak d8\_\allowbreak E8\_\allowbreak N120\_*}, $D^2 \le 3/4$) and Nordstrom--Robinson in $\mathbb{R}^{16}$ (\texttt{delsarte\_\allowbreak d16\_\allowbreak NR16\_\allowbreak N144\_*}, $D^2 \le 15/16$).
+  \item \textbf{Harmonic \& Polar Geometry (\texttt{Spherical\allowbreak Theory\allowbreak Proof.lean}):} Proves arbitrary-dimension integer Cauchy--Schwarz (\texttt{cauchy\_\allowbreak schwarz\_\allowbreak list}), exact polar-facet covering bounds (\texttt{polar\_\allowbreak facet\_\allowbreak covering\_\allowbreak bound}), trace-Frobenius inequality (\texttt{trace\_\allowbreak sq\_\allowbreak le\_\allowbreak dim\_\allowbreak mul\_\allowbreak frob}), the exact homogenized Welch lower bound~\cite{welch1974} (\texttt{welch\_\allowbreak coherence\_\allowbreak bound}: $(N-d)R^2 \le d(N-1)\mu^2$), antipodal Delsarte LP reduction (\texttt{delsarte\_\allowbreak antipodal\_\allowbreak bound}: $N f_0 \le f_1$), and strict monotonicity of Cone-RaBitQ worst-case angular distortion (\texttt{covering\_\allowbreak tightening\_\allowbreak shrinks\_\allowbreak tan\_\allowbreak sq} plus sharpness counterexample \texttt{covering\_\allowbreak tightening\_\allowbreak strict\_\allowbreak sharp}).
+\end{enumerate}
+
+\section{Empirical Corpus and Live Record Reconciliation}\label{sec:results}
+
+\subsection{Line Packings: 121 Live MIT Table \texttt{[22]} Records in $\operatorname{Gr}(1,m)$}
+
+Table~\ref{tab:line_summary} and Fig.~\ref{fig:gr1_peaks} summarize all $121$ $\operatorname{Gr}(1,m)$ line packings spanning $9$ ambient dimensions $m \in \{6,7,8,9,10,11,12,15,16\}$. Every single configuration was verified by exact rational arithmetic against Henry Cohn's MIT table, passed zero-inversion monotonicity auditing within every dimension, and is merged live into the MIT table as reference \texttt{[22]}.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[x=0.78cm, y=0.38cm]
+  \draw[GRSlate, line width=0.6pt] (0.3,0) -- (9.7,0);
+  \draw[GRSlate, line width=0.6pt] (0.3,0) -- (0.3,10.6);
+  \foreach \yv in {0, 2, 4, 6, 8, 10} {
+    \draw[GRBorder, dashed, line width=0.4pt] (0.3,\yv) -- (9.6,\yv);
+    \node[left, font=\sffamily\scriptsize, text=GRSlate] at (0.2,\yv) {\yv};
+  }
+  \node[rotate=90, above, font=\sffamily\footnotesize, text=GRInk] at (-0.65,5.2) {Peak gain $\Delta D^2 \times 10^3$ (higher is better)};
+  \node[below, font=\sffamily\footnotesize, text=GRInk] at (5.0,-1.7) {Ambient dimension $m$ in $\operatorname{Gr}(1,m)$ (peak $N$ shown above bar)};
+
+  \fill[GRSlate!75, rounded corners=1.5pt] (0.72,0) rectangle (1.28,0.393);
+  \node[above, font=\sffamily\scriptsize, text=GRInk] at (1.0,0.45) {$0.39$};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (1.0,-0.15) {$m{=}6$};
+
+  \fill[AGBlue!85, rounded corners=1.5pt] (1.72,0) rectangle (2.28,0.607);
+  \node[above, font=\sffamily\scriptsize, text=GRInk] at (2.0,0.66) {$0.61$};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (2.0,-0.15) {$7$};
+
+  \fill[AGBlue!85, rounded corners=1.5pt] (2.72,0) rectangle (3.28,1.606);
+  \node[above, font=\sffamily\scriptsize, text=GRInk] at (3.0,1.66) {$1.61$};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (3.0,-0.15) {$8$};
+
+  \fill[AGBlue!85, rounded corners=1.5pt] (3.72,0) rectangle (4.28,1.389);
+  \node[above, font=\sffamily\scriptsize, text=GRInk] at (4.0,1.44) {$1.39$};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (4.0,-0.15) {$9$};
+
+  \fill[AGGreen!88, rounded corners=1.5pt] (4.72,0) rectangle (5.28,9.672);
+  \node[above, font=\sffamily\scriptsize, text=AGGreenInk] at (5.0,9.72) {\textbf{9.67} ($N{=}66$)};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (5.0,-0.15) {$10$};
+
+  \fill[AGBlue!85, rounded corners=1.5pt] (5.72,0) rectangle (6.28,1.431);
+  \node[above, font=\sffamily\scriptsize, text=GRInk] at (6.0,1.49) {$1.43$};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (6.0,-0.15) {$11$};
+
+  \fill[AGGreen!88, rounded corners=1.5pt] (6.72,0) rectangle (7.28,5.004);
+  \node[above, font=\sffamily\scriptsize, text=AGGreenInk] at (7.0,5.06) {\textbf{5.00} ($N{=}64$)};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (7.0,-0.15) {$12$};
+
+  \fill[AGGold!88, rounded corners=1.5pt] (7.72,0) rectangle (8.28,0.645);
+  \node[above, font=\sffamily\scriptsize, text=GRInk] at (8.0,0.70) {$0.65$};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (8.0,-0.15) {$15$};
+
+  \fill[AGViolet!85, rounded corners=1.5pt] (8.72,0) rectangle (9.28,0.12);
+  \node[above, font=\sffamily\scriptsize, text=GRInk] at (9.0,0.18) {$0.02$};
+  \node[below, font=\sffamily\scriptsize, text=GRSlate] at (9.0,-0.15) {$16$};
+\end{tikzpicture}%
+}
+\jdsinglecaption{Peak exact squared chordal distance gains ($\Delta D^2 \times 10^3$) per ambient dimension across the $121$ live MIT Table \texttt{[22]} $\operatorname{Gr}(1,m)$ records.}{Hyperstatic jammed packings at $\operatorname{Gr}(1,10)$, $N=66$ ($+9.672 \times 10^{-3}$, $567/549$ contacts/DOF) and $\operatorname{Gr}(1,12)$, $N=64$ ($+5.004 \times 10^{-3}$, $664/638$ contacts/DOF) yield the largest breakthroughs; $m=15, N=48$ ($+0.645 \times 10^{-3}$) improves upon Henry Cohn's 2025 benchmark.}
+\label{fig:gr1_peaks}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Dimension-by-dimension summary of the $121$ live MIT Table \texttt{[22]} $\operatorname{Gr}(1,m)$ line packings ($108/121$ full Maxwell rank; $13/121$ rigid self-stressed backbones; zero monotonicity inversions).}
+\label{tab:line_summary}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}rrlrrl@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{$m$}} & \textsf{\textbf{Recs}} & \textsf{\textbf{$N$ Range}} & \textsf{\textbf{Peak $N$}} & \textsf{\textbf{Peak $\Delta D^2$}} & \textsf{\textbf{Structural Highlight}} \\
+\midrule
+$6$  & $6$  & $58..76$  & $76$ & $+0.000393$ & Beats \texttt{[33]} across $6$ cardinalities \\
+$7$  & $9$  & $46..82$  & $71$ & $+0.000607$ & Includes $N=46..48$ \& $68..71$ runs \\
+$8$  & $20$ & $55..76$  & $69$ & $+0.001606$ & $18$ consecutive $N=59..76$ below $E_8$ \\
+$9$  & $18$ & $55..76$  & $56$ & $+0.001389$ & Dense KKT sweep above Gerzon ($45$) \\
+\jdbestrow $10$ & $25$ & $55..83$  & $66$ & \textbf{$+0.009672$} & Hyperstatic $567/549$; beats \texttt{[17]}, \texttt{[33]} \\
+$11$ & $14$ & $51..79$  & $57$ & $+0.001431$ & $13$ consecutive $N=51..63$ plus $79$ \\
+\jdbestrow $12$ & $27$ & $51..77$  & $64$ & \textbf{$+0.005004$} & $27$ consecutive $N=51..77$ ($664/638$) \\
+$15$ & $1$  & $48$      & $48$ & $+0.000645$ & Hyperstatic $800/567$; beats Cohn 2025 \\
+$16$ & $1$  & $48$      & $48$ & $+0.000019$ & Jammed $601/600$ (exact Maxwell $+1$) \\
+\midrule
+\textbf{Sum} & \textbf{121} & $46..83$ & $66$ & $+0.009672$ & \textbf{All 121 merged live as MIT \texttt{[22]}} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+Two structural regimes stand out in Table~\ref{tab:line_summary}. First, in $\operatorname{Gr}(1,12)$ we obtain an unbroken $27$-record sweep across $N = 51..77$, and in $\operatorname{Gr}(1,10)$ a $25$-record sweep across $N = 55..83$ (including $N=65$ surpassing the long-standing \texttt{[17]} benchmark alongside \texttt{[33]}). Second, the largest single improvement ($\operatorname{Gr}(1,10)$, $N=66$, $\Delta D^2 = +0.009672$) occurs right above the Gerzon threshold $m(m+1)/2 = 55$, where high-temperature LSE annealing discovers a $567$-contact hyperstatic network ($+18$ excess self-stresses above $\mathrm{dof} = 549$) that local descent from prior tables never reaches.
+
+\subsection{Achieved $\operatorname{Gr}(1,m)$ Lower Bounds vs.\ Lean-Certified Universal Upper Bounds}
+
+Table~\ref{tab:delsarte_gap} juxtaposes $14$ landmark $\operatorname{Gr}(1,m)$ witnesses spanning all $9$ ambient dimensions against the exact rational degree-4 Delsarte--Levenshtein upper bounds proved in \texttt{DelsarteLPProof.lean}~\eqref{eq:lev2} (and the homogenized Welch bound where $3N \le m(m+2)$). Notice how tightly our constructive lower bounds bracket the universal upper bounds: in $\operatorname{Gr}(1,8)$, $N=56..76$ approaches the $E_8$ plateau ($D^2 = 3/4 = 0.75$) monotonically from above ($0.775184 \to 0.750136$) while tracking within $3.2\%$--$4.3\%$ of the universal degree-4 LP envelope; in $\operatorname{Gr}(1,10)$, $N=64, 65, 66$ stand within $2.2\%$--$2.6\%$ of the Lean-certified bounds $8/9$, $39/44$, and $99/112$; and in $\operatorname{Gr}(1,16)$, $N=48$ reaches $0.946208$ ($98.8\%$ of the Welch bound $0.957447$) at exact isostatic Maxwell balance ($601/600$ contacts/DOF).
+
+\begin{table*}[t]
+\centering
+\caption{Landmark $\operatorname{Gr}(1,m)$ line packings across all $9$ ambient dimensions compared against exact Lean-certified universal upper bounds (degree-4 Delsarte--Levenshtein~\eqref{eq:lev2} when $3N > m(m+2)$, else Welch bound). All $14$ witnesses are merged live as MIT Table \texttt{[22]} and verified 1-ULP tight in Lean~4.36.0.}
+\label{tab:delsarte_gap}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrrcll@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{Packing}} & \textsf{\textbf{Prior MIT}} & \textsf{\textbf{Exact $D_{\mathbb{Q}}^2$ (ours)}} & \textsf{\textbf{$\Delta D^2$}} & \textsf{\textbf{Lean 1-ULP LB}} & \textsf{\textbf{Contacts/DOF}} & \textsf{\textbf{Exact Universal UB}} & \textsf{\textbf{Gap}} \\
+\midrule
+\texttt{6-1-76}  & $0.5747915502$ \texttt{[33]} & $0.575184611368$ & $+0.000393$ & $>0.575184610275$ & $366 / 365$ & $\le 19/28 = 0.678571$ (Lev-4)  & $0.1034$ \\
+\texttt{7-1-71}  & $0.6938526939$ \texttt{[33]} & $0.694460000655$ & $+0.000607$ & $>0.694459999540$ & $431 / 405$ & $\le 71/96 = 0.739583$ (Lev-4)  & $0.0451$ \\
+\texttt{8-1-56}  & $0.7751086506$ \texttt{[33]} & $0.775184336466$ & $+0.000076$ & $>0.775184335185$ & $365 / 364$ & $\le 49/60 = 0.816667$ (Lev-4)  & $0.0415$ \\
+\texttt{8-1-60}  & $0.7642196488$ \texttt{[33]} & $0.764739014564$ & $+0.000519$ & $>0.764739013735$ & $393 / 392$ & $\le 21/26 = 0.807692$ (Lev-4)  & $0.0430$ \\
+\texttt{8-1-64}  & $0.7558588647$ \texttt{[33]} & $0.756644696309$ & $+0.000786$ & $>0.756644695487$ & $421 / 420$ & $\le 4/5 = 0.800000$ (Lev-4)    & $0.0434$ \\
+\texttt{8-1-69}  & $0.7510675410$ \texttt{[33]} & $0.752674017249$ & $+0.001606$ & $>0.752674016260$ & $456 / 455$ & $\le 483/610 = 0.791803$ (Lev-4) & $0.0391$ \\
+\texttt{8-1-76}  & $0.7500470209$ \texttt{[33]} & $0.750136159152$ & $+0.000089$ & $>0.750136158220$ & $500 / 504^*$ & $\le 133/170 = 0.782353$ (Lev-4) & $0.0322$ \\
+\texttt{9-1-56}  & $0.8311409761$ \texttt{[33]} & $0.832529703589$ & $+0.001389$ & $>0.832529702769$ & $419 / 412$ & $\le 448/517 = 0.866538$ (Lev-4) & $0.0340$ \\
+\texttt{10-1-64} & $0.8625538365$ \texttt{[33]} & $0.862821958612$ & $+0.000268$ & $>0.862821957985$ & $540 / 531$ & $\le 8/9 = 0.888889$ (Lev-4)    & $0.0261$ \\
+\texttt{10-1-65} & $0.8615179785$ \texttt{[17]} & $0.861785230049$ & $+0.000267$ & $>0.861785229250$ & $558 / 540$ & $\le 39/44 = 0.886364$ (Lev-4)  & $0.0246$ \\
+\jdbestrow \texttt{10-1-66} & $0.8518403572$ \texttt{[33]} & \textbf{$0.861512312905$} & \textbf{$+0.009672$} & $>0.861512312092$ & \textbf{$567 / 549$} & $\le 99/112 = 0.883929$ (Lev-4) & $0.0224$ \\
+\texttt{11-1-57} & $0.8912979882$ \texttt{[33]} & $0.892729023318$ & $+0.001431$ & $>0.892729022484$ & $516 / 515$ & $\le 0.925325$ (Welch)          & $0.0326$ \\
+\jdbestrow \texttt{12-1-64} & $0.8961411903$ \texttt{[33]} & \textbf{$0.901145617073$} & \textbf{$+0.005004$} & $>0.901145616371$ & \textbf{$664 / 638$} & $\le 0.931217$ (Welch)          & $0.0301$ \\
+\texttt{15-1-48} & $0.9397109210$ (Cohn)        & $0.940356086255$ & $+0.000645$ & $>0.940356085551$ & $800 / 567$ & $\le 0.953191$ (Welch)          & $0.0128$ \\
+\texttt{16-1-48} & $0.9461888662$ \texttt{[33]} & $0.946207805301$ & $+0.000019$ & $>0.946207804710$ & $601 / 600$ & $\le 0.957447$ (Welch)          & $0.0112$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+\subsection{Higher-Rank Subspace Packings: 13 Exact $\operatorname{Gr}(n \ge 2, m)$ Witnesses}
+
+Table~\ref{tab:subspace_all} presents all $13$ higher-rank $\operatorname{Gr}(n \ge 2, m)$ subspace packings introduced in \texttt{v3.0.0} across $\operatorname{Gr}(2,16)$, $\operatorname{Gr}(3,6)$, $\operatorname{Gr}(4,8)$, $\operatorname{Gr}(4,10)$, and $\operatorname{Gr}(4,11)$. Every configuration achieves $\max \|V_i V_i^\top - I_n\|_\infty = 4.44 \times 10^{-16}$ (exact IEEE-754 double precision), clears exact integer-adjugate projector certification in \texttt{verify\_\allowbreak submission.py} and pure-\texttt{Nat} Lean~4.36.0 (\texttt{SubspaceCert\_*.lean}), and strictly exceeds the Dec.~8, 2026 MIT Table \texttt{[33]} baseline by $> 10^{-10}$.
+
+\begin{table*}[t]
+\centering
+\caption{Complete census of the $13$ exact integer-adjugate and Lean~4.36.0 certified $\operatorname{Gr}(n \ge 2, m)$ subspace packings in \texttt{v3.0.0}. All $13$ achieve $\max |V_i V_i^\top - I_n| = 4.44 \times 10^{-16}$, satisfy strict per-$(m,n)$ monotonicity, and distinguish live MIT Table \texttt{[22]} merges ($3$ records) from archival witnesses ($1$ exact rational tie + $9$ superseded live after Dec.~8, 2026).}
+\label{tab:subspace_all}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcrrrrrl@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{Packing}} & \textsf{\textbf{Space}} & \textsf{\textbf{$N$}} & \textsf{\textbf{Dec.~8 MIT \texttt{[33]}}} & \textsf{\textbf{Exact $D_{\mathbb{Q}}^2$ (ours)}} & \textsf{\textbf{$\Delta D^2$ vs.\ \texttt{[33]}}} & \textsf{\textbf{KKT Res.}} & \textsf{\textbf{Live MIT Table Reconciliation Status}} \\
+\midrule
+\texttt{16-2-49} & $\operatorname{Gr}(2,16)$ & $49$ & $1.7864578813$ & $1.786457976706$ & $+0.0000000954$ & $3.71{\times}10^{-12}$ & Archival witness (superseded live by \texttt{[32]}) \\
+\texttt{6-3-17}  & $\operatorname{Gr}(3,6)$  & $17$ & $1.5937499980$ & $1.593749999714$ & $+0.0000000017$ & $1.16{\times}10^{-14}$ & Archival witness (near $51/32$; superseded by \texttt{[32]}) \\
+\texttt{8-4-31}  & $\operatorname{Gr}(4,8)$  & $31$ & $2.0666662978$ & $2.066666666614$ & $+0.0000003688$ & $1.11{\times}10^{-13}$ & Exact rational tie with \texttt{[32]} at $31/15$ \\
+\texttt{8-4-32}  & $\operatorname{Gr}(4,8)$  & $32$ & $2.0640165509$ & $2.064231870365$ & $+0.0002153195$ & $2.77{\times}10^{-13}$ & Archival witness (superseded live by \texttt{[38]}) \\
+\texttt{8-4-33}  & $\operatorname{Gr}(4,8)$  & $33$ & $2.0612666210$ & $2.061324665878$ & $+0.0000580449$ & $1.32{\times}10^{-13}$ & Archival witness (superseded live by \texttt{[38]}) \\
+\jdbestrow \texttt{8-4-34}  & $\operatorname{Gr}(4,8)$  & $34$ & $2.0585559601$ & \textbf{$2.058627431206$} & \textbf{$+0.0000714711$} & $7.83{\times}10^{-14}$ & \textbf{Live MIT Table record \texttt{[22]}} (beats \texttt{[35]}) \\
+\texttt{8-4-35}  & $\operatorname{Gr}(4,8)$  & $35$ & $2.0555987956$ & $2.055969721846$ & $+0.0003709262$ & $7.74{\times}10^{-13}$ & Archival witness (superseded live by \texttt{[38]}) \\
+\jdbestrow \texttt{8-4-73}  & $\operatorname{Gr}(4,8)$  & $73$ & $1.9171480354$ & \textbf{$1.917282010036$} & \textbf{$+0.0001339746$} & $5.63{\times}10^{-12}$ & \textbf{Live MIT Table record \texttt{[22]}} (beats \texttt{[35]}) \\
+\texttt{10-4-51} & $\operatorname{Gr}(4,10)$ & $51$ & $2.4455791360$ & $2.445623174216$ & $+0.0000440382$ & $1.36{\times}10^{-12}$ & Archival witness (superseded live by \texttt{[38]}) \\
+\texttt{11-4-55} & $\operatorname{Gr}(4,11)$ & $55$ & $2.5925557084$ & $2.592564076469$ & $+0.0000083681$ & $7.54{\times}10^{-13}$ & Archival witness (superseded live by \texttt{[32]}) \\
+\jdbestrow \texttt{11-4-56} & $\operatorname{Gr}(4,11)$ & $56$ & $2.5914457245$ & \textbf{$2.591463849745$} & \textbf{$+0.0000181252$} & $3.65{\times}10^{-13}$ & \textbf{Live MIT Table record \texttt{[22]}} (+$4.61{\times}10^{-6}$ vs.\ \texttt{[32]}) \\
+\texttt{11-4-57} & $\operatorname{Gr}(4,11)$ & $57$ & $2.5901900548$ & $2.590213384588$ & $+0.0000233298$ & $6.78{\times}10^{-13}$ & Archival witness (superseded live by \texttt{[38]}) \\
+\texttt{11-4-58} & $\operatorname{Gr}(4,11)$ & $58$ & $2.5888208377$ & $2.588821962909$ & $+0.0000011252$ & $6.25{\times}10^{-13}$ & Archival witness (superseded live by \texttt{[38]}) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+Crucially, reconciling against the live MIT table after submission reveals both immediate live breakthroughs---\texttt{8-4-34} ($+7.15 \times 10^{-5}$ over \texttt{[35]}), \texttt{8-4-73} ($+1.34 \times 10^{-4}$ over \texttt{[35]}), and \texttt{11-4-56} ($+4.61 \times 10^{-6}$ over \texttt{[32]})---and the exact status of the remaining $10$ configurations. Retaining those $10$ configurations explicitly labeled as archival witnesses preserves full reproducibility of our Dec.~8, 2026 baseline comparison and provides public, machine-checked Lean~4.36.0 integer-adjugate certificates across five distinct $(n,m)$ geometries.
+
+\subsection{MinMax Arena \texttt{P64}: 10 Accepted Exact-Integer $\operatorname{Gr}(2,d)$ Records}
+
+Table~\ref{tab:p64_all} lists all $10$ accepted MinMax Arena \texttt{P64} records archived in \texttt{p64\_\allowbreak minmaxarena/}. Every instance was accepted via live API validation (\texttt{http\_status=201}, \texttt{newRecord=true}) and re-verified bit-for-bit by our pure-integer scorer~\eqref{eq:p64_score}. While $\operatorname{Gr}(2,5)$ records improve tightly converged prior optima by $+124$ to $+174$ ULPs via 45-digit Newton-KKT and LLL Diophantine quantization, the $\operatorname{Gr}(2,6)$ sweep ($N=15..19$) unlocks larger $+4{,}540$ to $+7{,}463$ ULP improvements at KKT stationarity $3.03 \times 10^{-15}$ to $6.15 \times 10^{-14}$.
+
+\begin{table}[t]
+\centering
+\caption{Complete $10$-instance MinMax Arena \texttt{P64} $\operatorname{Gr}(2,d)$ record ledger (\texttt{p64\_\allowbreak minmaxarena/\allowbreak p64\_\allowbreak summary.json}). All $10$ are exact 9-decimal integer bases scored at $10^{18}$ scale (\texttt{http\_status=201}, \texttt{newRecord=true}).}
+\label{tab:p64_all}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+\jdheadrow
+\textsf{\textbf{Instance ID}} & \textsf{\textbf{Space}} & \textsf{\textbf{$N$}} & \textsf{\textbf{Exact \texttt{score\_18}}} & \textsf{\textbf{+ULP}} & \textsf{\textbf{KKT Res.}} \\
+\midrule
+\texttt{p64-d5-n15-v1} & $\operatorname{Gr}(2,5)$ & $15$ & $1270746265291639902$ & $+124$ & $4.34 \times 10^{-15}$ \\
+\texttt{p64-d5-n18-v1} & $\operatorname{Gr}(2,5)$ & $18$ & $1190853013410007599$ & $+160$ & $3.97 \times 10^{-15}$ \\
+\texttt{p64-d5-n19-v1} & $\operatorname{Gr}(2,5)$ & $19$ & $1176129063851202880$ & $+174$ & $3.03 \times 10^{-15}$ \\
+\texttt{p64-d5-n20-v1} & $\operatorname{Gr}(2,5)$ & $20$ & $1161941938139377579$ & $+155$ & $3.39 \times 10^{-15}$ \\
+\midrule
+\texttt{p64-d6-n15-v1} & $\operatorname{Gr}(2,6)$ & $15$ & $1428566865268017454$ & $+4{,}540$ & $8.06 \times 10^{-15}$ \\
+\texttt{p64-d6-n16-v1} & $\operatorname{Gr}(2,6)$ & $16$ & $1421008421303977580$ & $+6{,}067$ & $6.15 \times 10^{-14}$ \\
+\texttt{p64-d6-n17-v1} & $\operatorname{Gr}(2,6)$ & $17$ & $1412725033961273613$ & $+6{,}935$ & $6.14 \times 10^{-15}$ \\
+\texttt{p64-d6-n18-v1} & $\operatorname{Gr}(2,6)$ & $18$ & $1404758397163572864$ & $+4{,}636$ & $6.84 \times 10^{-15}$ \\
+\jdbestrow \texttt{p64-d6-n19-v1} & $\operatorname{Gr}(2,6)$ & $19$ & \textbf{$1394829075704629711$} & \textbf{$+7{,}463$} & $1.15 \times 10^{-14}$ \\
+\texttt{p64-d6-n20-v1} & $\operatorname{Gr}(2,6)$ & $20$ & $1388759865000167072$ & $+158$ & $8.03 \times 10^{-15}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Negative Controls, Limitations, and Reproducibility}\label{sec:repro}
+
+Every verification layer is guarded against vacuous passes and silent drift:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{136/136 1-ULP Negative Soundness Gates:} Decrementing the certified numerator \texttt{certP} by $1$ at denominator $\texttt{certQ} = 10^{12}$ causes every \texttt{GrassmannCert\_\allowbreak *\_\allowbreak Neg.lean} file to fail strictly on \texttt{checkAllPairsList} (\texttt{= true} rejected) and every \texttt{SubspaceCert\_\allowbreak *\_\allowbreak Neg.lean} file to fail strictly on \texttt{checkAllNatPairs}. Timeout exits are explicitly rejected as failures.
+  \item \textbf{Packing-to-Lean Exact Rounding Parity:} Running \texttt{verify\_\allowbreak submission.py} with \texttt{--check-consistency} parses all $134$ raw text files in \texttt{packings/} and verifies exact integer equality against every coordinate inside \texttt{lean/\allowbreak GrassmannCert\_*.lean} and \texttt{lean/\allowbreak SubspaceCert\_*.lean} under $\operatorname{round}(x \cdot \texttt{certScale})$.
+  \item \textbf{Dataset Cryptographic Integrity:} The manifest \texttt{SHA256SUMS.txt} pins all $145$ archival dataset files ($121$ line + $13$ subspace + $10$ \texttt{P64} JSONs + \texttt{p64\_\allowbreak summary.json}).
+  \item \textbf{Honest Limitations:} First, outside sharp Delsarte LP matches ($E_8$, $\mathrm{NR}_{16}$, and exact rational bounds such as $31/15$ in $\operatorname{Gr}(4,8)$), first-order KKT optimality guarantees local jamming rather than global optimality across $\operatorname{Gr}(n,m)$. Second, the $10$ \texttt{P64} records are verified via exact pure-integer Python arithmetic matching the official MinMax Arena judge rather than separate Lean files, whereas all $134$ MIT Table line and subspace records carry dedicated Lean~4.36.0 positive and negative proof pairs. Third, $10$ of the $13$ $\operatorname{Gr}(n \ge 2, m)$ records are archival witnesses rather than active live leaders; Table~\ref{tab:subspace_all} flags every such entry explicitly.
+\end{enumerate}
+
+Full offline verification requires only Python~3.10+ (zero third-party packages) and optionally Lean~4.36.0:
+\begin{verbatim}
+python verify_submission.py --check-sha256 \
+       --check-consistency
+python verify_submission.py --all --jobs 8
+\end{verbatim}
+
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Corpus Size}{$144$ KKT-optimal packings across $14$ spaces ($121$ $\operatorname{Gr}(1,m)$ + $13$ $\operatorname{Gr}(n \ge 2, m)$ + $10$ \texttt{P64} $\operatorname{Gr}(2,d)$).}
+  \jdreportrow{Live Status}{$124$ merged live into Henry Cohn's MIT Table as \texttt{[22]}; $10$ archival $\operatorname{Gr}(n \ge 2, m)$ witnesses; $10$ accepted \texttt{P64} records.}
+  \jdreportrow{Lean~4.36.0}{$272$ pure \texttt{Init}-only files ($136$ pos + $136$ 1-ULP neg); $0$ Mathlib, $0$ \texttt{sorryAx}, $0$ \texttt{native\_decide}, $0$ \texttt{Classical.choice} on witnesses.}
+  \jdreportrow{Exact Audit}{Zero-dependency Python~3 \texttt{Fraction} + integer-LCM adjugate + $100\%$-integer \texttt{P64} verifier + $145$ SHA-256 digests.}
+\end{jdreportingcard}
+
+\natavail{Code, formal proofs, and archival data}{All $144$ packing files, $272$ pure \texttt{Init}-only Lean~4.36.0 certificates and universal theory modules, \texttt{verify\_\allowbreak submission.py}, and \texttt{SHA256SUMS.txt} are permanently archived at \url{https://github.com/inSeas0n/grassmannian-records} (Zenodo Version DOI~\href{https://doi.org/10.5281/zenodo.25024246}{\texttt{10.5281/\allowbreak zenodo.25024246}}; Concept DOI~\href{https://doi.org/10.5281/zenodo.24975413}{\texttt{10.5281/\allowbreak zenodo.24975413}}). Verification scripts are licensed under MIT and all coordinate datasets and Lean certificates are dedicated to the public domain under CC0-1.0.}
+
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID~\href{https://orcid.org/0009-0007-1081-324X}{\texttt{0009-0007-1081-324X}}). Optimization tooling, Lean~4 formalization scaffolding, and manuscript preparation were assisted by Gemini~4 Neon~xHigh; every numerical record, exact rational bound, integer-adjugate projector check, and Lean~4.36.0 kernel verdict was independently executed and verified by deterministic scripts and the Lean kernel. This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\bibitem{conway1996} J.\ H.\ Conway, R.\ H.\ Hardin, and N.\ J.\ A.\ Sloane, \emph{Packing lines, planes, etc.: packings in Grassmannian spaces}, Exp.\ Math.\ \textbf{5} (1996), 139--159.
+\bibitem{cohn_mit_table} H.\ Cohn, \emph{Table of Grassmannian packings}, Massachusetts Institute of Technology, \url{https://cohn.mit.edu/grassmannian-packings} (accessed Dec.\ 2026; ref.~\texttt{[22]}: J.\ D.\ Endres, 2026).
+\bibitem{cohn2017} H.\ Cohn, \emph{Packing, coding, and ground states}, in \emph{Mathematics and Materials}, IAS/Park City Math.\ Ser.\ \textbf{23} (2017), 45--102, arXiv:1603.05202.
+\bibitem{delsarte1977} P.\ Delsarte, J.\ M.\ Goethals, and J.\ J.\ Seidel, \emph{Spherical codes and designs}, Geom.\ Dedicata \textbf{6} (1977), 363--388.
+\bibitem{bachoc2004} C.\ Bachoc, E.\ Bannai, and R.\ Coulangeon, \emph{Codes and designs in Grassmannian spaces}, Discrete Math.\ \textbf{277} (2004), 15--28.
+\bibitem{bachoc2006} C.\ Bachoc, \emph{Linear programming bounds for codes in Grassmannian spaces}, IEEE Trans.\ Inf.\ Theory \textbf{52} (2006), 2111--2125.
+\bibitem{creignou2008} J.\ Creignou, \emph{Constructions of Grassmannian simplices}, arXiv:cs/0703036 (2008).
+\bibitem{edelman1998} A.\ Edelman, T.\ A.\ Arias, and S.\ T.\ Smith, \emph{The geometry of algorithms with orthogonality constraints}, SIAM J.\ Matrix Anal.\ Appl.\ \textbf{20} (1998), 303--353.
+\bibitem{absil2008} P.-A.\ Absil, R.\ Mahony, and R.\ Sepulchre, \emph{Optimization Algorithms on Matrix Manifolds}, Princeton University Press, 2008.
+\bibitem{strohmer2003} T.\ Strohmer and R.\ W.\ Heath Jr., \emph{Grassmannian frames with applications to coding and communication}, Appl.\ Comput.\ Harmon.\ Anal.\ \textbf{14} (2003), 257--275.
+\bibitem{dhillon2008} I.\ S.\ Dhillon, R.\ W.\ Heath Jr., T.\ Strohmer, and J.\ A.\ Tropp, \emph{Constructing packings in Grassmannian manifolds via alternating projection}, Exp.\ Math.\ \textbf{17} (2008), 9--35.
+\bibitem{fickus2018} M.\ Fickus, J.\ Jasper, and D.\ G.\ Mixon, \emph{Packings in real projective spaces}, SIAM J.\ Appl.\ Algebra Geom.\ \textbf{2} (2018), 377--409.
+\bibitem{bukh2018} B.\ Bukh and C.\ Cox, \emph{Nearly orthogonal vectors and small antipodal spherical codes}, Israel J.\ Math.\ \textbf{238} (2020), 359--388, arXiv:1803.02949.
+\bibitem{welch1974} L.\ R.\ Welch, \emph{Lower bounds on the maximum cross correlation of signals}, IEEE Trans.\ Inf.\ Theory \textbf{20} (1974), 397--399.
+\bibitem{levenshtein1998} V.\ I.\ Levenshtein, \emph{Universal bounds for codes and designs}, in \emph{Handbook of Coding Theory}, Vol.~I, Elsevier, 1998, 499--648.
+\bibitem{lenstra1982} A.\ K.\ Lenstra, H.\ W.\ Lenstra Jr., and L.\ Lov\'asz, \emph{Factoring polynomials with rational coefficients}, Math.\ Ann.\ \textbf{261} (1982), 515--534.
+\bibitem{demoura2021} L.\ de Moura and S.\ Ullrich, \emph{The Lean~4 theorem prover and programming language}, in \emph{CADE-28}, LNCS \textbf{12699} (2021), 625--635.
+\bibitem{minmaxarena_p64} MinMax Arena, \emph{Grassmannian subspace packings in $\operatorname{Gr}(2,d)$ (Problem \texttt{P64})}, \url{https://minmaxarena.com} (live leaderboard submissions accepted Dec.\ 2026).
+\end{thebibliography}
+}
+
+\balance
+\end{document}

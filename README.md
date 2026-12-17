@@ -54,6 +54,7 @@ lean lean/SubspaceCert_Gr4_8_N73.lean && lean lean/DelsarteLPProof.lean
 
 ## Deep-Dive Documentation
 
+- **[8-Page `CC-BY-4.0` Preprint PDF](https://jordanendres.com/papers/grassmannian-records.pdf)** ([`paper/main.tex`](paper/main.tex)) — Full v3.0.0 monograph covering all 144 records, integer-adjugate proofs & 272 Lean certificates.
 - **[`docs/RECORDS.md`](docs/RECORDS.md)** — Complete 144-record catalog: live MIT Table `[22]` reconciliation, all 13 `Gr(n ≥ 2, m)` subspace packings, all 10 P64 records, dimension summary, and all 121 `Gr(1, m)` records with exact rational `d²` and 1-ULP Lean bounds.
 - **[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)** — CUDA `sm_89` / CPU Riemannian solver stack, exact integer-adjugate projector proof structure, file formats, and sharded Lean verification guide.
 - **[`llms.txt`](llms.txt) & [`AGENTS.md`](AGENTS.md)** — Machine discovery card (epistemic tiers, DOIs, key paths) and agent verification invariants.
@@ -89,4 +90,4 @@ lean lean/SubspaceCert_Gr4_8_N73.lean && lean lean/DelsarteLPProof.lean
 
 *AI Assistance Disclosure: Research tooling, optimization scripts, and Lean 4 formalization scripts are developed with AI assistance (**Gemini 4 Neon xHigh**); all 144 records, exact rational/integer-LCM checks, strict KKT certificates, and 272 Lean 4.36.0 kernel proofs are independently machine-verified and human-reviewed.*
 
-*Affiliation Disclaimer: This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.*
+*Affiliation Disclaimer: This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.*
