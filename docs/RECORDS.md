@@ -1,4 +1,4 @@
-# Grassmannian Packing Records Catalog (`v3.0.0`: 144 Records)
+# Grassmannian Packing Records Catalog (`v3.1.0`: 144 Records)
 
 Companion record catalog offloaded from [`../README.md`](../README.md). Every coordinate file in [`../packings/`](../packings/) and JSON witness in [`../p64_minmaxarena/`](../p64_minmaxarena/) is dedicated to the public domain under [`CC0-1.0`](../LICENSE-DATA-CC0).
 
@@ -11,7 +11,7 @@ Companion record catalog offloaded from [`../README.md`](../README.md). Every co
 
 ---
 
-## 13 KKT-Locked `Gr(n ≥ 2, m)` Subspace Packing Records (`v3.0.0`)
+## 13 KKT-Locked `Gr(n ≥ 2, m)` Subspace Packing Records (`v3.1.0`)
 
 Every file in `packings/{m}-{n}-{N}.txt` uses exact DSpace@MIT subspace format (`N * n` lines × `m` comma-separated IEEE-754 float64 coordinates, zero headers) and strictly beats Henry Cohn's December 8, 2026 10-digit floor (`exact_D > cohn_D + 1e-10`). Each companion `lean/SubspaceCert_Gr{n}_{m}_N{N}.lean` certifies the exact integer-adjugate projector $`P_i = \det(W_i W_i^{\top})^{-1} W_i^{\top} \operatorname{adj}(W_i W_i^{\top}) W_i`$ using shifted pure-`Nat` GMP arithmetic with zero `sorryAx`, zero `native_decide`, and zero `Classical.choice`.
 
@@ -27,7 +27,7 @@ Every file in `packings/{m}-{n}-{N}.txt` uses exact DSpace@MIT subspace format (
 | `Gr(4, 8)` `N = 73` | [`8-4-73.txt`](../packings/8-4-73.txt) | `1.9171480354` ([33]) | **`1.917282010036`** | **`+0.0001339746`** | `> 1.917282008282` (`10^9`) | ✓ (`5.63e-12`) | **LIVE RECORD (+1.34e-4 vs `[35]`)** |
 | `Gr(4, 10)` `N = 51` | [`10-4-51.txt`](../packings/10-4-51.txt) | `2.4455791360` ([33]) | **`2.445623174216`** | **`+0.0000440382`** | `> 2.445623172188` (`10^9`) | ✓ (`1.36e-12`) | Superseded live (`[38]` `2.4457122670`) |
 | `Gr(4, 11)` `N = 55` | [`11-4-55.txt`](../packings/11-4-55.txt) | `2.5925557084` ([33]) | **`2.592564076469`** | **`+0.0000083681`** | `> 2.592564074332` (`10^9`) | ✓ (`7.54e-13`) | Superseded live (`[32]` `2.5925718385`) |
-| `Gr(4, 11)` `N = 56` | [`11-4-56.txt`](../packings/11-4-56.txt) | `2.5914457245` ([33]) | **`2.591463849745`** | **`+0.0000181252`** | `> 2.591463847253` (`10^9`) | ✓ (`3.65e-13`) | **LIVE RECORD (+4.61e-6 vs `[32]`)** |
+| `Gr(4, 11)` `N = 56` | [`11-4-56.txt`](../packings/11-4-56.txt) | `2.5914751274` (B. Meadows, Dec 2026) | **`2.591475391287`** | **`+0.0000002639`** | `> 2.591475389104` (`10^9`, 5-kernel Palomar) | ✓ (`3.13e-13`, `1513/1513`, `0` rattlers) | **v3.1.0 WORLD RECORD (+2.64e-7 vs Meadows)** |
 | `Gr(4, 11)` `N = 57` | [`11-4-57.txt`](../packings/11-4-57.txt) | `2.5901900548` ([33]) | **`2.590213384588`** | **`+0.0000233298`** | `> 2.590213382755` (`10^9`) | ✓ (`6.78e-13`) | Superseded live (`[38]` `2.5902549115`) |
 | `Gr(4, 11)` `N = 58` | [`11-4-58.txt`](../packings/11-4-58.txt) | `2.5888208377` ([33]) | **`2.588821962909`** | **`+0.0000011252`** | `> 2.588821960902` (`10^9`) | ✓ (`6.25e-13`) | Superseded live (`[38]` `2.5888835535`) |
 

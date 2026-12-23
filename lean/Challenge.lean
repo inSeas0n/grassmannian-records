@@ -8,7 +8,7 @@ convention (Pure `Init`-only Lean 4.36.0, `0` Mathlib):
 - Each definitional `example` shows by `rfl` how every polynomial, projector, and witness
   predicate used by the main theorems unfolds into primitive Lean `Init` types (`Nat`, `Int`,
   `Bool`, `List`).
-- Each theorem `example` restates all 36 audited headline theorems with their full unabbreviated
+- Each theorem `example` restates all 46 audited headline theorems with their full unabbreviated
   types:
   - 26 constructive Delsarte–Levenshtein LP upper-bound certificates (`GrassmannianRecords.Constructive.*`)
     covering the universal arbitrary-dimension `(d, N)` 2nd-level polynomial bound, universal
@@ -18,6 +18,10 @@ convention (Pure `Init`-only Lean 4.36.0, `0` Mathlib):
   - 10 constructive exact-rational projector soundness and witness theorems
     (`SubspaceCert_Gr4_8_N34`) certifying the MIT-merged `Gr(4, 8), N = 34` packing strictly
     above Cohn's prior table floor (`d_c^2 > 2058627429064 / 10^12`).
+  - 10 constructive exact-rational projector soundness and witness theorems
+    (`Gr4_11_N56`, `v3.1.0`) certifying the `Gr(4, 11), N = 56` world-record packing strictly
+    above B. Meadows' live MIT table floor (`d_c^2 > 2591475389104 / 10^12 > 2.5914751274`,
+    strictly within `{propext}`).
 - Every `#guard_msgs` block fails the build unless every audited theorem depends strictly on a
   subset of `{propext, Quot.sound}` (`0 Classical.choice`, `0 sorryAx`, `0 Lean.ofReduceBool`,
   `0 Lean.trustCompiler`, `0` custom axioms).
@@ -273,6 +277,73 @@ example :
 example : cohnFloorNum * certQ < (4 * certQ - certP) * cohnFloorQ :=
   bound_beats_cohn_table
 
+/-! ## Part IV: `v3.1.0` `Gr(4, 11), N = 56` Exact-Rational Projector Certificate (10 Theorems) -/
+
+example : Gr4_11_N56.certScale = 1000000000 := rfl
+example : Gr4_11_N56.certP = 1408524610896 := rfl
+example : Gr4_11_N56.certQ = 1000000000000 := rfl
+example : Gr4_11_N56.numOff = 55 := rfl
+example : Gr4_11_N56.cohnFloorNum = 1036590051 := rfl
+example : Gr4_11_N56.cohnFloorQ = 400000000 := rfl
+
+example (di dj : Nat) (xs ys : List Nat) (hlen : xs.length = ys.length) :
+    Gr4_11_N56.dotOffInt (di : Int) (dj : Int) xs ys
+        + ((dj * Gr4_11_N56.sumNat xs + di * Gr4_11_N56.sumNat ys : Nat) : Int)
+      = ((Gr4_11_N56.dotNat xs ys + xs.length * (di * dj) : Nat) : Int) :=
+  Gr4_11_N56.dotOffInt_shift di dj xs ys hlen
+
+example (p q : Gr4_11_N56.ShiftedProj)
+    (hLenP : p.off.length = Gr4_11_N56.numOff) (hLenQ : q.off.length = Gr4_11_N56.numOff)
+    (hSumP : Gr4_11_N56.sumNat p.off = p.offSum) (hSumQ : Gr4_11_N56.sumNat q.off = q.offSum)
+    (hPair : Gr4_11_N56.checkPairNat p q = true) :
+    (Gr4_11_N56.certQ : Int) * Gr4_11_N56.projOverlapInt p q
+      < (Gr4_11_N56.certP : Int) * (p.det : Int) * (q.det : Int) :=
+  Gr4_11_N56.nat_shift_proj_sound p q hLenP hLenQ hSumP hSumQ hPair
+
+example (ws : List (List (List Int))) (ps : List Gr4_11_N56.ShiftedProj)
+    (h : Gr4_11_N56.checkAllValid ws ps = true) :
+    ws.length = ps.length ∧
+    ∀ (i : Nat) (hi : i < ws.length) (hpi : i < ps.length),
+      Gr4_11_N56.checkFrameProjValid ws[i] ps[i] = true :=
+  Gr4_11_N56.checkAllValid_sound ws ps h
+
+example (W : List (List Int)) (p : Gr4_11_N56.ShiftedProj)
+    (h : Gr4_11_N56.checkFrameProjValid W p = true) :
+    p.off.length = Gr4_11_N56.numOff ∧ Gr4_11_N56.sumNat p.off = p.offSum :=
+  Gr4_11_N56.checkFrameProjValid_meta W p h
+
+example (p : Gr4_11_N56.ShiftedProj) (ps : List Gr4_11_N56.ShiftedProj)
+    (h : Gr4_11_N56.checkOneNatPair p ps = true) :
+    ∀ (j : Nat) (hj : j < ps.length), Gr4_11_N56.checkPairNat p ps[j] = true :=
+  Gr4_11_N56.checkOneNatPair_sound p ps h
+
+example (ps : List Gr4_11_N56.ShiftedProj) (h : Gr4_11_N56.checkAllNatPairs ps = true) :
+    ∀ (i j : Nat) (hij : i < j) (hj : j < ps.length),
+      Gr4_11_N56.checkPairNat (ps[i]'(Nat.lt_trans hij hj)) ps[j] = true :=
+  Gr4_11_N56.checkAllNatPairs_sound ps h
+
+example : Gr4_11_N56.witnessFrames.length = 56 :=
+  Gr4_11_N56.witness_count
+
+example :
+    ∀ (i : Nat) (_hi : i < Gr4_11_N56.witnessFrames.length) (_hpi : i < Gr4_11_N56.witnessProjs.length),
+      Gr4_11_N56.checkFrameProjValid Gr4_11_N56.witnessFrames[i] Gr4_11_N56.witnessProjs[i] = true :=
+  Gr4_11_N56.witness_all_valid_projectors
+
+example :
+    ∀ (i j : Nat) (hij : i < j) (hj : j < Gr4_11_N56.witnessProjs.length),
+      (Gr4_11_N56.certQ : Int) * Gr4_11_N56.projOverlapInt
+        (Gr4_11_N56.witnessProjs[i]'(Nat.lt_trans hij hj)) Gr4_11_N56.witnessProjs[j]
+      < (Gr4_11_N56.certP : Int)
+        * ((Gr4_11_N56.witnessProjs[i]'(Nat.lt_trans hij hj)).det : Int)
+        * (Gr4_11_N56.witnessProjs[j].det : Int) :=
+  Gr4_11_N56.witness_chordal_bound
+
+example :
+    Gr4_11_N56.cohnFloorNum * Gr4_11_N56.certQ
+      < (4 * Gr4_11_N56.certQ - Gr4_11_N56.certP) * Gr4_11_N56.cohnFloorQ :=
+  Gr4_11_N56.bound_beats_cohn_table
+
 /-! ## Strict Constructive Axiom Pinning (`⊆ {propext, Quot.sound}`, `0 Classical.choice`, `0 sorryAx`) -/
 
 /-- info: 'GrassmannianRecords.Constructive.G2_gen_norm' depends on axioms: [propext] -/
@@ -418,5 +489,45 @@ example : cohnFloorNum * certQ < (4 * certQ - certP) * cohnFloorQ :=
 /-- info: 'bound_beats_cohn_table' does not depend on any axioms -/
 #guard_msgs (whitespace := lax) in
 #print axioms bound_beats_cohn_table
+
+/-- info: 'Gr4_11_N56.dotOffInt_shift' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.dotOffInt_shift
+
+/-- info: 'Gr4_11_N56.nat_shift_proj_sound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.nat_shift_proj_sound
+
+/-- info: 'Gr4_11_N56.checkAllValid_sound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.checkAllValid_sound
+
+/-- info: 'Gr4_11_N56.checkFrameProjValid_meta' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.checkFrameProjValid_meta
+
+/-- info: 'Gr4_11_N56.checkOneNatPair_sound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.checkOneNatPair_sound
+
+/-- info: 'Gr4_11_N56.checkAllNatPairs_sound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.checkAllNatPairs_sound
+
+/-- info: 'Gr4_11_N56.witness_count' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.witness_count
+
+/-- info: 'Gr4_11_N56.witness_all_valid_projectors' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.witness_all_valid_projectors
+
+/-- info: 'Gr4_11_N56.witness_chordal_bound' depends on axioms: [propext] -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.witness_chordal_bound
+
+/-- info: 'Gr4_11_N56.bound_beats_cohn_table' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms Gr4_11_N56.bound_beats_cohn_table
 
 end GrassmannianRecords.Challenge

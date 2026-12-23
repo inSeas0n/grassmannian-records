@@ -1,5 +1,5 @@
 name = "grassmannian_records"
-version = "3.0.0"
+version = "3.1.0"
 defaultTargets = ["GrassmannianRecords", "Challenge"]
 
 [[lean_lib]]
@@ -7,6 +7,9 @@ name = "DelsarteLPProof"
 
 [[lean_lib]]
 name = "SubspaceCert_Gr4_8_N34"
+
+[[lean_lib]]
+name = "SubspaceCert_Gr4_11_N56"
 
 [[lean_lib]]
 name = "GrassmannianRecords"

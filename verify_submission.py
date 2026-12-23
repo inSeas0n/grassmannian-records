@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """Zero-dependency verifier for Real Grassmannian Line & Subspace Packing Records
-(v3.0.0: 121 Gr(1, m) line + 13 Gr(n >= 2, m) subspace + 10 P64 Gr(2, d) records,
+(v3.1.0: 121 Gr(1, m) line + 13 Gr(n >= 2, m) subspace + 10 P64 Gr(2, d) records,
 and 272 standalone Init-only Lean 4.36.0 kernel proofs).
 
 Standard library only (no NumPy/SciPy required). Verifies:
@@ -186,7 +186,7 @@ SUBSPACE_RECORDS = [
     {"file": "packings/8-4-73.txt", "m": 8, "n": 4, "N": 73, "cohn_D_str": "1.9171480354", "cohn_note": "[33]"},
     {"file": "packings/10-4-51.txt", "m": 10, "n": 4, "N": 51, "cohn_D_str": "2.4455791360", "cohn_note": "[33]"},
     {"file": "packings/11-4-55.txt", "m": 11, "n": 4, "N": 55, "cohn_D_str": "2.5925557084", "cohn_note": "[33]"},
-    {"file": "packings/11-4-56.txt", "m": 11, "n": 4, "N": 56, "cohn_D_str": "2.5914457245", "cohn_note": "[33]"},
+    {"file": "packings/11-4-56.txt", "m": 11, "n": 4, "N": 56, "cohn_D_str": "2.5914751274", "cohn_note": "B. Meadows, live MIT table Dec 2026"},
     {"file": "packings/11-4-57.txt", "m": 11, "n": 4, "N": 57, "cohn_D_str": "2.5901900548", "cohn_note": "[33]"},
     {"file": "packings/11-4-58.txt", "m": 11, "n": 4, "N": 58, "cohn_D_str": "2.5888208377", "cohn_note": "[33]"},
 ]
@@ -680,7 +680,7 @@ def verify_lean_proofs(jobs: int, shard: str | None, subspace_only: bool = False
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Verify Real Grassmannian Line & Subspace Packing Records (v3.0.0).")
+    ap = argparse.ArgumentParser(description="Verify Real Grassmannian Line & Subspace Packing Records (v3.1.0).")
     ap.add_argument("--check-sha256", action="store_true", help="Verify SHA256SUMS.txt.")
     ap.add_argument("--check-consistency", action="store_true", help="Verify Lean witness frames/lines match packings/*.txt.")
     ap.add_argument("--check-lean", action="store_true", help="Compile positive + negative Lean 4 proofs.")

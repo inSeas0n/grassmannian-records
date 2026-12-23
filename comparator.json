@@ -38,7 +38,17 @@
     "witness_count",
     "witness_all_valid_projectors",
     "witness_chordal_bound",
-    "bound_beats_cohn_table"
+    "bound_beats_cohn_table",
+    "Gr4_11_N56.dotOffInt_shift",
+    "Gr4_11_N56.nat_shift_proj_sound",
+    "Gr4_11_N56.checkAllValid_sound",
+    "Gr4_11_N56.checkFrameProjValid_meta",
+    "Gr4_11_N56.checkOneNatPair_sound",
+    "Gr4_11_N56.checkAllNatPairs_sound",
+    "Gr4_11_N56.witness_count",
+    "Gr4_11_N56.witness_all_valid_projectors",
+    "Gr4_11_N56.witness_chordal_bound",
+    "Gr4_11_N56.bound_beats_cohn_table"
   ],
   "permitted_axioms": [
     "propext",
@@ -48,13 +58,14 @@
   "lake_dir": "lean",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "challenge_file": "lean/Challenge.lean",
-  "comparator_hash": "7e6348184e54ea8671606e4b9a42c1063610d0c67ba60e2fa09c5eb2e0ffa0c1",
+  "comparator_hash": "f1ab1235d152a5b77d40cf3c7d0e81a25593172e70f04b54f66c7d9ea5e6857e",
   "file_sha256": {
-    "lean/Challenge.lean": "1d035757c473bb6203590d0c6ac961715b7d303147d41cc136996b758f509a8f",
-    "lean/GrassmannianRecords.lean": "13b38473f90591b5375dd690a53713ac2d1b00f885ee5ab8daca95a072bbb078",
+    "lean/Challenge.lean": "c863ab77fe6b586e4c827e07af15ed50172a34a6cf3f2b0be349adbbaa61e892",
+    "lean/GrassmannianRecords.lean": "4455de3a698048a0adbf31554851b5acb18a8121c1a5f20196d14f6fa04d868d",
     "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
-    "lean/lakefile.toml": "2ed13e965698e0245a9d498fbec878541c238cf7675a7edd548b038bdf1fd61e",
-    "lean/lake-manifest.json": "1a6493f0d707e048b79df097f72b872b218169b287cda9ddb65e93ce45d1b4d3"
+    "lean/lakefile.toml": "60eb0fe7c33784574c28e7497a11bce5b77b17ae238b5b24a50d2f91cd3c3a42",
+    "lean/lake-manifest.json": "1a6493f0d707e048b79df097f72b872b218169b287cda9ddb65e93ce45d1b4d3",
+    "lean/SubspaceCert_Gr4_11_N56.lean": "8910e8cb7b38b957bebf6f1a3d81c3a06d60c8ff3fc298d1df053a8b459d00f6"
   },
   "paranoid_kernel_receipt": {
     "lean_check_level": "KERNEL_PARANOID",
@@ -68,8 +79,8 @@
     "kernels_skipped": [
       "lean4lean:incompatible_olean_header_v4.36.0"
     ],
-    "paranoid_theorems_checked": 36,
-    "note": "100% Pure-Init Lean 4.36.0 (0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide); full NDJSON export of all 36 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "paranoid_theorems_checked": 46,
+    "note": "100% Pure-Init Lean 4.36.0 (0 Mathlib, 0 Classical.choice, 0 sorryAx, 0 native_decide); full NDJSON export of all 46 Challenge.lean theorems (26 Delsarte LP + 10 Gr(4,8) N=34 + 10 v3.1.0 Gr(4,11) N=56) replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
     "verify_command": "agy-verify publish-audit --repo grassmannian-records --paranoid --palomar-ready --pretty"
   }
 }

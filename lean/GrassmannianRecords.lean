@@ -1,5 +1,6 @@
 import DelsarteLPProof
 import SubspaceCert_Gr4_8_N34
+import SubspaceCert_Gr4_11_N56
 
 /-!
 # Grassmannian Records Umbrella Module (`GrassmannianRecords`)
@@ -13,6 +14,9 @@ aggregating:
 2. `SubspaceCert_Gr4_8_N34`: MIT-merged exact-rational `Gr(4, 8)`, `N = 34` shifted
    pure-`Nat` projector witness certifying `d_c^2(P_i, P_j) > 2058627429064 / 10^12`
    strictly above Cohn's prior table floor (`100%` constructive, `0 Classical.choice`).
+3. `SubspaceCert_Gr4_11_N56` (`Gr4_11_N56`): v3.1.0 exact-rational `Gr(4, 11)`, `N = 56`
+   shifted pure-`Nat` projector witness certifying `d_c^2(P_i, P_j) > 2591475389104 / 10^12`
+   strictly above Meadows' live MIT table floor (`2.5914751274`, `0 Classical.choice`).
 
 Because `lean/DelsarteLPProof.lean` is frozen untouched and its original `grind` tactic
 proofs introduce `Classical.choice` in Lean 4.36.0, `GrassmannianRecords.Constructive`
