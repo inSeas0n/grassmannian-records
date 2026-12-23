@@ -5,6 +5,7 @@ Companion record catalog offloaded from [`../README.md`](../README.md). Every co
 ## Live MIT Table `[22]` Reconciliation
 
 - **124 records merged live in Henry Cohn's MIT table** ([cohn.mit.edu/grassmannian/](https://cohn.mit.edu/grassmannian/), ref **`[22]`**, `J. D. Endres, 2026, doi:10.5281/zenodo.24975413`): all **121** `Gr(1, m)` line packings from `v2.0.0` (initially merged as `[21]`, renumbered `[22]`) plus **3** `v3.0.0` `Gr(n ≥ 2, m)` subspace packings (`8-4-34.txt`, `8-4-73.txt`, `11-4-56.txt`).
+- **`v3.1.0` world-record update (Zenodo archival DOI [`10.5281/zenodo.25559176`](https://doi.org/10.5281/zenodo.25559176)):** Reclaims `Gr(4, 11), N = 56` (`11-4-56.txt`) at exact rational `2.591475391287` (`+2.64e-7` over B. Meadows' `2.5914751274`, `1,513/1,513` KKT-stressed contacts, `0` rattlers), certified strictly `> 2591475389104 / 10^12` in the 46-theorem 5-kernel Palomar suite (`lean/Challenge.lean`).
 - **1 tied live subspace record:** `8-4-31.txt` ties `[32]` at exact `31/15 = 2.0666666666`.
 - **9 archival KKT-optimal subspace witnesses:** Surpassed on the live MIT table by concurrent `[32]` / `[38]` submissions after our December 8, 2026 snapshot, retained here as strict KKT-optimal, pure-`Nat` Lean-4-certified witnesses.
 - **10 MinMax Arena P64 `Gr(2, d)` records:** 10/10 accepted live leaderboard records (`d = 5`: `N = 15, 18, 19, 20`; `d = 6`: `N = 15..20`).

@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/inSeas0n/grassmannian-records/releases/tag/v3.1.0"><img src="https://img.shields.io/github/v/release/inSeas0n/grassmannian-records?style=flat-square&color=01ad57&label=Release" alt="Release v3.1.0"></a>
-  <a href="https://doi.org/10.5281/zenodo.24975413"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24975413-01ad57?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25559176"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25559176-01ad57?style=flat-square" alt="Zenodo DOI 10.5281/zenodo.25559176"></a>
   <a href="https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/grassmannian-records/verify.yml?branch=main&style=flat-square&label=CI" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0-3085ff?style=flat-square" alt="License: MIT / CC0-1.0"></a>
   <a href="https://jordanendres.com/grassmannian-records"><img src="https://img.shields.io/badge/Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
@@ -20,9 +20,9 @@
 
 # Real Grassmannian Line & Subspace Packing Records (`v3.1.0`)
 
-This archival repository provides **144 KKT-optimal real Grassmannian line and subspace packings** — including **124 records merged live into Henry Cohn's MIT Table as ref `[22]`** (`121` `Gr(1, m)` + `3` `Gr(4, m)`), `10` archival `Gr(n ≥ 2, m)` witnesses, and `10` accepted MinMax Arena P64 `Gr(2, d)` records. In **`v3.1.0`**, `Gr(4, 11), N = 56` reclaims the world record at exact rational $`d_c^2 = 2.591475391287\ldots`$ (`+2.64e-7` strictly above B. Meadows' live MIT table `2.5914751274`, `1,513/1,513` KKT-stressed contacts, `0` rattlers).
+This archival repository provides **144 KKT-optimal real Grassmannian line and subspace packings** — **124 merged live into Henry Cohn's MIT Table as ref `[22]`** (`121` `Gr(1, m)` + `3` `Gr(4, m)`), `10` archival `Gr(n ≥ 2, m)` witnesses, and `10` accepted MinMax Arena P64 `Gr(2, d)` records. In **`v3.1.0`**, `Gr(4, 11), N = 56` reclaims the world record at exact rational $`d_c^2 = 2.591475391287\ldots`$ (`+2.64e-7` over B. Meadows' `2.5914751274`, `1,513/1,513` KKT-stressed contacts, `0` rattlers).
 
-Every packing and universal upper bound is backed by exact rational / integer-LCM verification, **272 standalone `Init`-only Lean 4.36.0 kernel proofs** (`0 sorryAx`, `0 native_decide`, `0 Classical.choice`), and a **46-theorem 5-kernel Palomar Lake suite** (`lean/Challenge.lean`, replayed across Lean 4.36.0, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, and `con-ron`).
+Every packing and upper bound is backed by exact rational / integer-LCM verification, **272 standalone `Init`-only Lean 4.36.0 kernel proofs** (`0 sorryAx`, `0 native_decide`, `0 Classical.choice`), and a **46-theorem 5-kernel Palomar suite** (`lean/Challenge.lean`, replayed across Lean 4.36.0, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`).
 
 | Family | Records | Spaces / Dimensions | Lean 4.36.0 Proofs | Verification Method |
 | :--- | :---: | :--- | :---: | :--- |
@@ -36,7 +36,7 @@ Every packing and universal upper bound is backed by exact rational / integer-LC
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/records-chart-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/records-chart-light.svg">
-    <img alt="Grassmannian Records v3.0.0 distribution across 9 Gr(1,m) dimensions, 13 Gr(n>=2,m) subspaces, and 10 MinMax Arena P64 records" src="assets/records-chart-light.svg" width="100%">
+    <img alt="Grassmannian Records distribution across Gr(1,m), Gr(n>=2,m), and P64" src="assets/records-chart-light.svg" width="100%">
   </picture>
 </p>
 
@@ -56,16 +56,16 @@ lean lean/SubspaceCert_Gr4_8_N73.lean && lean lean/DelsarteLPProof.lean
 
 ## Deep-Dive Documentation
 
-- **[8-Page `CC-BY-4.0` Preprint PDF](https://jordanendres.com/papers/grassmannian-records.pdf)** ([`paper/main.tex`](paper/main.tex)) — Full v3.0.0 monograph covering all 144 records, integer-adjugate proofs & 272 Lean certificates.
-- **[`docs/RECORDS.md`](docs/RECORDS.md)** — Complete 144-record catalog: live MIT Table `[22]` reconciliation, all 13 `Gr(n ≥ 2, m)` subspace packings, all 10 P64 records, dimension summary, and all 121 `Gr(1, m)` records with exact rational `d²` and 1-ULP Lean bounds.
-- **[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)** — CUDA `sm_89` / CPU Riemannian solver stack, exact integer-adjugate projector proof structure, file formats, and sharded Lean verification guide.
-- **[`llms.txt`](llms.txt) & [`AGENTS.md`](AGENTS.md)** — Machine discovery card (epistemic tiers, DOIs, key paths) and agent verification invariants.
-- **Data & Proofs:** [`packings/`](packings/) (`134` DSpace@MIT `.txt` files) · [`p64_minmaxarena/`](p64_minmaxarena/) (`10` P64 records + summary) · [`lean/`](lean/) (`272` Lean 4.36.0 files) · [`SHA256SUMS.txt`](SHA256SUMS.txt) (dataset-scoped).
+- **[8-Page `CC-BY-4.0` Preprint PDF](https://jordanendres.com/papers/grassmannian-records.pdf)** ([`paper/main.tex`](paper/main.tex)) — Frozen v3.0.0 monograph covering all 144 records, integer-adjugate proofs & 272 Lean certificates.
+- **[`docs/RECORDS.md`](docs/RECORDS.md)** — Complete 144-record catalog: MIT Table `[22]` reconciliation, 13 `Gr(n ≥ 2, m)` subspace packings, 10 P64 records, and all 121 `Gr(1, m)` records with exact `d²` and 1-ULP Lean bounds.
+- **[`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)** — CUDA `sm_89` / CPU Riemannian solver stack, integer-adjugate proof structure, file formats, and sharded Lean verification.
+- **[`llms.txt`](llms.txt) & [`AGENTS.md`](AGENTS.md)** — Machine discovery card (epistemic tiers, DOIs, paths) and verification invariants.
+- **Data & Proofs:** [`packings/`](packings/) (`134` `.txt` files) · [`p64_minmaxarena/`](p64_minmaxarena/) (`10` P64 records) · [`lean/`](lean/) (`272` Lean 4.36.0 files) · [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 ## Citation
 
 **Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · `jdendres93@gmail.com`)<br>
-**DOIs:** Concept [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · Prior versions: `v3.0.0` [`25024246`](https://doi.org/10.5281/zenodo.25024246), `v2.0.0` [`24986026`](https://doi.org/10.5281/zenodo.24986026), `v1.1.0` [`24981574`](https://doi.org/10.5281/zenodo.24981574), `v1.0.0` [`24975415`](https://doi.org/10.5281/zenodo.24975415) · Metadata: [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
+**DOIs:** `v3.1.0` [`10.5281/zenodo.25559176`](https://doi.org/10.5281/zenodo.25559176) · Concept [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · Prior: `v3.0.0` [`25024246`](https://doi.org/10.5281/zenodo.25024246), `v2.0.0` [`24986026`](https://doi.org/10.5281/zenodo.24986026), `v1.1.0` [`24981574`](https://doi.org/10.5281/zenodo.24981574), `v1.0.0` [`24975415`](https://doi.org/10.5281/zenodo.24975415) · [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
 
 <details>
 <summary><strong>BibTeX (v3.1.0)</strong></summary>
@@ -78,8 +78,8 @@ lean lean/SubspaceCert_Gr4_8_N73.lean && lean lean/DelsarteLPProof.lean
   month        = dec,
   version      = {3.1.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24975413},
-  url          = {https://doi.org/10.5281/zenodo.24975413}
+  doi          = {10.5281/zenodo.25559176},
+  url          = {https://doi.org/10.5281/zenodo.25559176}
 }
 ```
 
