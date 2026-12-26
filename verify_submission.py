@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """Zero-dependency verifier for Real Grassmannian Line & Subspace Packing Records
-(v3.1.0: 121 Gr(1, m) line + 13 Gr(n >= 2, m) subspace + 10 P64 Gr(2, d) records,
+(v3.2.0: 121 Gr(1, m) line + 13 Gr(n >= 2, m) subspace + 10 P64 Gr(2, d) records,
 and 272 standalone Init-only Lean 4.36.0 kernel proofs).
 
 Standard library only (no NumPy/SciPy required). Verifies:
@@ -55,7 +55,7 @@ LINE_RECORDS = [
     {"file": "packings/6-1-67.txt", "m": 6, "n": 1, "N": 67, "cohn_2026_D": 0.6043811657, "cohn_note": "[33]"},
     {"file": "packings/6-1-68.txt", "m": 6, "n": 1, "N": 68, "cohn_2026_D": 0.6007348975, "cohn_note": "[33]"},
     {"file": "packings/6-1-76.txt", "m": 6, "n": 1, "N": 76, "cohn_2026_D": 0.5747915502, "cohn_note": "[33]"},
-    {"file": "packings/7-1-46.txt", "m": 7, "n": 1, "N": 46, "cohn_2026_D": 0.7517017275, "cohn_note": "[33]"},
+    {"file": "packings/7-1-46.txt", "m": 7, "n": 1, "N": 46, "cohn_2026_D": 0.7519775599, "cohn_note": "[29], live MIT table Dec 26 2026"},
     {"file": "packings/7-1-47.txt", "m": 7, "n": 1, "N": 47, "cohn_2026_D": 0.7506663685, "cohn_note": "[33]"},
     {"file": "packings/7-1-48.txt", "m": 7, "n": 1, "N": 48, "cohn_2026_D": 0.7501936737, "cohn_note": "[33]"},
     {"file": "packings/7-1-66.txt", "m": 7, "n": 1, "N": 66, "cohn_2026_D": 0.7105898150, "cohn_note": "[33]"},
@@ -115,7 +115,7 @@ LINE_RECORDS = [
     {"file": "packings/10-1-69.txt", "m": 10, "n": 1, "N": 69, "cohn_2026_D": 0.8403154745, "cohn_note": "[33]"},
     {"file": "packings/10-1-70.txt", "m": 10, "n": 1, "N": 70, "cohn_2026_D": 0.8382816606, "cohn_note": "[33]"},
     {"file": "packings/10-1-71.txt", "m": 10, "n": 1, "N": 71, "cohn_2026_D": 0.8359003263, "cohn_note": "[33]"},
-    {"file": "packings/10-1-72.txt", "m": 10, "n": 1, "N": 72, "cohn_2026_D": 0.8337951973, "cohn_note": "[33]"},
+    {"file": "packings/10-1-72.txt", "m": 10, "n": 1, "N": 72, "cohn_2026_D": 0.8339348176, "cohn_note": "[5], live MIT table Dec 26 2026"},
     {"file": "packings/10-1-73.txt", "m": 10, "n": 1, "N": 73, "cohn_2026_D": 0.8313140970, "cohn_note": "[33]"},
     {"file": "packings/10-1-74.txt", "m": 10, "n": 1, "N": 74, "cohn_2026_D": 0.8292301590, "cohn_note": "[33]"},
     {"file": "packings/10-1-75.txt", "m": 10, "n": 1, "N": 75, "cohn_2026_D": 0.8272908048, "cohn_note": "[33]"},
@@ -157,7 +157,7 @@ LINE_RECORDS = [
     {"file": "packings/12-1-64.txt", "m": 12, "n": 1, "N": 64, "cohn_2026_D": 0.8961411903, "cohn_note": "[33]"},
     {"file": "packings/12-1-65.txt", "m": 12, "n": 1, "N": 65, "cohn_2026_D": 0.8958393028, "cohn_note": "[33]"},
     {"file": "packings/12-1-66.txt", "m": 12, "n": 1, "N": 66, "cohn_2026_D": 0.8954195325, "cohn_note": "[33]"},
-    {"file": "packings/12-1-67.txt", "m": 12, "n": 1, "N": 67, "cohn_2026_D": 0.8951573057, "cohn_note": "[33]"},
+    {"file": "packings/12-1-67.txt", "m": 12, "n": 1, "N": 67, "cohn_2026_D": 0.8986152163, "cohn_note": "[5], live MIT table Dec 26 2026"},
     {"file": "packings/12-1-68.txt", "m": 12, "n": 1, "N": 68, "cohn_2026_D": 0.8949413055, "cohn_note": "[33]"},
     {"file": "packings/12-1-69.txt", "m": 12, "n": 1, "N": 69, "cohn_2026_D": 0.8935394675, "cohn_note": "[33]"},
     {"file": "packings/12-1-70.txt", "m": 12, "n": 1, "N": 70, "cohn_2026_D": 0.8933543550, "cohn_note": "[33]"},
@@ -680,7 +680,7 @@ def verify_lean_proofs(jobs: int, shard: str | None, subspace_only: bool = False
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Verify Real Grassmannian Line & Subspace Packing Records (v3.1.0).")
+    ap = argparse.ArgumentParser(description="Verify Real Grassmannian Line & Subspace Packing Records (v3.2.0).")
     ap.add_argument("--check-sha256", action="store_true", help="Verify SHA256SUMS.txt.")
     ap.add_argument("--check-consistency", action="store_true", help="Verify Lean witness frames/lines match packings/*.txt.")
     ap.add_argument("--check-lean", action="store_true", help="Compile positive + negative Lean 4 proofs.")

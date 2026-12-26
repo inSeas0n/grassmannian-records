@@ -1,15 +1,15 @@
-# grassmannian-records (v3.1.0) — Machine Discovery Card (llms.txt)
+# grassmannian-records (v3.2.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
 # Repo: https://github.com/inSeas0n/grassmannian-records | Showcase: https://jordanendres.com/grassmannian-records
-# Version DOI (v3.1.0): https://doi.org/10.5281/zenodo.25559176 | Concept DOI: https://doi.org/10.5281/zenodo.24975413 | Prior v3.0.0 DOI: https://doi.org/10.5281/zenodo.25024246
+# Concept DOI: https://doi.org/10.5281/zenodo.24975413 | Prior v3.1.0 DOI: https://doi.org/10.5281/zenodo.25559176 | Prior v3.0.0 DOI: https://doi.org/10.5281/zenodo.25024246
 # Pillar: Pillar I (Discrete Geometry & Algebraic Frontiers) | Licenses: MIT, CC0-1.0
 # Epistemic Tiers: LEAN_KERNEL, EXACT_RATIONAL
 # Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.
 
 ## Summary
-- Pitch: KKT-optimal real Grassmannian line & subspace packings merged into MIT Table [22], with v3.1.0 reclaiming Gr(4,11) N=56 (2.591475391287 > 2.5914751274)
+- Pitch: KKT-optimal real Grassmannian line & subspace packings merged into MIT Table [22], with v3.2.0 reclaiming Gr(1,10) N=72, Gr(1,7) N=46, and Gr(1,12) N=67 world records
 - Verified Headline: 124 MIT [22] + 10 P64 · 272 Lean proofs + 46 5-kernel Palomar theorems
-- External Status: 124 merged live in MIT Table [22] (121 Gr(1,m) + 3 Gr(n≥2,m), v3.1.0 Gr(4,11) N=56 ready for submission) + 10 P64
+- External Status: 124 merged live in MIT Table [22] (121 Gr(1,m) + 3 Gr(n≥2,m); v3.2.0 reclaims 3 live Gr(1,m) world records ready for submission) + 10 P64
 
 ## Commands
 - Primary Verify: `python3 verify_submission.py --check-sha256 --check-consistency`

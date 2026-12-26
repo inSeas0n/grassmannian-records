@@ -2,14 +2,14 @@
   "@context": "https://w3id.org/codemeta/3.0",
   "@type": "SoftwareSourceCode",
   "name": "grassmannian-records",
-  "description": "Archival v3.1.0 dataset: 121 KKT-optimal real Grassmannian line packings Gr(1, m) (merged into Henry Cohn's MIT table as ref [22]), 13 KKT-optimal Lean-certified higher-rank subspace packings Gr(n >= 2, m) including the v3.1.0 Gr(4, 11) N = 56 world-record beat (d_c^2 = 2.591475391287... > 2.5914751274 vs B. Meadows, 1513/1513 stressed contacts, 0 rattlers), and 10 MinMax Arena P64 Gr(2, d) records, backed by 272 standalone Init-only Lean 4.36.0 kernel certificates and a 46-theorem 5-kernel Palomar Challenge.lean suite.",
-  "version": "3.1.0",
-  "datePublished": "2026-12-23",
+  "description": "Archival v3.2.0 dataset: 121 KKT-optimal real Grassmannian line packings Gr(1, m) (merged into Henry Cohn's MIT table as ref [22]) including the v3.2.0 Dec 26, 2026 world-record reclamations of Gr(1, 10) N = 72 (0.833935341721 > 0.8339348176 [5]), Gr(1, 7) N = 46 (0.751977563274 > 0.7519775599 [29]), and Gr(1, 12) N = 67 (0.898615594766 > 0.8986152163 [5]), 13 KKT-optimal Lean-certified higher-rank subspace packings Gr(n >= 2, m) including the v3.1.0 Gr(4, 11) N = 56 record (2.591475391287), and 10 MinMax Arena P64 Gr(2, d) records, backed by 272 standalone Init-only Lean 4.36.0 kernel certificates and a 46-theorem 5-kernel Palomar Challenge.lean suite.",
+  "version": "3.2.0",
+  "datePublished": "2026-12-26",
   "license": [
     "https://spdx.org/licenses/CC0-1.0",
     "https://spdx.org/licenses/MIT"
   ],
-  "identifier": "https://doi.org/10.5281/zenodo.25559176",
+  "identifier": "https://doi.org/10.5281/zenodo.24975413",
   "codeRepository": "https://github.com/inSeas0n/grassmannian-records",
   "url": "https://jordanendres.com/grassmannian-records",
   "author": [

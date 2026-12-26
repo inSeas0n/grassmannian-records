@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use these Grassmannian packings or Lean 4 certificates, please cite this dataset. Coordinate tables and Lean 4 certificates are CC0-1.0; verifier scripts are MIT."
 title: "Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
 type: dataset
-version: "3.1.0"
-date-released: "2026-12-23"
-doi: "10.5281/zenodo.25559176"
+version: "3.2.0"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.24975413"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24975413"
+    description: "Zenodo concept DOI representing all versions (latest release, including v3.2.0 Gr(1,10) N=72, Gr(1,7) N=46, and Gr(1,12) N=67 world-record reclamations)"
   - type: doi
     value: "10.5281/zenodo.25559176"
     description: "Zenodo archival DOI for v3.1.0 (reclaimed Gr(4,11) N=56 world record 2.591475391287 + 46-theorem 5-kernel Palomar suite, 144 records, 272 Lean 4.36.0 proofs, CC0-1.0)"
-  - type: doi
-    value: "10.5281/zenodo.24975413"
-    description: "Zenodo concept DOI representing all versions (latest release)"
   - type: doi
     value: "10.5281/zenodo.25024246"
     description: "Zenodo archival DOI for v3.0.0 (121 Gr(1,m) + 13 Lean-certified Gr(n>=2,m) + 10 P64 records, 272 Lean 4.36.0 proofs, CC0-1.0)"

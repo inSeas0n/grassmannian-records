@@ -2,10 +2,14 @@
 version: "v0.4"
 
 project:
-  name: "Real Grassmannian Line & Subspace Packing Records (v3.1.0: 121 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
+  name: "Real Grassmannian Line & Subspace Packing Records (v3.2.0: 121 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
   description: >-
-    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib) formalization and archival v3.1.0 dataset for
-    real Grassmannian line and subspace packings. The Palomar Lake suite
+    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib) formalization and archival v3.2.0 dataset for
+    real Grassmannian line and subspace packings. In v3.2.0, three Gr(1, m) line packings
+    reclaim live Dec 26, 2026 Cohn MIT world records — Gr(1, 10) N = 72 (0.833935341721 >
+    0.8339348176 [5]), Gr(1, 7) N = 46 (0.751977563274 > 0.7519775599 [29]), and Gr(1, 12)
+    N = 67 (0.898615594766 > 0.8986152163 [5]) — each certified strictly within {propext}
+    (0 Quot.sound, 0 Classical.choice, 0 sorryAx, 0 native_decide). The Palomar Lake suite
     (lean/GrassmannianRecords.lean and minimal-import lean/Challenge.lean) restates and
     axiom-pins 46 constructive headline theorems strictly within {propext, Quot.sound}
     (0 Classical.choice, 0 sorryAx, 0 native_decide), combining 26 constructive
