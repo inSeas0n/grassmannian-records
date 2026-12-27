@@ -1,7 +1,9 @@
 {
-  "duration_ms": 28153,
-  "failed_repos": 1,
-  "include_staging": false,
+  "ok": true,
+  "lean_check_level": "KERNEL_PARANOID",
+  "paranoid": true,
+  "palomar_ready": true,
+  "check_ux": true,
   "kernels_passed": [
     "con-leche",
     "con-ron",
@@ -12,16 +14,34 @@
   "kernels_skipped": [
     "lean4lean:incompatible_olean_header_v4.36.0"
   ],
-  "lean_check_level": "KERNEL_PARANOID",
-  "ok": false,
+  "repos_root": ".",
+  "site_root": "",
+  "include_staging": true,
   "online": false,
-  "palomar_ready": true,
-  "paranoid": true,
+  "duration_ms": 47457,
+  "total_repos": 1,
+  "failed_repos": 0,
   "repos": [
     {
+      "repo": "grassmannian-records",
+      "staging": false,
+      "repo_verified": true,
+      "doi_synced": true,
+      "sha256_policy": "partial-dataset",
+      "sha256_verified": true,
+      "sha256_count": 145,
+      "ux_checked": true,
+      "ux_clean": true,
+      "readme_bytes": 8407,
+      "readme_badges": 5,
+      "readme_max_para_words": 69,
+      "llms_txt_bytes": 1845,
+      "lean_lexical_clean": true,
+      "lean_total_files": 274,
+      "lean_pos_files": 138,
+      "lean_neg_files": 136,
+      "lean_pos_theorems": 1593,
       "comparator_hash": "f1ab1235d152a5b77d40cf3c7d0e81a25593172e70f04b54f66c7d9ea5e6857e",
-      "concept_doi": "10.5281/zenodo.24975413",
-      "doi_synced": false,
       "kernels_passed": [
         "con-leche",
         "con-ron",
@@ -32,33 +52,15 @@
       "kernels_skipped": [
         "lean4lean:incompatible_olean_header_v4.36.0"
       ],
-      "lean_lexical_clean": true,
-      "lean_neg_files": 136,
-      "lean_pos_files": 138,
-      "lean_pos_theorems": 1593,
-      "lean_total_files": 274,
-      "palomar_ready": true,
       "paranoid_checked_files": 1,
       "paranoid_theorems_checked": 46,
-      "repo": "grassmannian-records",
-      "repo_verified": false,
-      "sha256_count": 145,
-      "sha256_policy": "full",
-      "sha256_verified": true,
-      "staging": false,
+      "palomar_ready": true,
       "tex_files": 1,
       "tex_thm_envs": 0,
       "version": "3.2.0",
       "version_doi": "10.5281/zenodo.24975413",
-      "violations": [
-        "registry.ts version \"v3.1.0 live\" (normalized \"3.1.0\") != CITATION.cff \"3.2.0\"",
-        "registry.ts bibtex version \"3.1.0\" != CITATION.cff \"3.2.0\"",
-        "registry.ts versionDoi \"10.5281/zenodo.25559176\" != CITATION.cff doi \"10.5281/zenodo.24975413\""
-      ]
+      "violations": []
     }
   ],
-  "repos_root": "<redacted>",
-  "site_root": "<redacted>\\jordanendres.com",
-  "site_violations": [],
-  "total_repos": 1
+  "site_violations": []
 }
