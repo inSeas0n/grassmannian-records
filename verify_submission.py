@@ -596,7 +596,7 @@ def verify_lean_proofs(jobs: int, shard: str | None, subspace_only: bool = False
         pos_files = sorted(
             p
             for p in lean_dir.glob("*.lean")
-            if not p.name.endswith("Neg.lean") and p.name not in {"Challenge.lean", "GrassmannianRecords.lean"}
+            if not p.name.endswith("Neg.lean") and p.name not in {"Challenge.lean", "GrassmannianRecords.lean", "VerifyAxioms.lean"}
         )
 
     pairs: list[tuple[Path, Path]] = []
