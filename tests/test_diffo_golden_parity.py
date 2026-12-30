@@ -123,6 +123,8 @@ def test_diffo_accept_and_reject_cases() -> None:
 
     accept_cases = [
         ("packings/7-1-46.txt", LEAN_DIR / "GrassmannCert_d7_N46.lean", 7, 46),
+        ("packings/8-1-50.txt", LEAN_DIR / "GrassmannCert_d8_N50.lean", 8, 50),
+        ("packings/9-1-56.txt", LEAN_DIR / "GrassmannCert_d9_N56.lean", 9, 56),
         ("packings/10-1-72.txt", LEAN_DIR / "GrassmannCert_d10_N72.lean", 10, 72),
         ("packings/12-1-67.txt", LEAN_DIR / "GrassmannCert_d12_N67.lean", 12, 67),
     ]
@@ -148,6 +150,14 @@ def test_diffo_accept_and_reject_cases() -> None:
         (
             LEAN_DIR / "GrassmannCert_d10_N72.lean",
             LEAN_DIR / "GrassmannCert_d10_N72_Neg.lean",
+        ),
+        (
+            LEAN_DIR / "GrassmannCert_d8_N50.lean",
+            LEAN_DIR / "GrassmannCert_d8_N50_Neg.lean",
+        ),
+        (
+            LEAN_DIR / "GrassmannCert_d9_N56.lean",
+            LEAN_DIR / "GrassmannCert_d9_N56_Neg.lean",
         ),
     ]
     for pos_path, neg_path in reject_pairs:

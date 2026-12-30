@@ -2,31 +2,24 @@
 version: "v0.4"
 
 project:
-  name: "Real Grassmannian Line & Subspace Packing Records (v3.2.0: 121 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates"
+  name: "Real Grassmannian Line & Subspace Packing Records (v3.3.0: 122 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 274 Lean 4.36.0 Kernel Certificates"
   description: >-
-    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib) formalization and archival v3.2.0 dataset for
-    real Grassmannian line and subspace packings. In v3.2.0, three Gr(1, m) line packings
-    reclaim live Dec 26, 2026 Cohn MIT world records — Gr(1, 10) N = 72 (0.833935341721 >
-    0.8339348176 [5]), Gr(1, 7) N = 46 (0.751977563274 > 0.7519775599 [29]), and Gr(1, 12)
-    N = 67 (0.898615594766 > 0.8986152163 [5]) — each certified strictly within {propext}
-    (0 Quot.sound, 0 Classical.choice, 0 sorryAx, 0 native_decide). The Palomar Lake suite
-    (lean/GrassmannianRecords.lean and minimal-import lean/Challenge.lean) restates and
-    axiom-pins 46 constructive headline theorems strictly within {propext, Quot.sound}
+    Pure Init-only Lean 4 (v4.36.0, 0 Mathlib) formalization and archival v3.3.0 dataset for
+    real Grassmannian line and subspace packings. In v3.3.0, two Gr(1, m) line packings beat
+    live Dec 30, 2026 Cohn MIT world records — Gr(1, 8) N = 50 (0.7972060155 > 0.7960657951 [52],
+    +1.140e-3) and Gr(1, 9) N = 56 (0.8325300727 > 0.8325297035 [31], +3.692e-7) — each
+    certified strictly within {propext, Quot.sound} (0 Classical.choice, 0 sorryAx, 0
+    native_decide), building on v3.2.0 (Gr(1, 10) N = 72, Gr(1, 7) N = 46, Gr(1, 12) N = 67).
+    The Palomar Lake suite (lean/GrassmannianRecords.lean and minimal-import lean/Challenge.lean)
+    restates and axiom-pins 46 constructive headline theorems strictly within {propext, Quot.sound}
     (0 Classical.choice, 0 sorryAx, 0 native_decide), combining 26 constructive
-    Delsarte-Levenshtein LP upper-bound certificates (universal arbitrary-dimension (d, N)
-    2nd-level bound, universal reduced d = 8 and d = 10 families, concrete d = 8 N = 56..80
-    and d = 10 N = 64 sharpenings of Cohn's MIT table, degree-6 E_8 N = 120 optimality, and
-    NR_16 d = 16 N = 144 optimality), 10 exact-rational shifted-Nat projector soundness
-    and witness theorems certifying the live MIT-merged Gr(4, 8) N = 34 packing
-    (d_c^2 > 2058627429064 / 10^12), and 10 v3.1.0 exact-rational shifted-Nat projector
-    theorems (axioms <= {propext}) certifying the updated Gr(4, 11) N = 56 world-record
-    packing strictly above B. Meadows' live MIT table entry
-    (d_c^2 = 2.591475391287... > 2591475389104 / 10^12 > 2.5914751274), replayed across
-    5 independent kernels (Lean 4.36.0, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
-    Accompanied by 134 companion standalone exact-rational Lean 4.36.0 witness certificates
-    (121 GrassmannCert_* line packings + 13 SubspaceCert_* subspace packings, all zero
-    Classical.choice), DelsarteLPProof.lean, SphericalTheoryProof.lean, and 136 paired
-    failing negative controls (272 standalone Lean files total).
+    Delsarte-Levenshtein LP upper-bound certificates, 10 exact-rational shifted-Nat projector
+    soundness and witness theorems for Gr(4, 8) N = 34, and 10 v3.1.0 shifted-Nat projector
+    theorems for Gr(4, 11) N = 56, replayed across 8 Palomar kernels (C3/A). Accompanied by
+    135 companion standalone exact-rational Lean 4.36.0 witness certificates (122 GrassmannCert_*
+    line packings + 13 SubspaceCert_* subspace packings, all zero Classical.choice),
+    DelsarteLPProof.lean, SphericalTheoryProof.lean, and 137 paired failing negative controls
+    (274 standalone Lean files total).
   authors:
     - "Jordan D. Endres"
   responsible_maintainers:
@@ -97,10 +90,10 @@ status:
     (its original grind proofs pull in Classical.choice in Lean 4.36.0), while
     lean/GrassmannianRecords.lean supplies purely constructive (0 Classical.choice) proofs of
     the exact same 26 Delsarte-Levenshtein LP statements over DelsarteLPProof's definitions.
-    (2) 134 companion standalone exact-rational witness certificates (121 GrassmannCert_*
+    (2) 135 companion standalone exact-rational witness certificates (122 GrassmannCert_*
     Gr(1, m) + 13 SubspaceCert_* Gr(n >= 2, m), all zero Classical.choice) plus
-    DelsarteLPProof.lean, SphericalTheoryProof.lean, and 136 paired failing negative controls
-    (272 standalone Lean files total, audited via verify_submission.py --check-lean).
+    DelsarteLPProof.lean, SphericalTheoryProof.lean, and 137 paired failing negative controls
+    (274 standalone Lean files total, audited via verify_submission.py --check-lean).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:

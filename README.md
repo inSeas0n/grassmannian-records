@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/inSeas0n/grassmannian-records/releases/tag/v3.2.0"><img src="https://img.shields.io/github/v/release/inSeas0n/grassmannian-records?style=flat-square&color=01ad57&label=Release" alt="Release v3.2.0"></a>
+  <a href="https://github.com/inSeas0n/grassmannian-records/releases/tag/v3.3.0"><img src="https://img.shields.io/github/v/release/inSeas0n/grassmannian-records?style=flat-square&color=01ad57&label=Release" alt="Release v3.3.0"></a>
   <a href="https://doi.org/10.5281/zenodo.24975413"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24975413-01ad57?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/grassmannian-records/verify.yml?branch=main&style=flat-square&label=CI" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0-3085ff?style=flat-square" alt="License: MIT / CC0-1.0"></a>
@@ -18,21 +18,21 @@
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar I · Geometry](https://jordanendres.com/records) · Related: [`spherical-codes-records`](https://github.com/inSeas0n/spherical-codes-records) · [`complex-projective-frontier`](https://github.com/inSeas0n/complex-projective-frontier) · [`erasure-frames-frontier`](https://github.com/inSeas0n/erasure-frames-frontier) · [Agent Index](llms.txt) · [All 16 Repos](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
-# Real Grassmannian Line & Subspace Packing Records (`v3.2.0`)
+# Real Grassmannian Line & Subspace Packing Records (`v3.3.0`)
 
-This archival repository provides **144 KKT-optimal real Grassmannian line and subspace packings** — **124 merged live into Henry Cohn's MIT Table as ref `[22]`** (`121` `Gr(1, m)` + `3` `Gr(4, m)`), `10` archival `Gr(n ≥ 2, m)` witnesses, and `10` accepted MinMax Arena P64 `Gr(2, d)` records.
+This archival repository provides **145 KKT-optimal real Grassmannian line and subspace packings** — **122 `Gr(1, m)`** line packings, **13 `Gr(n ≥ 2, m)`** subspace packings (124 prior records merged live into Henry Cohn's MIT Table as `[22]`), and **10** accepted MinMax Arena P64 `Gr(2, d)` records.
 
-In **`v3.2.0`**, three `Gr(1, m)` line packings reclaim live Dec 26, 2026 MIT world records: `Gr(1, 10), N = 72` ($`0.833935341721`$, `+5.24e-7` vs `[5]`), `Gr(1, 7), N = 46` ($`0.751977563274`$, `+3.37e-9` vs `[29]`), and `Gr(1, 12), N = 67` ($`0.898615594766`$, `+3.78e-7` vs `[5]`) — each full-rank KKT-optimal and certified strictly within `{propext}` (`0 Quot.sound`, `0 Classical.choice`) in Lean 4.36.0, building on `v3.1.0`'s `Gr(4, 11), N = 56` record ($`2.591475391287`$).
+In **`v3.3.0`**, two `Gr(1, m)` line packings beat live Dec 30, 2026 MIT world records: `Gr(1, 8), N = 50` ($`0.7972060155`$, `+1.140e-3` vs `[52]`, `kkt_res = 3.20e-13`) and `Gr(1, 9), N = 56` ($`0.8325300727`$, `+3.692e-7` vs `[31]`, `kkt_res = 2.47e-14`) — each certified strictly within `{propext, Quot.sound}` (`0 Classical.choice`, `0 sorryAx`, `0 native_decide`) in Pure-`Init` Lean 4.36.0, building on `v3.2.0` (`Gr(1, 10) N = 72`, `Gr(1, 7) N = 46`, `Gr(1, 12) N = 67`) and `v3.1.0` (`Gr(4, 11) N = 56`).
 
-Every packing and upper bound is backed by exact rational / integer-LCM verification, **272 standalone `Init`-only Lean 4.36.0 kernel proofs** (`0 sorryAx`, `0 native_decide`, `0 Classical.choice`), and a **46-theorem 5-kernel Palomar suite** (`lean/Challenge.lean`, replayed across Lean 4.36.0, `leanchecker-paranoid`, `nanoda_bin`, `con-leche`, `con-ron`).
+Every packing and upper bound is backed by exact rational / integer-LCM verification, **274 standalone `Init`-only Lean 4.36.0 kernel proofs** (`0 sorryAx`, `0 native_decide`, `0 Classical.choice`), and a **46-theorem 8-kernel Palomar `C3/A` suite** (`lean/Challenge.lean`).
 
 | Family | Records | Spaces / Dimensions | Lean 4.36.0 Proofs | Verification Method |
 | :--- | :---: | :--- | :---: | :--- |
-| **Line Packings `Gr(1, m)`** | **121** | `m = 6..12, 15, 16` (121/121 MIT `[22]`) | **242** (121 pos + 121 neg) | Exact `Fraction` + 1-ULP $`10^9`$ Lean kernel |
+| **Line Packings `Gr(1, m)`** | **122** | `m = 6..12, 15, 16` (`v3.3.0` +2 live MIT beats) | **244** (122 pos + 122 neg) | Exact `Fraction` + 1-ULP $`10^9`$ Lean kernel |
 | **Subspace Packings `Gr(n ≥ 2, m)`** | **13** | `Gr(2,16), Gr(3,6), Gr(4,{8,10,11})` (3 live MIT `[22]`) | **26** (13 pos + 13 neg) | Exact integer-LCM projector + pure-`Nat` Lean kernel |
 | **MinMax Arena P64 `Gr(2, d)`** | **10** | `d = 5, 6; N = 15..20` (10/10 accepted) | — (100% integer JSON) | Exact integer `score_18` ($`10^{18}`$) verifier |
 | **Universal Bounds & Theory** | — | Arbitrary $`m \ge 2, N > m`$ | **4** (2 pos + 2 neg) | Standalone `Init`-only Delsarte & spherical proofs |
-| **Total (`v3.2.0`)** | **144** | **14 spaces** | **272** (+ `46` 5-kernel Palomar) | **Zero-dependency stdlib Python 3 + Lean 4.36.0** |
+| **Total (`v3.3.0`)** | **145** | **14 spaces** | **274** (+ `46` 8-kernel Palomar) | **Zero-dependency stdlib Python 3 + Lean 4.36.0** |
 
 <p align="center">
   <picture>
@@ -48,7 +48,7 @@ Every packing and upper bound is backed by exact rational / integer-LCM verifica
 # 1. Exact rational, subspace projector, P64, SHA-256 & consistency audit (stdlib Python 3, ~6 s)
 python3 verify_submission.py --check-sha256 --check-consistency
 
-# 2. Full verification including all 272 Lean 4.36.0 kernel proofs (requires leanprover/lean4:v4.36.0)
+# 2. Full verification including all 274 Lean 4.36.0 kernel proofs (requires leanprover/lean4:v4.36.0)
 python3 verify_submission.py --all --jobs 8
 
 # 3. Targeted subspace or universal bound Lean checks
@@ -70,15 +70,15 @@ lean lean/SubspaceCert_Gr4_8_N73.lean && lean lean/DelsarteLPProof.lean
 **DOIs:** Concept [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · Prior: `v3.1.0` [`25559176`](https://doi.org/10.5281/zenodo.25559176), `v3.0.0` [`25024246`](https://doi.org/10.5281/zenodo.25024246), `v2.0.0` [`24986026`](https://doi.org/10.5281/zenodo.24986026), `v1.1.0` [`24981574`](https://doi.org/10.5281/zenodo.24981574), `v1.0.0` [`24975415`](https://doi.org/10.5281/zenodo.24975415) · [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
 
 <details>
-<summary><strong>BibTeX (v3.2.0)</strong></summary>
+<summary><strong>BibTeX (v3.3.0)</strong></summary>
 
 ```bibtex
 @dataset{endres2026grassmannian,
   author       = {Jordan D. Endres},
-  title        = {Real Grassmannian Line & Subspace Packing Records (121 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 272 Lean 4.36.0 Kernel Certificates},
+  title        = {Real Grassmannian Line & Subspace Packing Records (122 Gr(1, m) + 13 Lean-Certified Gr(n >= 2, m) + 10 P64 Records) with 274 Lean 4.36.0 Kernel Certificates},
   year         = {2026},
   month        = dec,
-  version      = {3.2.0},
+  version      = {3.3.0},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.24975413},
   url          = {https://doi.org/10.5281/zenodo.24975413}
