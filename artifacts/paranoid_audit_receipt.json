@@ -3,11 +3,14 @@
   "lean_check_level": "KERNEL_PARANOID",
   "paranoid": true,
   "palomar_ready": true,
+  "kernel67": true,
   "check_git_hygiene": true,
   "check_ux": true,
   "kernels_passed": [
     "con-leche",
     "con-ron",
+    "kernel6-trusted-closure",
+    "kernel7-qed-leaf",
     "lean-kernel-challenge",
     "leanchecker-paranoid",
     "nanoda_bin"
@@ -15,11 +18,10 @@
   "kernels_skipped": [
     "lean4lean:incompatible_olean_header_v4.36.0"
   ],
-  "repos_root": ".",
+  "repos_root": "..",
   "site_root": "",
-  "include_staging": true,
+  "include_staging": false,
   "online": false,
-  "duration_ms": 29821,
   "total_repos": 1,
   "failed_repos": 0,
   "repos": [
@@ -30,24 +32,26 @@
       "doi_synced": true,
       "sha256_policy": "partial-dataset",
       "sha256_verified": true,
-      "sha256_count": 145,
+      "sha256_count": 146,
       "git_hygiene_checked": true,
       "git_hygiene_clean": true,
       "ux_checked": true,
       "ux_clean": true,
-      "readme_bytes": 8407,
+      "readme_bytes": 8370,
       "readme_badges": 5,
-      "readme_max_para_words": 69,
-      "llms_txt_bytes": 1845,
+      "readme_max_para_words": 82,
+      "llms_txt_bytes": 1890,
       "lean_lexical_clean": true,
-      "lean_total_files": 275,
-      "lean_pos_files": 139,
-      "lean_neg_files": 136,
-      "lean_pos_theorems": 1593,
+      "lean_total_files": 277,
+      "lean_pos_files": 140,
+      "lean_neg_files": 137,
+      "lean_pos_theorems": 1604,
       "comparator_hash": "f1ab1235d152a5b77d40cf3c7d0e81a25593172e70f04b54f66c7d9ea5e6857e",
       "kernels_passed": [
         "con-leche",
         "con-ron",
+        "kernel6-trusted-closure",
+        "kernel7-qed-leaf",
         "lean-kernel-challenge",
         "leanchecker-paranoid",
         "nanoda_bin"
@@ -58,9 +62,31 @@
       "paranoid_checked_files": 1,
       "paranoid_theorems_checked": 46,
       "palomar_ready": true,
+      "kernel6_trusted_closure": {
+        "status": "PASS_TRUSTED_CLOSURE",
+        "checked_targets": 46,
+        "smuggled_count": 0,
+        "zero_writes": true
+      },
+      "kernel7_qed_leaf": {
+        "schema_version": "palomar.kernel7.qed_leaf.go.v1",
+        "outcome": "passed",
+        "advisor_non_interference": true,
+        "phase1_pre_import_passed": true,
+        "phase2_compiled_scanned": true,
+        "modules_scanned": 6,
+        "decls_scanned": 509,
+        "theorems_scanned": 175
+      },
+      "palomar_7kernel_passed": true,
+      "trust_profile": {
+        "checking_class": "C3",
+        "artifact_boundary": "A",
+        "profile": "C3/A"
+      },
       "tex_files": 1,
       "tex_thm_envs": 0,
-      "version": "3.2.0",
+      "version": "3.3.0",
       "version_doi": "10.5281/zenodo.24975413",
       "violations": []
     }
