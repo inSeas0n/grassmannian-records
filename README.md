@@ -2,13 +2,14 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="Real Grassmannian Line &amp; Subspace Packing Records (v3.2.0: 144 records, 272 Lean 4.36.0 proofs)" src="assets/hero-light.svg" width="100%">
+    <img alt="Real Grassmannian Line &amp; Subspace Packing Records (v3.3.0: 145 records, 274 Lean 4.36.0 proofs)" src="assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/inSeas0n/grassmannian-records/releases/tag/v3.3.0"><img src="https://img.shields.io/github/v/release/inSeas0n/grassmannian-records?style=flat-square&color=01ad57&label=Release" alt="Release v3.3.0"></a>
-  <a href="https://doi.org/10.5281/zenodo.24975413"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24975413-01ad57?style=flat-square" alt="Concept DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.25786859"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25786859-01ad57?style=flat-square" alt="v3.3.0 Archival DOI"></a>
+  <a href="https://doi.org/10.5281/zenodo.24975413"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.24975413-0d7a44?style=flat-square" alt="Concept DOI"></a>
   <a href="https://github.com/inSeas0n/grassmannian-records/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/grassmannian-records/verify.yml?branch=main&style=flat-square&label=CI" alt="CI Status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT_%2F_CC0--1.0-3085ff?style=flat-square" alt="License: MIT / CC0-1.0"></a>
   <a href="https://jordanendres.com/grassmannian-records"><img src="https://img.shields.io/badge/Showcase-jordanendres.com-7472fe?style=flat-square" alt="Interactive Showcase"></a>
@@ -67,7 +68,7 @@ lean lean/SubspaceCert_Gr4_8_N73.lean && lean lean/DelsarteLPProof.lean
 ## Citation
 
 **Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · `jdendres93@gmail.com`)<br>
-**DOIs:** Concept [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · Prior: `v3.1.0` [`25559176`](https://doi.org/10.5281/zenodo.25559176), `v3.0.0` [`25024246`](https://doi.org/10.5281/zenodo.25024246), `v2.0.0` [`24986026`](https://doi.org/10.5281/zenodo.24986026), `v1.1.0` [`24981574`](https://doi.org/10.5281/zenodo.24981574), `v1.0.0` [`24975415`](https://doi.org/10.5281/zenodo.24975415) · [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
+**DOIs:** `v3.3.0` [`10.5281/zenodo.25786859`](https://doi.org/10.5281/zenodo.25786859) · Concept [`10.5281/zenodo.24975413`](https://doi.org/10.5281/zenodo.24975413) · Prior: `v3.1.0` [`25559176`](https://doi.org/10.5281/zenodo.25559176), `v3.0.0` [`25024246`](https://doi.org/10.5281/zenodo.25024246), `v2.0.0` [`24986026`](https://doi.org/10.5281/zenodo.24986026), `v1.1.0` [`24981574`](https://doi.org/10.5281/zenodo.24981574), `v1.0.0` [`24975415`](https://doi.org/10.5281/zenodo.24975415) · [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json)
 
 <details>
 <summary><strong>BibTeX (v3.3.0)</strong></summary>
@@ -80,8 +81,8 @@ lean lean/SubspaceCert_Gr4_8_N73.lean && lean lean/DelsarteLPProof.lean
   month        = dec,
   version      = {3.3.0},
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24975413},
-  url          = {https://doi.org/10.5281/zenodo.24975413}
+  doi          = {10.5281/zenodo.25786859},
+  url          = {https://doi.org/10.5281/zenodo.25786859}
 }
 ```
 
